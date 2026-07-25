@@ -242,12 +242,15 @@ Table~\ref{tab:understandability-summary} summarizes the surface understandabili
 Consistent indentation and formatting style & 28 & 100\% \\
 Explicit identification of a coding standard & 14 & 50\% \\
 Consistent, distinctive, and meaningful identifiers & 28 & 100\% \\
-Hard-coded constants (other than 0 and 1) present & 28 & 100\% \\
+Hard-coded constants (other than 0 and 1) present$^{\dagger}$ & 28 & 100\% \\
 Comments are clear and describe what is being done & 28 & 100\% \\
 Name/URL of algorithms used is mentioned & 28 & 100\% \\
 Code is modularized & 28 & 100\% \\
 \bottomrule
 \end{tabular}
+
+\smallskip
+{\footnotesize \textit{Note:} $^{\dagger}$~Hard-coded constants are a negative indicator: a higher count is worse, not better. The remaining rows are positive indicators.}
 \end{table}
 
 All 28 packages exhibit consistent indentation and formatting, meaningful identifiers, clear comments, and modularized code organization. These are baseline indicators of professional software development practice, and their universal presence is a positive signal for the MPS domain.
@@ -255,6 +258,8 @@ All 28 packages exhibit consistent indentation and formatting, meaningful identi
 Fourteen of 28 packages (50\%) explicitly identify a coding standard. This is stronger than the MI comparison point, where code style guides were rare~\citep{Smith2024MI}, but it still leaves half of the measured MPS packages without an explicit coding-standard artifact. Packages that do identify a coding standard include Gazebo, Webots, Bullet/PyBullet, MuJoCo, ROS~2, Drake, OMPL, Pinocchio, MoveIt!, Habitat, Project Chrono, MRPT, YARP, and OpenRTM-aist.
 
 Surface understandability averaged 7.3 (5--10). Gazebo scored 10; MoveIt! and OMPL scored 9. GraspIt! scored 5, while Flightmare, MORSE, Newton~Dynamics, and OROCOS scored 6. Table~\ref{tab:overall-impressions} gives the complete per-package scores used for this comparison.
+
+The near-universal positive rates in Table~\ref{tab:understandability-summary} and this mean of 7.3 are consistent rather than contradictory, for three reasons. First, not every row in the table is a strength: hard-coded constants are a negative indicator recorded for all 28 packages, an explicit coding standard is present in only half, and the parameter-order check was not recorded. Second, the binary checks ask whether a practice is visible at all, not how well it is carried out; a package can use meaningful identifiers and clear comments throughout its public API while still being hard to follow in its numerical core. Third, the impression score is not a tally of these checks but a graded judgement over the same ten sampled files (Section~\ref{subsec:measurement-template}), so it reflects how consistently a convention holds across a codebase. The spread from 5 to 10 therefore comes from the graded observations, not from the binary rows.
 
 \section{Visibility and Transparency}
 \label{sec:visibility-transparency-results}
@@ -295,7 +300,7 @@ Table~\ref{tab:repository-metrics} presents key repository metrics for all 28 pa
 \small
 \singlespacing
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}p{2.2cm}rrrrrr@{}}
+\begin{tabular}{@{}P{2.2cm}rrrrrr@{}}
 \toprule
 \textbf{Software} & \multicolumn{1}{c}{\textbf{\shortstack{Stars /\\watchers}}} & \textbf{Forks} & \textbf{Commits} & \multicolumn{1}{c}{\textbf{\shortstack{Code\\lines}}} & \multicolumn{1}{c}{\textbf{\shortstack{Comment\\lines (\%)}}} & \multicolumn{1}{c}{\textbf{\shortstack{Issues\\closed (\%)}}} \\
 \midrule
@@ -350,7 +355,7 @@ Table~\ref{tab:overall-impressions} reports the complete matrix of 1--10 impress
 \label{tab:overall-impressions}
 \small
 \singlespacing
-\begin{tabular}{@{}p{2.5cm}cccccccccc@{}}
+\begin{tabular}{@{}P{2.5cm}cccccccccc@{}}
 \toprule
 \textbf{Software} & \textbf{I} & \textbf{C} & \textbf{SR} & \textbf{SRo} & \textbf{SU} & \textbf{M} & \textbf{Re} & \textbf{SUnd} & \textbf{VT} & \textbf{Mean} \\
 \midrule
