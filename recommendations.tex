@@ -19,6 +19,8 @@ Read together, the measurements in Chapter~\ref{ch:measurement-results} suggest 
 \item \textbf{Visibility and transparency.} Continuous-integration evidence and a defined development process are visible for most packages, but a short note stating what the automation verifies---builds, tests, documentation, or releases---would make that evidence interpretable rather than merely present.
 \end{itemize}
 
+These items differ in cost, and the LBM~\citep{Smith2024LBM} and MI~\citep{Smith2024MI} assessments both order their recommendations by increasing effort. On that basis the documentation items come first: naming an already-followed coding standard, listing supported operating-system and dependency versions, and stating the intended audience are edits to existing files, and they address the three most common gaps in the measured sample (Section~\ref{sec:recommendations-maintainers}). Publishing reference outputs, generating API documentation from source, and documenting what the continuous-integration pipeline verifies come next, since each changes the build or release process rather than a single file.
+
 \section{Recommendations for MPS Software Users}
 \label{sec:recommendations-users}
 
@@ -41,5 +43,7 @@ Maintainers should also keep repository identity legible. Several measured packa
 Future studies of the state of the practice in heterogeneous software domains should separate domain membership from software role. Recording each package's role through commonality analysis helps avoid treating related packages as interchangeable products.
 
 Future studies should also keep public-artifact evidence separate from developer-reported evidence. Repositories can reveal documentation, issue tracking, releases, testing evidence, and development visibility. They reveal less about internal decision making, informal review, funding constraints, and developer pain points. Those topics require interviews or other qualitative evidence, and claims about them should be tied to the interview records or consented summaries that support them.
+
+Future studies should also align the measurement template with the artifact lists that community development guidelines use. Eleven of the 26 artifact rows in Table~\ref{tab:guideline-artifact-comparison} could not be reported for the MPS packages, because the template does not record them as separate items; the comparison with MI and LBM is therefore complete on only part of the table. Extending the template to cover the guideline artifacts, or recording which of them a package provides while the repository is open during measurement, would make future assessments comparable on every row.
 
 Finally, future studies should record at measurement time the observations behind each impression score. Because the scores summarize more than the binary checklist answers (Section~\ref{subsec:measurement-template}), they carry the subjectivity discussed in Chapter~\ref{ch:threats-to-validity}. A short per-package note on which observations drove each score would make the scores easier to audit and reproduce.

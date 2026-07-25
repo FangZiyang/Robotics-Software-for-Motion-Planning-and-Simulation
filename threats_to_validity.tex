@@ -1,20 +1,30 @@
 \chapter{Threats to Validity}
 \label{ch:threats-to-validity}
 
-Any study based on publicly available artifacts is constrained by what those artifacts can reveal. The threats below are organized by threat type: reliability, construct validity, internal validity, and external validity.
+Any study based on publicly available artifacts is constrained by what those artifacts can reveal. The threats below follow the categorization that \citet{Ampatzoglou2019} developed for secondary studies in software engineering, the same scheme used by the MI~\citep{Smith2024MI} and LBM~\citep{Smith2024LBM} assessments: reliability, construct validity, internal validity, and external validity. The categorization applies here because a state-of-the-practice assessment is structurally a secondary study, with the measured software packages playing the role of the primary studies.
 
 \section{Reliability}
 \label{sec:threat-reliability}
 
+A study is reliable if another researcher following the same method would reach the same result~\citep{RunesonAndHost2009}.
+
 All measurements are based on public evidence collected in May 2026 and reflect a snapshot of each repository at that moment (Section~\ref{sec:open-source-repository-measurement}); the same project measured earlier or later might score differently. Some quality questions also require judgement, such as whether documentation is adequate or project metadata complete enough to support a score, and these were performed by a single assessor without an independent inter-rater check. Because one assessor measured all 28 packages in sequence, the criteria may also have been applied slightly differently as familiarity with the template grew---a learning or drift effect that a single rater cannot rule out, and that re-checking early packages against a fixed rubric would reduce but not eliminate. The rationale is recorded in the measurement template (Section~\ref{subsec:measurement-template}), but the impression scores summarize observations beyond the recorded checklist answers, so the recorded data alone cannot fully reconstruct them. The time budget of one to four hours per package bounds the depth of every check; the surface measures are shallow by design.
+
+Evidence from an earlier application of this measurement process bounds how serious the single-assessor threat is likely to be. \citet{Smith2016Mesh} had two reviewers grade five packages independently and obtained nearly identical rankings, and the MI assessment cites that result for the same purpose~\citep{Smith2024MI}. Because AHP works from relative comparisons, the ranking is stable across graders as long as each applies the criteria consistently. That evidence comes from a different domain and a smaller sample, so it constrains the threat rather than removing it.
 
 \section{Construct Validity}
 \label{sec:threat-construct-validity}
 
+Construct validity holds if the measures used correspond to what they are intended to measure~\citep{RunesonAndHost2009}.
+
 The measurements use public artifacts as evidence for software qualities, a practical proxy that does not capture every aspect of the underlying constructs: visible testing evidence does not prove that a package is correct, and visible issue-tracking activity does not fully describe maintainability. Mention counts likewise measure how often a package appears across candidate sources, not how good the software is (Section~\ref{sec:mention-count-ranking}). Repository stars measure attention to one hosted repository, not adoption or community opinion. Older repositories have had longer to accumulate stars; migrations divide the history; and Bitbucket watchers are not directly comparable with GitHub stars. These problems limit the AHP-versus-stars comparison in Section~\ref{sec:quality-vs-community}, as also noted in the LBM assessment~\citep{Smith2024LBM}. The choice of quality categories is itself a construct threat: the nine categories applied here (Section~\ref{subsec:measurement-template}) are one reasonable decomposition of ``software quality'' rather than the only one, and because the impression scores involve assessor judgement (Section~\ref{sec:threat-reliability}), a reader who defines or weights quality differently could reach different conclusions.
+
+Several individual measures rest on proxies that this study does not independently validate. Surface robustness is scored from only two binary checks (Section~\ref{sec:surface-robustness-results}), which leaves the numeric scores little room to vary and shifts the weight onto the assessor's broader observations. Maintainability uses comment density and issue-closure rate, neither of which has been shown to predict maintenance effort, and a high closure rate can equally reflect aggressively closing stale issues (Section~\ref{sec:maintainability-results}). Reusability uses the number of code files as a granularity proxy, but small files are not necessarily well-designed or reusable ones (Section~\ref{sec:reusability-results}). Surface understandability rests on ten source files sampled per package (Section~\ref{sec:surface-understandability-results}), which need not represent a codebase of several thousand files. Mapping the measurement template onto the 26 artifact rows of Table~\ref{tab:guideline-artifact-comparison} also required judgement, because the guidelines and the template do not use the same names for artifacts carrying essentially the same information; where the template records no comparable item, the table reports the cell as not recorded rather than inferring a value.
 
 \section{Internal Validity}
 \label{sec:threat-internal-validity}
+
+A study is internally valid if the relationships it reports are trustworthy and not better explained by some other factor~\citep{RunesonAndHost2009}.
 
 The candidate set was built from academic survey papers, community-curated lists, and LLM-assisted discovery, with the LLM lists supplementing rather than driving the other two sources. Those lists reflect the training data of the model rather than an independent survey of the MPS domain, so a package unknown to the model could be absent from its output. The filtering decisions described in Section~\ref{sec:filtering-criteria} further shape the measured set, since a package can be excluded for being out of scope, closed source, inactive, or not measurable from public repositories.
 
@@ -22,6 +32,8 @@ The overall ranking also depends on how the per-quality scores are combined. The
 
 \section{External Validity}
 \label{sec:threat-external-validity}
+
+A study is externally valid to the extent that its findings generalize beyond the cases examined~\citep{RunesonAndHost2009}.
 
 The selected set covers open-source MPS software measurable through public artifacts. Proprietary platforms, discontinued projects, and narrowly scoped libraries may differ from the measured packages, so the results describe the selected open-source MPS sample, not all robotics software. Because the packages play different roles, comparisons are evidence about development practice across a domain rather than direct product-to-product comparisons.
 
