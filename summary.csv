@@ -138,3 +138,16 @@ Number of forks. (number),411,2025,3074,46,1501,n/a,903,355,614,4889,1366,300,45
 Number of people watching this repo. (number),22,76,403,9,128,n/a,241,71,61,573,168,52,260,34,141,39,66,44,54,47,13,79,110,34,108,2,56,9
 Number of open pull requests. (number),92,6,153,0,181,n/a,4,45,7,44,26,0,42,6,22,26,9,12,98,78,3,55,3,11,0,0,15,1
 Number of closed pull requests. (number),2358,4694,1778,5,364,n/a,615,985,46,869,17715,1889,2197,383,484,427,1428,282,3999,2201,108,1715,352,26,752,252,1906,795
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Guideline Artifacts,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"Is there a README file? (yes, no)",yes,yes,yes,no,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes
+"Are there citation instructions (CITATION file or documented citation format)? (yes, no)",no,yes,yes,yes,yes,no,yes,yes,no,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,no,yes,yes,yes,no,no,no,no
+"Is there a changelog document? (yes, no)",yes,yes,no,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,no,no,yes,no,yes,no,yes,yes
+"Are uninstall instructions documented? (yes, no)",yes,no,no,no,no,yes,yes,no,no,no,no,yes,yes,yes,yes,no,no,yes,no,yes,no,no,no,no,no,no,no,yes
+"Is there an authors or contributors list? (yes, no)",yes,no,yes,no,no,no,yes,yes,no,yes,yes,yes,no,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,yes,no
+"Is there a code of conduct? (yes, no)",yes,yes,no,yes,no,no,no,no,no,yes,no,no,yes,no,no,no,no,no,no,yes,no,yes,no,no,no,no,no,yes
+"Is there an acknowledgements or credits section? (yes, no)",yes,yes,yes,yes,no,no,yes,yes,yes,yes,yes,yes,no,yes,yes,yes,yes,no,yes,yes,yes,yes,yes,yes,no,no,no,no
+"Is there a product roadmap? (yes, no)",yes,no,no,no,no,no,yes,no,no,no,no,yes,yes,no,no,no,no,yes,yes,yes,no,no,no,no,no,no,no,no
+"Is there a FAQ? (yes, no)",yes,no,no,yes,no,yes,yes,no,no,yes,no,yes,yes,yes,no,yes,no,yes,no,yes,no,no,yes,yes,yes,yes,no,yes
+"Is there design or architecture documentation (excluding API reference)? (yes, no)",yes,yes,yes,yes,yes,yes,yes,yes,no,yes,yes,yes,yes,yes,yes,no,yes,yes,yes,yes,yes,yes,yes,no,yes,yes,yes,yes
+"Is there a test plan document (excluding the test suite itself)? (yes, no)",yes,no,no,no,no,no,yes,yes,no,no,no,yes,no,yes,no,no,no,yes,yes,no,no,no,no,no,yes,no,no,no

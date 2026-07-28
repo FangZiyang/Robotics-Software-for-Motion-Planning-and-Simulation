@@ -38,49 +38,51 @@ Table~\ref{tab:guideline-artifact-comparison} reproduces the guideline recommend
 & \textbf{MPS} & \textbf{MI} & \textbf{LBM} \\
 \midrule
 LICENSE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & C & C & C \\
-README & & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & n/r & C & C \\
+README & & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & C & C & C \\
 CONTRIBUTING & & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & C & R & U \\
-CITATION & & & & \checkmark & & & & \checkmark & \checkmark & n/r & U & U \\
-CHANGELOG & & \checkmark & & \checkmark & \checkmark & & \checkmark & & & n/r & U & U \\
+CITATION & & & & \checkmark & & & & \checkmark & \checkmark & C & U & U \\
+CHANGELOG & & \checkmark & & \checkmark & \checkmark & & \checkmark & & & C & U & U \\
 INSTALL & & & & & \checkmark & & \checkmark & \checkmark & \checkmark & C & U & C \\
 \midrule
-Uninstall & & & & & & & & \checkmark & & n/r & & R \\
+Uninstall & & & & & & & & \checkmark & & U & & R \\
 Dependency List & & & \checkmark & & \checkmark & & & \checkmark & & C & R & C \\
-Authors & & & & & & & \checkmark & \checkmark & \checkmark & n/r & U & C \\
-Code of Conduct & & & & & & & \checkmark & & & n/r & R & \\
-Acknowledgements & & & & & & & \checkmark & \checkmark & \checkmark & n/r & U & R \\
+Authors & & & & & & & \checkmark & \checkmark & \checkmark & C & U & C \\
+Code of Conduct & & & & & & & \checkmark & & & R & R & \\
+Acknowledgements & & & & & & & \checkmark & \checkmark & \checkmark & C & U & R \\
 Code Style Guide & & \checkmark & & & & & \checkmark & \checkmark & \checkmark & U & R & R \\
 Release Info. & & \checkmark & & & & \checkmark & \checkmark & & & C & C & U \\
-Prod.\ Roadmap & & & & & & \checkmark & \checkmark & \checkmark & & n/r & R & R \\
+Prod.\ Roadmap & & & & & & \checkmark & \checkmark & \checkmark & & R & R & R \\
 \midrule
 Getting started & & & & & \checkmark & & \checkmark & \checkmark & \checkmark & C & R & C \\
 User manual & & & \checkmark & & & & \checkmark & & & C & C & U \\
 Tutorials & & & & & & & \checkmark & & & C$^{\dagger}$ & U & C \\
-FAQ & & & & & & & \checkmark & \checkmark & \checkmark & n/r & U & R \\
+FAQ & & & & & & & \checkmark & \checkmark & \checkmark & U & U & R \\
 \midrule
 Issue Track & & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & & \checkmark & C & C & C \\
 Version Control & & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & C & C & C \\
 Build Scripts & & \checkmark & & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & C & U & C \\
 \midrule
 Requirements & & \checkmark & & & & \checkmark & & & \checkmark & C & R & \\
-Design Doc.\ & & \checkmark & \checkmark & & \checkmark & & \checkmark & \checkmark & \checkmark & n/r & R & U \\
+Design Doc.\ & & \checkmark & \checkmark & & \checkmark & & \checkmark & \checkmark & \checkmark & C & R & U \\
 API Doc. & & & & & \checkmark & & \checkmark & \checkmark & \checkmark & C & R & R \\
-Test Plan & & \checkmark & & & & \checkmark & & & & n/r & & U \\
+Test Plan & & \checkmark & & & & \checkmark & & & & R & & U \\
 Test Cases & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & C & U & U \\
 \bottomrule
 \end{tabular}
 
 \smallskip
-{\footnotesize \textit{Notes:} A blank frequency cell reproduces a blank cell in the source table, meaning the study recorded the artifact as absent. ``n/r'' marks an artifact that the MPS measurement template does not record, so no MPS frequency can be reported; these are not zero counts. $^{\dagger}$~The MPS template records a single ``getting started tutorial'' item, so the Getting started and Tutorials rows rest on the same measurement rather than on two independent checks.}
+{\footnotesize \textit{Notes:} A blank frequency cell reproduces a blank cell in the source table, meaning the study recorded the artifact as absent. Eleven MPS rows---README, CITATION, CHANGELOG, Uninstall, Authors, Code of Conduct, Acknowledgements, Prod.\ Roadmap, FAQ, Design Doc.\ and Test Plan---are not part of the measurement template used in Chapter~\ref{ch:measurement-results} and were measured separately for this table, as described below. $^{\dagger}$~The MPS template records a single ``getting started tutorial'' item, so the Getting started and Tutorials rows rest on the same measurement rather than on two independent checks.}
 \end{table}
 
-Read across the MPS column, the pattern is that artifacts serving installation and use are Common while artifacts recording design intent are absent from the measurement altogether. Every guideline-recommended artifact that the MPS template records is Common except the code style guide, which is Uncommon at 14 of 28 packages. The MI study reported a user manual for 22 of 29 packages~\citep{Smith2024MI}, against all 28 here; the LBM study found installation guides and tutorials common but API documentation Rare~\citep{Smith2024LBM}, whereas every MPS package provides API documentation.
+Read across the MPS column, 20 of the 26 recommended artifacts are Common. The six exceptions fall into two groups. Three are Uncommon: an explicit code style guide (14 of 28 packages), documented uninstall instructions (10 of 28), and a FAQ (16 of 28). Three are Rare: a code of conduct (8 of 28), a published product roadmap (7 of 28), and a test plan (8 of 28). What the measured packages supply least often is therefore governance and forward-planning material, not technical documentation. The MI study reported a user manual for 22 of 29 packages~\citep{Smith2024MI}, against all 28 here; the LBM study found installation guides and tutorials common but API documentation Rare~\citep{Smith2024LBM}, whereas every MPS package provides API documentation.
 
 This difference likely reflects the way MPS software is used. Rather than stand-alone research scripts, many MPS projects are simulators, middleware, planning libraries, physics engines, or integration frameworks that users must install into larger toolchains, call through APIs, and combine with robotics ecosystems such as ROS. That use pattern creates pressure for installation documentation, tutorials, and API references. Their presence does not prove high quality, but it shows that the MPS ecosystem has adopted many of the artifacts that make research software inspectable and reusable.
 
-The eleven ``n/r'' rows are themselves a finding about the measurement instrument rather than about the domain. The MPS template inherited from the Domain~X methodology records installation, documentation, testing, and repository infrastructure in detail, but it does not ask separately for a README, CITATION, CHANGELOG, code of conduct, acknowledgements, product roadmap, FAQ, design document, or test plan. Several of these almost certainly exist in the measured repositories---a README is near-universal on GitHub---but this study cannot report a count without re-measuring, so the cells are marked as not recorded instead of being inferred. Closing that gap would make future MPS measurements directly comparable to the MI and LBM columns on all 26 rows.
+Eleven of the 26 rows lie outside the measurement template inherited from the Domain~X methodology, which records installation, documentation, testing, and repository infrastructure in detail but does not ask separately for a README, CITATION, CHANGELOG, uninstall instructions, authors list, code of conduct, acknowledgements, product roadmap, FAQ, design document, or test plan. These eleven were measured separately so that the table is complete on all 26 rows, by inspecting each package's public repository and its official documentation site and recording whether the artifact is published in either place. Six proved Common: a README (27 of 28), citation instructions (20), a changelog (23), an authors or contributors list (21), acknowledgements (20), and design or architecture documentation (25). The remaining five are the Uncommon and Rare entries listed above.
 
-The comparison is less uniformly positive for formal software engineering artifacts, and two shortfalls stand out. The first is the \emph{coding-standard gap}: only 14 of 28 packages (50\%) identify an explicit coding standard, which is stronger than MI (10\%) and LBM (13\%) but still leaves half the sample without one. The second is the \emph{user-characteristics gap}: documented expected user characteristics appear in just one of 28 packages (4\%), rarer than in LBM (21\%) and not reported as a count by MI. These two gaps are referred to again in Section~\ref{sec:comparison-practices}. The LBM study observed that research software projects often fall short of recommended artifacts such as roadmaps, coding standards, checklists, uninstall instructions, and formal design or requirements documentation~\citep{Smith2024LBM}. The MPS results follow the same broad pattern: practical artifacts that help users install, run, and call the software are widespread, while artifacts that record design intent, expected user assumptions, and explicit development rules are less common.
+One qualification applies to these eleven rows. They count an artifact wherever the project publishes it, including a documentation-site page rather than only a file under version control, so they are more permissive than counts drawn from repository contents alone; the MI study noted the converse possibility, that artifacts it recorded as absent may have been written but never committed~\citep{Smith2024MI}. The uninstall and design-documentation figures are the ones most affected, and the corresponding cross-domain differences should be read as an upper bound on the MPS lead rather than as a precise gap.
+
+The comparison is less uniformly positive for formal software engineering artifacts, and two shortfalls stand out. The first is the \emph{coding-standard gap}: only 14 of 28 packages (50\%) identify an explicit coding standard, which is stronger than MI (10\%) and LBM (13\%) but still leaves half the sample without one. The second is the \emph{user-characteristics gap}: documented expected user characteristics appear in just one of 28 packages (4\%), rarer than in LBM (21\%) and not reported as a count by MI. These two gaps are referred to again in Section~\ref{sec:comparison-practices}. The LBM study observed that research software projects often fall short of recommended artifacts such as roadmaps, coding standards, checklists, uninstall instructions, and formal design or requirements documentation~\citep{Smith2024LBM}. The MPS results match that list only in part. Roadmaps, coding standards, and uninstall instructions are indeed among the weakest MPS rows, but design documentation is Common here rather than Rare, and so is requirements-style information. What the MPS packages lack is not a record of how the software works, but a record of who it is for, what rules its contributors follow, and where the project is going.
 
 \section{Comparison of Tool Usage}
 \label{sec:comparison-tools}
@@ -121,4 +123,4 @@ Heterogeneity also affects the process comparison. A full simulator (Gazebo, Web
 \section{Summary of Cross-Domain Findings}
 \label{sec:cross-domain-summary}
 
-Across the three dimensions, MPS matches or exceeds MI and LBM on most practical, integration-oriented artifacts and on much of the visible tooling, while formal artifacts remain the shared gap. Table~\ref{tab:guideline-artifact-comparison} shows the artifact side of that pattern against the community recommendations; the version-control and continuous-integration comparisons in Section~\ref{sec:comparison-tools} show that part of the apparent MPS lead reflects when and how each study measured rather than a difference in practice. The two RQ3 gaps---no explicit coding standard in half the sample, and documented user characteristics in a single package---persist across all three domains and are the clearest shared weakness. Chapter~\ref{ch:conclusions} answers RQ3--RQ5 individually.
+Across the three dimensions, MPS matches or exceeds MI and LBM on most practical, integration-oriented artifacts and on much of the visible tooling, and it is stronger than both on design documentation; what remains scarce is governance and forward-planning material. Table~\ref{tab:guideline-artifact-comparison} shows the artifact side of that pattern against the community recommendations, with 20 of its 26 rows Common for MPS; the version-control and continuous-integration comparisons in Section~\ref{sec:comparison-tools} show that part of the apparent MPS lead reflects when and how each study measured rather than a difference in practice. The two RQ3 gaps---no explicit coding standard in half the sample, and documented user characteristics in a single package---persist across all three domains and are the clearest shared weakness. Chapter~\ref{ch:conclusions} answers RQ3--RQ5 individually.
