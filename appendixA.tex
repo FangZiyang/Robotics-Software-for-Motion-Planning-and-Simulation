@@ -1,7 +1,7 @@
 \chapter{Measurement Template}
 \label{appendix:measurement-template}
 
-This appendix reproduces the structure of the measurement template used in this report. The template is adapted from the template in Appendix~B of \citet{Smith2021} and is grouped into project metadata, the nine quality categories described in Section~\ref{sec:software-quality-attributes}, and repository metrics collected in the GitHub-style, GitStats-style, and SCC-style groups of Section~\ref{subsec:repository-metrics}. The full per-package responses are recorded in the measurement spreadsheet included in the supplementary project materials, with one row per question and one column per package. Each quality section ends with an overall impression score on a 1--10 scale.
+This appendix reproduces the structure of the measurement template used in this report. The template is adapted from the template in Appendix~B of \citet{Smith2021} and is grouped into project metadata, the nine quality categories described in Section~\ref{sec:software-quality-attributes}, and repository metrics collected in the GitHub-style, GitStats-style, and SCC-style groups of Section~\ref{subsec:repository-metrics}. A final group, the guideline artifacts used in the cross-domain comparison of Chapter~\ref{ch:comparison-research-software}, sits outside that template and is defined at the end of this appendix. The full per-package responses are recorded in the measurement spreadsheet included in the supplementary project materials, with one row per question and one column per package. Each quality section ends with an overall impression score on a 1--10 scale.
 
 \section*{Project Metadata}
 
@@ -154,6 +154,24 @@ Counts collected from the primary repository at the measurement date. For projec
     \item Number of closed pull requests.
     \item Number of open issues.
     \item Number of closed issues.
+\end{itemize}
+
+\section*{Guideline Artifacts}
+
+The questions below are not part of the template adapted from \citet{Smith2021}. They correspond to artifacts recommended by the nine community development guidelines compiled in the MI study~\citep{Smith2024MI}, and were recorded in a separate pass so that the cross-domain comparison in Section~\ref{sec:comparison-artifacts} reports a value on every row. Each is answered yes or no by inspecting the package's primary public repository together with its official documentation site; an artifact counts if the project publishes it in either place, which is a more permissive rule than counting only files held under version control. Where an artifact overlaps a question already in the template, the wording below states the exclusion that prevents the same evidence from being counted twice.
+
+\begin{itemize}
+    \item Is there a README file at the repository root?
+    \item Are there citation instructions? A \texttt{CITATION} file, or a section of the README or documentation giving a citation format. A bare link to a paper, with no instruction to cite it, does not count.
+    \item Is there a changelog document? A \texttt{CHANGELOG}, \texttt{NEWS}, or equivalent file, or a changelog page in the documentation. A repository release listing on its own does not count, since release notes are covered under Visibility and Transparency.
+    \item Are uninstall instructions documented? A removal procedure stated in the installation documentation, the README, or the documentation site. A package manager being capable of removal does not count unless the project documents it.
+    \item Is there an authors or contributors list? A file named \texttt{AUTHORS}, \texttt{CONTRIBUTORS}, or \texttt{MAINTAINERS}, or a named list in the README or documentation. A repository contributor graph does not count, since it is generated rather than authored.
+    \item Is there a code of conduct? A \texttt{CODE\_OF\_CONDUCT} file or a code-of-conduct page in the documentation.
+    \item Is there an acknowledgements or credits section? An explicit statement thanking funders, upstream projects, or named contributors. A licence or copyright notice does not count.
+    \item Is there a product roadmap? A \texttt{ROADMAP} file or a documentation page describing planned future work. An issue-tracker milestone list on its own does not count.
+    \item Is there a FAQ? A FAQ file, or a frequently-asked-questions page in the documentation or project wiki.
+    \item Is there design or architecture documentation? Developer-facing material describing the architecture or the rationale behind design decisions. API reference documentation and user manuals are excluded, since API documentation is a separate row.
+    \item Is there a test plan document? A document stating what is tested, how testing is carried out, or what coverage is expected. The test suite itself is excluded, since test cases are a separate row, as are continuous-integration configuration files.
 \end{itemize}
 
 Each substantive question above corresponds to one row in the measurement spreadsheet, with the per-package answer recorded in the column for that package. Including the supplementary entries (overall impression scores per category and the free-text additional-comments fields), the template contains approximately 108 fields per package.
