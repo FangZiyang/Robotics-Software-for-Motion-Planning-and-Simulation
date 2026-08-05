@@ -3,7 +3,7 @@
 
 This chapter compares the state of the practice between motion planning and simulation (MPS) software and other research software domains, especially Medical Imaging (MI) software~\citep{Smith2024MI} and Lattice Boltzmann Method (LBM) software~\citep{Smith2024LBM}. The goal is not to claim that one domain is better than another. The domains differ in age, user communities, computational goals, and measurement dates. The comparison identifies where MPS software follows patterns already observed in research software and where it appears to differ.
 
-Comparing against two specific domains is not sufficient on its own, because a difference between MPS and MI could reflect either a property of MPS or a change in research software practice generally between the two measurement dates. Following the LBM and MI studies, the comparison therefore uses a second reference point: published data on research software in general. Two kinds are available. The first is a set of nine community development guidelines that state which artifacts a research software project ought to have, used in Section~\ref{sec:comparison-artifacts} to judge MPS against what the community recommends rather than only against what other domains achieved. The second is cross-community survey evidence on tool adoption over time~\citep{Wilson2006, NguyenHoan2010, AlNoamany2018, Carver2022}, used in Section~\ref{sec:comparison-tools} to separate genuine differences in MPS practice from the general upward drift in version control and continuous integration.
+Comparing against two specific domains is not sufficient on its own, because a difference between MPS and MI could reflect either a property of MPS or a change in research software practice generally between the two measurement dates. Following the LBM and MI studies, the comparison therefore uses a second reference point: published data on research software in general. Two kinds of published data are used here. The first is a set of nine community development guidelines that state which artifacts a research software project ought to have, used in Section~\ref{sec:comparison-artifacts} to judge MPS against what the community recommends rather than only against what other domains achieved. The second is cross-community survey evidence on tool adoption over time~\citep{Wilson2006, NguyenHoan2010, AlNoamany2018, Carver2022}, used in Section~\ref{sec:comparison-tools} to separate genuine differences in MPS practice from the general upward drift in version control and continuous integration.
 
 Following the LBM study~\citep{Smith2024LBM}, the comparison uses three dimensions that map directly to RQ3, RQ4, and RQ5: repository artifacts, tool usage, and development principles, processes, and methodologies.
 
@@ -14,14 +14,13 @@ Rather than comparing the MPS counts only against the two prior domain studies, 
 
 Table~\ref{tab:guideline-artifact-comparison} reproduces the guideline recommendations and the MI results from Table~4 of the MI study~\citep{Smith2024MI}, adds the corresponding LBM column~\citep{Smith2024LBM}, and adds a new column for the MPS packages measured here. Each row is an artifact a guideline may recommend; a checkmark means that guideline recommends it. The last three columns report how often the artifact was actually found in each domain, using the MI study's frequency bands: Common ($>$67\% of packages), Uncommon (33--67\%), and Rare ($<$33\%).
 
-\begin{table}[p]
-\centering
-\caption{Recommended artifacts in nine research software development guidelines, compared with the artifacts present in three measured domains: motion planning and simulation (MPS, this study, 28 packages, May 2026), medical imaging (MI, 29 packages)~\citep{Smith2024MI}, and Lattice Boltzmann method (LBM, 24 packages)~\citep{Smith2024LBM}. A checkmark means the guideline in that column recommends the artifact in that row. Frequency bands: C = Common ($>$67\%), U = Uncommon (33--67\%), R = Rare ($<$33\%).}
-\label{tab:guideline-artifact-comparison}
+\begingroup
 \small
 \singlespacing
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}P{2.9cm}ccccccccccccc@{}}
+\begin{longtable}{@{}P{3.7cm}cccccccccccc@{}}
+\caption{Recommended artifacts in nine research software development guidelines, compared with the artifacts present in three measured domains: motion planning and simulation (MPS, this study, 28 packages, May 2026), medical imaging (MI, 29 packages)~\citep{Smith2024MI}, and Lattice Boltzmann method (LBM, 24 packages)~\citep{Smith2024LBM}. A checkmark means the guideline in that column recommends the artifact in that row. Frequency bands: C = Common ($>$67\%), U = Uncommon (33--67\%), R = Rare ($<$33\%).}
+\label{tab:guideline-artifact-comparison}\\
 \toprule
  & \multicolumn{9}{c}{\textbf{Recommended by guideline}} & \multicolumn{3}{c}{\textbf{Found in domain}} \\
 \cmidrule(lr){2-10}\cmidrule(l){11-13}
@@ -37,6 +36,25 @@ Table~\ref{tab:guideline-artifact-comparison} reproduces the guideline recommend
 & \rotatebox{90}{Orviz}
 & \textbf{MPS} & \textbf{MI} & \textbf{LBM} \\
 \midrule
+\endfirsthead
+\toprule
+ & \multicolumn{9}{c}{\textbf{Recommended by guideline}} & \multicolumn{3}{c}{\textbf{Found in domain}} \\
+\cmidrule(lr){2-10}\cmidrule(l){11-13}
+\textbf{Artifact}
+& \rotatebox{90}{USGS}
+& \rotatebox{90}{DLR}
+& \rotatebox{90}{SCRC}
+& \rotatebox{90}{GEP}
+& \rotatebox{90}{xSDK}
+& \rotatebox{90}{Trilinos}
+& \rotatebox{90}{EURISE}
+& \rotatebox{90}{CLARIAH}
+& \rotatebox{90}{Orviz}
+& \textbf{MPS} & \textbf{MI} & \textbf{LBM} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 LICENSE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & C & C & C \\
 README & & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & C & C & C \\
 CONTRIBUTING & & \checkmark & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & C & R & U \\
@@ -67,12 +85,11 @@ Design Doc.\ & & \checkmark & \checkmark & & \checkmark & & \checkmark & \checkm
 API Doc. & & & & & \checkmark & & \checkmark & \checkmark & \checkmark & C & R & R \\
 Test Plan & & \checkmark & & & & \checkmark & & & & R & & U \\
 Test Cases & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & C & U & U \\
-\bottomrule
-\end{tabular}
+\end{longtable}
 
-\smallskip
-{\footnotesize \textit{Notes:} A blank frequency cell reproduces a blank cell in the source table, meaning the study recorded the artifact as absent. Eleven MPS rows---README, CITATION, CHANGELOG, Uninstall, Authors, Code of Conduct, Acknowledgements, Prod.\ Roadmap, FAQ, Design Doc.\ and Test Plan---are not part of the measurement template used in Chapter~\ref{ch:measurement-results} and were measured separately for this table, as described below. $^{\dagger}$~The MPS template records a single ``getting started tutorial'' item, so the Getting started and Tutorials rows rest on the same measurement rather than on two independent checks.}
-\end{table}
+\vspace{-0.5\baselineskip}
+\noindent{\footnotesize \textit{Notes:} A blank frequency cell reproduces a blank cell in the source table, meaning the study recorded the artifact as absent. Eleven MPS rows---README, CITATION, CHANGELOG, Uninstall, Authors, Code of Conduct, Acknowledgements, Prod.\ Roadmap, FAQ, Design Doc.\ and Test Plan---are not part of the measurement template used in Chapter~\ref{ch:measurement-results} and were measured separately for this table, as described below. $^{\dagger}$~The MPS template records a single ``getting started tutorial'' item, so the Getting started and Tutorials rows rest on the same measurement rather than on two independent checks.\par}
+\endgroup
 
 Read across the MPS column, 20 of the 26 recommended artifacts are Common. The six exceptions fall into two groups. Three are Uncommon: an explicit code style guide (14 of 28 packages), documented uninstall instructions (10 of 28), and a FAQ (16 of 28). Three are Rare: a code of conduct (8 of 28), a published product roadmap (7 of 28), and a test plan (8 of 28). What the measured packages supply least often is therefore governance and forward-planning material, not technical documentation. The MI study reported a user manual for 22 of 29 packages~\citep{Smith2024MI}, against all 28 here; the LBM study found installation guides and tutorials common but API documentation Rare~\citep{Smith2024LBM}, whereas every MPS package provides API documentation.
 
@@ -110,17 +127,29 @@ Overall, MPS projects use modern repository and development tools consistently i
 \section[Comparison of Principles, Processes, and Methodologies]{Comparison of Principles, Processes, and\\ Methodologies}
 \label{sec:comparison-practices}
 
-Principles, processes, and methodologies are harder to assess from public artifacts alone, because process is partly social: repositories show issue trackers, pull requests, release notes, contribution guides, and workflows, but not how teams make design decisions, negotiate priorities, or conduct informal review outside the repository. This section is therefore the most provisional of the three. Both prior studies drew their process conclusions largely from developer interviews, and the MPS interview evidence has not yet been collected (Chapter~\ref{ch:developer-interviews}); the comparison below rests on public artifacts only and will be revised once that evidence is available.
+Principles, processes, and methodologies are harder to assess from public artifacts alone, because process is partly social: repositories show issue trackers, pull requests, release notes, contribution guides, and workflows, but not how teams make design decisions, negotiate priorities, or conduct informal review outside the repository. Both prior studies drew their process conclusions largely from developer interviews. This section therefore reads the public artifacts measured in Chapter~\ref{ch:measurement-results}, which show what a development process leaves behind in a repository, together with the developer interviews reported in Chapter~\ref{ch:developer-interviews}, which describe the process itself.
 
-Within that limitation, MPS projects show more visible process structure than many research software projects in prior studies. Twenty-five of 28 packages show evidence of a defined development process (see Section~\ref{sec:comparison-tools}), 27 of 28 publish release notes, and 26 of 28 provide contribution or code-review guidance. These indicate that many measured projects expect external users or contributors and have created at least minimal structures for that interaction.
+% TODO(interviews): once the interview findings in Chapter 7 are written up, add
+% the MPS process observations drawn from them to this section -- see the two
+% marked positions below. Do not invent findings; fill from the coded transcripts.
 
-This contrasts with the LBM discussion, where process evidence was often informal and was strengthened by interviews: LBM developers described small-team practices, lead developer roles, informal peer review, and issue tracking~\citep{Smith2024LBM}. The MPS interview component is reported separately (Chapter~\ref{ch:developer-interviews}).
+On the artifact side, MPS projects show more visible process structure than many research software projects in prior studies. Twenty-five of 28 packages show evidence of a defined development process (see Section~\ref{sec:comparison-tools}), 27 of 28 publish release notes, and 26 of 28 provide contribution or code-review guidance. These indicate that many measured projects expect external users or contributors and have created at least minimal structures for that interaction.
+
+This contrasts with the LBM discussion, where process evidence was often informal and was strengthened by interviews: LBM developers described small-team practices, lead developer roles, informal peer review, and issue tracking~\citep{Smith2024LBM}. Chapter~\ref{ch:developer-interviews} reports the corresponding MPS interview evidence on how the measured projects organize review, releases, and design decisions.
+
+% TODO(interviews) POSITION 1: insert a paragraph here comparing the MPS
+% interview account of process (team size, review practice, release management,
+% design decision making) against the LBM interview picture summarized above.
 
 The two RQ3 gaps identified in Section~\ref{sec:comparison-artifacts}---the coding-standard gap (14 of 28 packages) and the user-characteristics gap (1 of 28)---also limit the process picture. Without a stated coding standard, review has no written rule to appeal to; without documented user characteristics, there is no recorded statement of who the software is for, which weakens traceability between the intended audience and the design of tutorials, APIs, examples, and support channels.
+
+% TODO(interviews) POSITION 2: insert the interview evidence on whether these two
+% gaps are real gaps in practice or conventions that are followed but never
+% written down, and on how maintainers describe their intended users.
 
 Heterogeneity also affects the process comparison. A full simulator (Gazebo, Webots), a middleware platform (ROS~2), and a planning library (OMPL) do not share development needs: large ecosystem projects tend to expose more formal governance, release management, and contribution infrastructure, while smaller or older packages may offer source and documentation but little explicit process description. The commonality analysis (Chapter~\ref{ch:selected-software-commonality}) explains why different process expectations may be reasonable for different kinds of MPS software, so the 28 packages should not be treated as interchangeable.
 
 \section{Summary of Cross-Domain Findings}
 \label{sec:cross-domain-summary}
 
-Across the three dimensions, MPS matches or exceeds MI and LBM on most practical, integration-oriented artifacts and on much of the visible tooling, and it is stronger than both on design documentation; what remains scarce is governance and forward-planning material. Table~\ref{tab:guideline-artifact-comparison} shows the artifact side of that pattern against the community recommendations, with 20 of its 26 rows Common for MPS; the version-control and continuous-integration comparisons in Section~\ref{sec:comparison-tools} show that part of the apparent MPS lead reflects when and how each study measured rather than a difference in practice. The two RQ3 gaps---no explicit coding standard in half the sample, and documented user characteristics in a single package---persist across all three domains and are the clearest shared weakness. Chapter~\ref{ch:conclusions} answers RQ3--RQ5 individually.
+Across the three dimensions, MPS matches or exceeds MI and LBM on most practical, integration-oriented artifacts and on much of the visible tooling, and it is stronger than both on design documentation; what remains scarce is governance and forward-planning material. Table~\ref{tab:guideline-artifact-comparison} shows the artifact side of that pattern against the community recommendations, with 20 of its 26 rows Common for MPS; the version-control and continuous-integration comparisons in Section~\ref{sec:comparison-tools} show that part of the apparent MPS lead reflects when and how each study measured rather than a difference in practice. The two RQ3 gaps---no explicit coding standard in half the sample, and documented user characteristics in a single package---persist across all three domains and are a clear shared weakness. Chapter~\ref{ch:conclusions} answers RQ3--RQ5 individually.

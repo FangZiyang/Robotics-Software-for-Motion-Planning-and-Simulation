@@ -1,9 +1,9 @@
 \chapter{Ranking Projects by Quality Measure}
 \label{ch:measurement-results}
 
-This chapter answers RQ2 by ranking the 28 selected packages across the nine quality categories (Section~\ref{sec:software-quality-attributes}) and comparing the result with community-facing indicators. Sections~\ref{sec:repository-project-metadata}--\ref{sec:visibility-transparency-results} report the metadata and category-level findings; Section~\ref{sec:repository-metrics-results} gives the repository measures; Section~\ref{sec:overall-observations} presents the complete score matrix and AHP ranking; and Section~\ref{sec:quality-vs-community} compares the AHP ranking with repository stars. The May 2026 data capture the repositories, documentation, and project activity visible during measurement, so the results are public-artifact assessments rather than full product evaluations.
+This chapter answers RQ2 by ranking the 28 selected packages across the nine quality categories (Section~\ref{sec:software-quality-attributes}) and comparing the result with community-facing indicators. Sections~\ref{sec:repository-project-metadata}--\ref{sec:visibility-transparency-results} report the metadata and category-level findings; Section~\ref{sec:repository-metrics-results} gives the repository measures; Section~\ref{sec:overall-observations} presents the complete score matrix and AHP ranking; and Section~\ref{sec:quality-vs-community} compares the AHP ranking with repository stars. The May 2026 data capture the repositories, documentation, and project activity visible during measurement.
 
-Readers can browse the complete measurement dataset interactively on the \href{https://domainx.cas.mcmaster.ca}{DomainX project page}, under the \emph{Robotics Software for Motion Planning and Simulation} entry, which presents every package's raw scores together with the generated figures. The same package-by-question table is also archived with the thesis materials in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/AI-Agent/summary_measured.csv}{project repository}. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} later reports every package's nine impression scores.
+Readers can browse the complete measurement dataset interactively on the \href{https://domainx.cas.mcmaster.ca}{DomainX project page}, under the \emph{Robotics Software for Motion Planning and Simulation} entry, which presents every package's raw scores together with the generated figures. The same package-by-question table is also archived with the thesis materials in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/summary.csv}{project repository}. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} later reports every package's nine impression scores.
 
 \section{Repository and Project Metadata}
 \label{sec:repository-project-metadata}
@@ -13,7 +13,8 @@ Table~\ref{tab:summary-metadata} presents summary metadata for all 28 packages, 
 \begingroup
 \small
 \singlespacing
-\begin{longtable}{@{}P{2.2cm}P{2.7cm}rP{1.7cm}P{1.3cm}P{1.8cm}@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}P{2.2cm}P{2.7cm}rP{1.7cm}P{1.3cm}P{3.2cm}@{}}
 \caption{Summary metadata for the 28 selected software packages (May 2026). The Initial Release column records the date associated with the measured public repository: for packages with a single continuous open-source history this is the first public release, while for packages that were renamed, re-licensed, or migrated to open source after an earlier proprietary or pre-release phase (for example CoppeliaSim, MuJoCo, Webots, Gazebo, PhysX), the date reflects that later event rather than the project's original creation.}
 \label{tab:summary-metadata}\\
 \toprule
@@ -141,7 +142,7 @@ Correctness and verifiability averaged 7.7 (5--10). Gazebo and Drake scored 10; 
 
 Surface reliability covers only the interactions performed during measurement: installation and initial tutorial use.
 
-The two installation breakages noted in Section~\ref{sec:installability-results} (OpenRAVE, YARP) feed surface reliability: OpenRAVE displayed a descriptive error message, whereas the YARP measurement record contains no captured error text. YARP's error-message quality therefore could not be assessed from the retained evidence.
+The two installation breakages noted in Section~\ref{sec:installability-results} (OpenRAVE, YARP) lower surface reliability: OpenRAVE displayed a descriptive error message, whereas the YARP measurement record contains no captured error text, so YARP's error-message quality could not be assessed from the retained evidence. Both breakages were recoverable and neither package broke during tutorial testing, so the effect on their scores is limited: OpenRAVE received 8 and YARP 7.
 
 Surface reliability had a mean of 7.8 (6--10). Gazebo and Drake scored 10; GraspIt!, Newton~Dynamics, and PhysX scored 6.
 
@@ -295,12 +296,12 @@ Table~\ref{tab:repository-metrics} presents key repository metrics for all 28 pa
 
 \begin{table}[p]
 \centering
-\caption{Repository metrics for the 28 selected packages, listed alphabetically. Values are from the May 2026 measurement except the starred ODE host-specific fields, which were collected manually on July~15, 2026.}
+\caption{Repository metrics for the 28 selected packages, listed alphabetically. Values are from the May 2026 measurement unless a table note states otherwise.}
 \label{tab:repository-metrics}
 \small
 \singlespacing
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}P{2.2cm}rrrrrr@{}}
+\begin{tabular}{@{}P{3.4cm}rrrrrr@{}}
 \toprule
 \textbf{Software} & \multicolumn{1}{c}{\textbf{\shortstack{Stars /\\watchers}}} & \textbf{Forks} & \textbf{Commits} & \multicolumn{1}{c}{\textbf{\shortstack{Code\\lines}}} & \multicolumn{1}{c}{\textbf{\shortstack{Comment\\lines (\%)}}} & \multicolumn{1}{c}{\textbf{\shortstack{Issues\\closed (\%)}}} \\
 \midrule
@@ -334,9 +335,13 @@ Webots & 4,345 & 2,025 & 15,746 & 581,442 & 1.9\% & 87.9\% \\
 YARP & 590 & 214 & 19,020 & 843,982 & 15.1\% & 82.3\% \\
 \bottomrule
 \end{tabular}
-\end{table}
 
-\noindent\textit{Notes:} ROS~2 code line and comment counts are not directly comparable because the ROS~2 organization spans hundreds of repositories. $^*$~ODE is hosted on Bitbucket. A manual query of its public API on July~15, 2026 returned 7 watchers, 0 forks, and 63 issues in closed states among 88 total issues (71.6\%). Bitbucket watchers are not treated as GitHub stars in the cross-platform ranking below. The ``code lines'' column reports SCC-measured code lines in the primary measured repository. $^\dagger$~PhysX and $^\ddagger$~Newton Dynamics carry the repository-identity caveats of Section~\ref{sec:repository-project-metadata} (public SDK only; post-migration repository), as does the OROCOS (KDL) row; Newton Dynamics' star and fork counts exclude the project's original repository (roughly 1{,}000 stars as of June 2026).
+\smallskip
+\begin{minipage}{\textwidth}
+\footnotesize\singlespacing\raggedright
+\textit{Notes:} Code lines are SCC-measured in the primary measured repository. ROS~2 code and comment counts are omitted because its organization spans hundreds of repositories, and the OROCOS row covers the KDL repository only. The three marked packages carry the repository-identity caveats of Section~\ref{sec:repository-project-metadata}: ODE$^*$ is hosted on Bitbucket, so its marked fields come from a manual query of that host's public API on July~15, 2026 and its watchers are not treated as GitHub stars; PhysX$^\dagger$ is the public open-source SDK repository only; Newton~Dynamics$^\ddagger$ is the post-migration repository, so its stars and forks exclude the project's original repository (roughly 1{,}000 stars as of June 2026).
+\end{minipage}
+\end{table}
 
 GitHub stars (a rough proxy for community attention) span almost three orders of magnitude, from 24 (OpenRTM-aist, and Newton Dynamics with the repository-migration caveat noted under Table~\ref{tab:repository-metrics}) to 18,159 (AirSim). The median among the 27 packages with GitHub star data is approximately 2,050. Stars accumulate with repository age, are lost or split when a project migrates, and are unavailable or differently defined on other hosts. They therefore measure attention to a particular repository rather than adoption or engineering quality, the same limitations noted in the LBM assessment~\citep{Smith2024LBM}; Section~\ref{sec:threat-construct-validity} treats this as a construct-validity threat. AirSim leads in stars but is not among the top-scoring packages in most categories. Gazebo shows the reverse pattern, most likely because its community predates the current GitHub organization and often reaches it through ROS rather than its repository page.
 
@@ -347,46 +352,47 @@ Against the 10\% comment-density threshold used by the maintainability calculato
 \section{Overall Observations}
 \label{sec:overall-observations}
 
-Table~\ref{tab:overall-impressions} reports the complete matrix of 1--10 impression scores assigned with the Domain~X Appendix~C calculator. Its arithmetic mean is retained as a descriptive check, while the equal-weight AHP result in Figure~\ref{fig:ahp-ranking} is the ranking used in this chapter. Figure~\ref{fig:quality-heatmap} displays the score matrix, and Figure~\ref{fig:category-distribution} shows the within-category score distributions.
+Table~\ref{tab:overall-impressions} reports the complete matrix of 1--10 impression scores assigned with the Domain~X Appendix~C calculator, ordered by AHP rank. The arithmetic mean is retained as a descriptive check, while the equal-weight AHP result in Figure~\ref{fig:ahp-ranking} is the ranking used in this chapter. Figure~\ref{fig:quality-heatmap} displays the score matrix, and Figure~\ref{fig:category-distribution} shows the within-category score distributions.
 
 \begin{table}[p]
 \centering
-\caption{Overall impression scores by quality category (1--10 scale) with an unweighted per-package mean. I = Installability, C = Correctness, SR = Surface Reliability, SRo = Surface Robustness, SU = Surface Usability, M = Maintainability, Re = Reusability, SUnd = Surface Understandability, VT = Visibility/Transparency. The Mean column is the simple arithmetic mean of the nine category scores.}
+\caption{Overall impression scores by quality category (1--10 scale) with an unweighted per-package mean. Rank is the equal-weight AHP rank of Table~\ref{tab:quality-vs-community}, which also orders the rows. I = Installability, C = Correctness, SR = Surface Reliability, SRo = Surface Robustness, SU = Surface Usability, M = Maintainability, Re = Reusability, SUnd = Surface Understandability, VT = Visibility/Transparency.}
 \label{tab:overall-impressions}
 \small
 \singlespacing
-\begin{tabular}{@{}P{2.5cm}cccccccccc@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cP{2.5cm}cccccccccc@{}}
 \toprule
-\textbf{Software} & \textbf{I} & \textbf{C} & \textbf{SR} & \textbf{SRo} & \textbf{SU} & \textbf{M} & \textbf{Re} & \textbf{SUnd} & \textbf{VT} & \textbf{Mean} \\
+\textbf{Rank} & \textbf{Software} & \textbf{I} & \textbf{C} & \textbf{SR} & \textbf{SRo} & \textbf{SU} & \textbf{M} & \textbf{Re} & \textbf{SUnd} & \textbf{VT} & \textbf{Mean} \\
 \midrule
-AirSim & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 7 & 7 & 7.8 \\
-Bullet/\allowbreak{}PyBullet & 9 & 7 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 7.4 \\
-CARLA & 7 & 8 & 8 & 7 & 8 & 8 & 8 & 7 & 8 & 7.7 \\
-CoppeliaSim & 8 & 8 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 7.4 \\
-DART & 8 & 8 & 8 & 7 & 7 & 8 & 8 & 7 & 7 & 7.6 \\
-Drake & 7 & 10 & 10 & 9 & 9 & 9 & 8 & 8 & 9 & 8.8 \\
-Flightmare & 7 & 6 & 7 & 8 & 6 & 4 & 6 & 6 & 5 & 6.1 \\
-Gazebo & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10.0 \\
-GraspIt! & 5 & 5 & 6 & 5 & 5 & 4 & 5 & 5 & 5 & 5.0 \\
-Habitat & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8.0 \\
-MORSE & 9 & 8 & 8 & 8 & 8 & 8 & 5 & 6 & 5 & 7.2 \\
-MoveIt! & 7 & 9 & 9 & 8 & 9 & 9 & 9 & 9 & 9 & 8.7 \\
-MRPT & 8 & 8 & 7 & 8 & 7 & 8 & 8 & 8 & 8 & 7.8 \\
-MuJoCo & 7 & 7 & 8 & 8 & 8 & 8 & 9 & 8 & 8 & 7.9 \\
-Newton Dynamics & 6 & 5 & 6 & 6 & 5 & 5 & 6 & 6 & 5 & 5.6 \\
-ODE & 4 & 6 & 7 & 7 & 6 & 6 & 7 & 7 & 7 & 6.3 \\
-OMPL & 9 & 9 & 9 & 8 & 8 & 8 & 9 & 9 & 9 & 8.7 \\
-OpenRAVE & 8 & 8 & 8 & 7 & 8 & 8 & 7 & 8 & 7 & 7.7 \\
-OpenRTM-aist & 7 & 8 & 7 & 7 & 6 & 7 & 6 & 7 & 7 & 6.9 \\
-OROCOS & 7 & 8 & 7 & 6 & 6 & 6 & 7 & 6 & 6 & 6.6 \\
-PhysX (OSS) & 4 & 6 & 6 & 6 & 7 & 8 & 8 & 8 & 8 & 6.8 \\
-Pinocchio & 10 & 9 & 9 & 8 & 8 & 9 & 9 & 8 & 8 & 8.7 \\
-Project Chrono & 7 & 8 & 8 & 7 & 7 & 8 & 7 & 7 & 8 & 7.4 \\
-ROS~2 & 8 & 9 & 9 & 8 & 9 & 9 & 9 & 8 & 9 & 8.7 \\
-Simbody & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7.0 \\
-SOFA & 6 & 6 & 8 & 7 & 6 & 7 & 7 & 7 & 7 & 6.8 \\
-Webots & 8 & 8 & 8 & 7 & 8 & 8 & 8 & 7 & 8 & 7.8 \\
-YARP & 7 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 8 & 7.3 \\
+1 & Gazebo & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10.0 \\
+2 & Drake & 7 & 10 & 10 & 9 & 9 & 9 & 8 & 8 & 9 & 8.8 \\
+3 & MoveIt! & 7 & 9 & 9 & 8 & 9 & 9 & 9 & 9 & 9 & 8.7 \\
+4 & Pinocchio & 10 & 9 & 9 & 8 & 8 & 9 & 9 & 8 & 8 & 8.7 \\
+5 & ROS~2 & 8 & 9 & 9 & 8 & 9 & 9 & 9 & 8 & 9 & 8.7 \\
+6 & OMPL & 9 & 9 & 9 & 8 & 8 & 8 & 9 & 9 & 9 & 8.7 \\
+7 & Habitat & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8.0 \\
+8 & MuJoCo & 7 & 7 & 8 & 8 & 8 & 8 & 9 & 8 & 8 & 7.9 \\
+9 & MRPT & 8 & 8 & 7 & 8 & 7 & 8 & 8 & 8 & 8 & 7.8 \\
+10 & AirSim & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 7 & 7 & 7.8 \\
+11 & Webots & 8 & 8 & 8 & 7 & 8 & 8 & 8 & 7 & 8 & 7.8 \\
+12 & OpenRAVE & 8 & 8 & 8 & 7 & 8 & 8 & 7 & 8 & 7 & 7.7 \\
+13 & CARLA & 7 & 8 & 8 & 7 & 8 & 8 & 8 & 7 & 8 & 7.7 \\
+14 & MORSE & 9 & 8 & 8 & 8 & 8 & 8 & 5 & 6 & 5 & 7.2 \\
+15 & DART & 8 & 8 & 8 & 7 & 7 & 8 & 8 & 7 & 7 & 7.6 \\
+16 & Bullet/\allowbreak{}PyBullet & 9 & 7 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 7.4 \\
+17 & Project Chrono & 7 & 8 & 8 & 7 & 7 & 8 & 7 & 7 & 8 & 7.4 \\
+17 & CoppeliaSim & 8 & 8 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 7.4 \\
+19 & YARP & 7 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 8 & 7.3 \\
+20 & PhysX (OSS) & 4 & 6 & 6 & 6 & 7 & 8 & 8 & 8 & 8 & 6.8 \\
+21 & Simbody & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7.0 \\
+22 & OpenRTM-aist & 7 & 8 & 7 & 7 & 6 & 7 & 6 & 7 & 7 & 6.9 \\
+23 & SOFA & 6 & 6 & 8 & 7 & 6 & 7 & 7 & 7 & 7 & 6.8 \\
+24 & OROCOS & 7 & 8 & 7 & 6 & 6 & 6 & 7 & 6 & 6 & 6.6 \\
+25 & ODE & 4 & 6 & 7 & 7 & 6 & 6 & 7 & 7 & 7 & 6.3 \\
+26 & Flightmare & 7 & 6 & 7 & 8 & 6 & 4 & 6 & 6 & 5 & 6.1 \\
+27 & Newton Dynamics & 6 & 5 & 6 & 6 & 5 & 5 & 6 & 6 & 5 & 5.6 \\
+28 & GraspIt! & 5 & 5 & 6 & 5 & 5 & 4 & 5 & 5 & 5 & 5.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
