@@ -127,24 +127,24 @@ Overall, MPS projects use modern repository and development tools consistently i
 \section[Comparison of Principles, Processes, and Methodologies]{Comparison of Principles, Processes, and\\ Methodologies}
 \label{sec:comparison-practices}
 
-Principles, processes, and methodologies are harder to assess from public artifacts alone, because process is partly social: repositories show issue trackers, pull requests, release notes, contribution guides, and workflows, but not how teams make design decisions, negotiate priorities, or conduct informal review outside the repository. Both prior studies drew their process conclusions largely from developer interviews. This section therefore reads the public artifacts measured in Chapter~\ref{ch:measurement-results}, which show what a development process leaves behind in a repository, together with the developer interviews reported in Chapter~\ref{ch:developer-interviews}, which describe the process itself.
+Principles, processes, and methodologies are harder to assess from public artifacts alone, because process is partly social: repositories show issue trackers, pull requests, release notes, contribution guides, and workflows, but not how teams make design decisions, negotiate priorities, or conduct informal review outside the repository. Both prior studies drew their process conclusions largely from developer interviews. This section therefore reads the public artifacts measured in Chapter~\ref{ch:measurement-results}, which show what a development process leaves behind in a repository, together with the developer evidence reported in Chapter~\ref{ch:developer-interviews}, which describes the process itself.
 
-% TODO(interviews): once the interview findings in Chapter 7 are written up, add
-% the MPS process observations drawn from them to this section -- see the two
-% marked positions below. Do not invent findings; fill from the coded transcripts.
+% TODO(interview data): once the findings in Chapter 7 are written up, add the MPS
+% process observations drawn from them to this section -- see the two marked
+% positions below. Do not invent findings; fill from the coded responses.
 
 On the artifact side, MPS projects show more visible process structure than many research software projects in prior studies. Twenty-five of 28 packages show evidence of a defined development process (see Section~\ref{sec:comparison-tools}), 27 of 28 publish release notes, and 26 of 28 provide contribution or code-review guidance. These indicate that many measured projects expect external users or contributors and have created at least minimal structures for that interaction.
 
-This contrasts with the LBM discussion, where process evidence was often informal and was strengthened by interviews: LBM developers described small-team practices, lead developer roles, informal peer review, and issue tracking~\citep{Smith2024LBM}. Chapter~\ref{ch:developer-interviews} reports the corresponding MPS interview evidence on how the measured projects organize review, releases, and design decisions.
+This contrasts with the LBM discussion, where process evidence was often informal and was strengthened by interviews: LBM developers described small-team practices, lead developer roles, informal peer review, and issue tracking~\citep{Smith2024LBM}. Chapter~\ref{ch:developer-interviews} reports the corresponding MPS developer evidence on how the measured projects organize review, releases, and design decisions.
 
-% TODO(interviews) POSITION 1: insert a paragraph here comparing the MPS
-% interview account of process (team size, review practice, release management,
+% TODO(interview data) POSITION 1: insert a paragraph here comparing the MPS
+% developer account of process (team size, review practice, release management,
 % design decision making) against the LBM interview picture summarized above.
 
 The two RQ3 gaps identified in Section~\ref{sec:comparison-artifacts}---the coding-standard gap (14 of 28 packages) and the user-characteristics gap (1 of 28)---also limit the process picture. Without a stated coding standard, review has no written rule to appeal to; without documented user characteristics, there is no recorded statement of who the software is for, which weakens traceability between the intended audience and the design of tutorials, APIs, examples, and support channels.
 
-% TODO(interviews) POSITION 2: insert the interview evidence on whether these two
-% gaps are real gaps in practice or conventions that are followed but never
+% TODO(interview data) POSITION 2: insert the developer evidence on whether these
+% two gaps are real gaps in practice or conventions that are followed but never
 % written down, and on how maintainers describe their intended users.
 
 Heterogeneity also affects the process comparison. A full simulator (Gazebo, Webots), a middleware platform (ROS~2), and a planning library (OMPL) do not share development needs: large ecosystem projects tend to expose more formal governance, release management, and contribution infrastructure, while smaller or older packages may offer source and documentation but little explicit process description. The commonality analysis (Chapter~\ref{ch:selected-software-commonality}) explains why different process expectations may be reasonable for different kinds of MPS software, so the 28 packages should not be treated as interchangeable.

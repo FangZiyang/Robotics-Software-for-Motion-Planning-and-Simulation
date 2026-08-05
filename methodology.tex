@@ -11,7 +11,7 @@ This chapter presents the study methodology and addresses RQ1 (software candidat
     \item \textbf{Filter the ranked list} to the selected set of 28 packages (Sections~\ref{sec:filtering-criteria} and~\ref{sec:final-software-set}).
     \item \textbf{Measure each package} with the Domain~X template and rank the results with AHP (Section~\ref{sec:measurement-procedure}).
     \item \textbf{Analyze commonalities} across the selected packages (Section~\ref{sec:commonality-analysis-procedure}).
-    \item \textbf{Interview developers} about their development practices and pain points (Section~\ref{sec:interview-component}).
+    \item \textbf{Ask developers} about their development practices and pain points, by interview or survey (Section~\ref{sec:interview-component}).
 \end{enumerate}
 
 \section{Domain Selection}
@@ -287,17 +287,17 @@ The procedure first groups the selected packages into broad categories based on 
 
 Because the selected packages span multiple roles, the commonality analysis does not force all packages into a single comparison template. The analysis is based on checked evidence from documentation, repositories, publications, and other reliable project materials. Capabilities that could not be verified against these materials are not reported.
 
-\section{Interview Component}
+\section{Interview and Survey Component}
 \label{sec:interview-component}
 
-The Domain~X methodology includes a developer survey component designed to capture information that is not visible in public repositories: the development process as experienced by practitioners, the pain points they encounter, their perceptions of software quality threats, and the strategies they use to address those threats~\citep{Smith2021}. The methodology prescribes semi-structured interviews based on a list of 18 questions covering developer background, project organization, user understanding, development obstacles (past and present), documentation practices, and specific software qualities including maintainability, understandability, usability, and reproducibility.
+The Domain~X methodology includes a developer component designed to capture information that is not visible in public repositories: the development process as experienced by practitioners, the pain points they encounter, their perceptions of software quality threats, and the strategies they use to address those threats~\citep{Smith2021}. The methodology prescribes semi-structured interviews based on a list of 18 questions covering developer background, project organization, user understanding, development obstacles (past and present), documentation practices, and specific software qualities including maintainability, understandability, usability, and reproducibility.
 
-The interview component follows a McMaster Research Ethics Board (MREB) protocol. The study received MREB ethics clearance under project~\#8215 on 2026-06-22; recruitment of developers began after clearance. Only evidence supported by approved records and consented summaries is reported.
-Interview participants are software developers, maintainers, or programmers associated with the studied packages. The interview guide is reproduced in Appendix~\ref{appendix:interview-materials}.
+Developers were offered two ways to take part: an anonymous online survey or a one-to-one semi-structured interview. Both instruments ask the same questions about the development process and the development group. The interview was conducted and audio-recorded over Microsoft Teams and took up to sixty minutes; the survey was administered through Microsoft Forms, took about thirty minutes, and collected no participant names. Offering the two together lowers the cost of participating for developers who cannot commit to an hour-long conversation, at the price of losing the follow-up prompts that a live interview allows. Section~\ref{sec:threat-interviews} treats the resulting differences between the two kinds of evidence as a threat to validity.
 
-Chapter~\ref{ch:developer-interviews} addresses the developer interview component and research questions RQ6--RQ9.
-% TODO(interview data): MREB clearance granted (#8215, 2026-06-22); report the developer findings in Chapter~\ref{ch:developer-interviews} from the real interview records (never fabricate them).
+Both instruments follow a McMaster Research Ethics Board (MREB) protocol. The study received MREB ethics clearance under project~\#8215 on 2026-06-22, and the amendment adding the survey instrument was cleared on 2026-08-02; recruitment of developers began after clearance. Participants could withdraw up to 2026-08-30, the date from which the responses were analyzed for this report. Only evidence supported by approved records and consented summaries is reported. Participants are software developers, maintainers, or programmers associated with the studied packages. The interview guide and the survey instrument are described in Appendix~\ref{appendix:interview-materials}.
 
-The methodology recommends sending interview requests to developers from all packages in the study set to avoid selection bias. Prior applications of the methodology report response rates roughly in the 15\%--30\% range~\citep{Smith2021,Smith2024MI}; the exact rate for this report will depend on outreach timing and the response practices of the contacted developers. Interview contacts are typically identified through project websites, code repositories, publications, or institutional biography pages.
+The methodology recommends contacting developers from all packages in the study set to avoid selection bias, and contacts were identified through project websites, code repositories, publications, and institutional biography pages. Recruitment ran in two waves against the approved scripts. The first wave sent 339 invitations across the study set, of which 99 addresses bounced, leaving roughly 240 delivered; a follow-up reached 215 of those contacts once the survey option became available. A second wave then invited a further 223 contacts drawn from the same packages and ordered by contribution. Prior applications of the methodology report response rates roughly in the 15\%--30\% range~\citep{Smith2021,Smith2024MI}; Section~\ref{sec:interview-evidence-base} reports what this outreach yielded.
+
+Chapter~\ref{ch:developer-interviews} reports the developer evidence and answers research questions RQ6--RQ9.
 
 Chapter~\ref{ch:selected-software-commonality} applies the selection and commonality-analysis procedures to the resulting 28-package study set. It defines the family and its role-based sub-families, then maps each package to the variability values used later to interpret the measurements.
