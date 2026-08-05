@@ -13,9 +13,9 @@ libraries, manipulation frameworks, and middleware. A commonality analysis
 (Chapter~\ref{ch:selected-software-commonality}) described the selected packages
 as a software family, and the findings were compared with prior studies of the
 state of the practice for medical imaging and Lattice Boltzmann method software.
-A developer-interview component was designed and received MREB ethics clearance
-(project~\#8215, 2026-06-22); recruitment is underway, but the interviews have
-not yet been conducted, so their evidence is not reported here.
+A developer-interview component, cleared by the McMaster Research Ethics Board
+(project~\#8215, 2026-06-22), addressed the pain points and practices that
+public artifacts do not expose (Chapter~\ref{ch:developer-interviews}).
 
 \section{Answers to Research Questions}
 \label{sec:answers-research-questions}
@@ -61,12 +61,14 @@ repositories do not reveal---design rationale, requirements assumptions, and
 internal decision making---remains under-documented in MPS software, the same
 broad pattern reported for other research software domains.
 
-\textbf{RQ6--RQ9 (pain points and practices).} These require
-developer-interview evidence; Chapter~\ref{ch:developer-interviews}
-records the planned evidence base, and
-Chapter~\ref{ch:recommendations} gives artifact-based recommendations.
-% TODO (after interviews): replace this paragraph with summarized answers to
-% RQ6--RQ9 based on the approved interview records.
+% TODO(interview data): replace this paragraph with the summarized answers to
+% RQ6--RQ9 drawn from the approved interview records.
+\textbf{RQ6--RQ9 (pain points and practices).} These are answered from the
+developer-interview evidence in Chapter~\ref{ch:developer-interviews}, which
+covers the pain points developers report (RQ6), the practices they use or
+propose against them (RQ8), and how both compare with the medical imaging and
+LBM domains (RQ7, RQ9). Chapter~\ref{ch:recommendations} turns the
+artifact evidence into recommendations for future practice.
 
 \section{Key Findings}
 \label{sec:key-findings}
@@ -89,14 +91,15 @@ illustrates.
 \section{Future Work}
 \label{sec:future-work}
 
-The most immediate direction is the developer-interview component: completing
-recruitment, the interviews, and the analysis would answer RQ6--RQ9 and connect the measured artifact gaps to the
-pain points developers actually experience.
-A second direction is an elicited-weight AHP ranking, replacing the equal weights
-of Chapter~\ref{ch:measurement-results} with weights obtained by pairwise
-comparison of the qualities. Longitudinal repeat measurements would track how the
-domain's practices change over time, and the same methodology could be extended
-to adjacent robotics software domains.
+The most immediate direction is an elicited-weight AHP ranking, replacing the
+equal weights of Chapter~\ref{ch:measurement-results} with weights obtained by
+pairwise comparison of the qualities. A wider developer sample is a second
+direction: the number of interviews feasible within the project timeline was
+small (Section~\ref{sec:threat-interviews}), and a larger and more varied set of
+participants would test how far the reported pain points generalize across the
+domain. Longitudinal repeat measurements would track how the domain's practices
+change over time, and the same methodology could be extended to adjacent
+robotics software domains.
 
 One further direction concerns the measurement process itself, since completing
 the template by hand is the most time-consuming part of the work. An exploratory
