@@ -61,14 +61,42 @@ repositories do not reveal---design rationale, requirements assumptions, and
 internal decision making---remains under-documented in MPS software, the same
 broad pattern reported for other research software domains.
 
-% TODO(interview data): replace this paragraph with the summarized answers to
-% RQ6--RQ9 drawn from the approved interview and survey records.
-\textbf{RQ6--RQ9 (pain points and practices).} These are answered from the
-developer evidence in Chapter~\ref{ch:developer-interviews}, which covers the
-pain points developers report (RQ6), the practices they use or propose against
-them (RQ8), and how both compare with the medical imaging and LBM domains
-(RQ7, RQ9). Chapter~\ref{ch:recommendations} turns the artifact evidence into
-recommendations for future practice.
+\textbf{RQ6 (pain points).} Three developers speaking for five of the 28
+packages raised ten pain points in four groups
+(Chapter~\ref{ch:developer-interviews}): capacity and adoption, the cost of the
+development process, design commitment, and verification. One, technical debt in
+an API and module structure, was reported as solved. The interview guide's
+four-stage decomposition of development fitted none of the three accounts. With
+seven of the ten entries drawn from a single interview, the set is evidence of
+range and not of distribution.
+
+\textbf{RQ7 (cross-domain comparison).} Capacity, correctness, and usability
+recur from the medical imaging and LBM domains~\citep{Smith2024MI,Smith2024LBM}.
+Two pain points take a form neither study reports: competition for users against
+industrially marketed alternatives, and the cost of a review process strong
+enough to slow delivery. Funding as a standing problem was not raised, nor was
+the shortage of software development experience the LBM study
+reports~\citep{Smith2024LBM}; the teams described are staffed largely by
+doctoral graduates and career engineers, which explains that difference more
+readily than any property of the domain.
+
+\textbf{RQ8 (practices in use).} No practice was described against adoption. The
+other pain points drew specific ones: verification is addressed by testing
+components in isolation and by publishing results others can re-run; design
+commitment by restricting scope, cutting it when maintenance demands, and
+refactoring continuously; capacity by scoping a technical problem and funding it
+as such. On the qualities measured in Chapter~\ref{ch:measurement-results}, the
+developer evidence adds what artifacts cannot show: whether tests are enforced
+as a merge condition or merely present, and how a simulation is engineered to
+reproduce its own results, a quality the template does not ask about.
+
+\textbf{RQ9 (practices beyond current use).} Two of the practices above are
+candidates for transfer to the rest of the domain, both in use at a single
+project: verification against manufactured solutions and reference
+implementations, and funding a bounded remediation project against a defined
+scope. Chapter~\ref{ch:recommendations} carries both forward. Nothing was
+proposed against adoption or against the delay the review gate imposes, and
+those two silences bound what the developer evidence can offer.
 
 \section{Key Findings}
 \label{sec:key-findings}
