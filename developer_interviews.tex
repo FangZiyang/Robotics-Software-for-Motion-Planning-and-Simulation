@@ -1,53 +1,175 @@
 \chapter{Developer Interviews and Survey}
 \label{ch:developer-interviews}
 
-The public-artifact measurements in Chapters~\ref{ch:selected-software-commonality} through~\ref{ch:comparison-research-software} answer RQ1--RQ5. RQ6--RQ9 require evidence from developers about pain points, practices, and cross-domain lessons that are not fully visible in public repositories. This chapter reports that evidence. Sections follow reporting flow rather than question order: the pain-point summary (RQ6) is followed by the practices addressing those pain points (RQ8), and the closing comparison treats RQ7 and RQ9 together.
-
-Developers contributed through one of two instruments, an anonymous online survey or a semi-structured interview, both covering the same questions. The protocol, recruitment logic, ethics status, and analysis procedure for both are described in Section~\ref{sec:interview-component} of Chapter~\ref{ch:methodology}. Responses are reported together except where the two instruments support different claims, in which case the source is named.
+RQ1--RQ5 are answered from public artifacts in Chapters~\ref{ch:methodology} through~\ref{ch:comparison-research-software}. RQ6--RQ9 need evidence from developers about pain points, practices, and cross-domain lessons that public repositories do not fully show, and this chapter reports that evidence. The sections follow reporting flow instead of question order: the evidence base, then the pain points (RQ6), then the practices addressing them (RQ8), then an analysis organized around the qualities measured in Chapter~\ref{ch:measurement-results}. A separate section covers LLM-based tooling, which the measurement template does not reach, and the closing comparison treats RQ7 and RQ9 together. Section~\ref{sec:interview-component} describes the protocol, recruitment logic, ethics status, and instruments.
 
 \section{Evidence Base}
 \label{sec:interview-evidence-base}
 
-% TODO(interview data): state here the number of projects contacted, how many
-% developers answered by interview and how many by survey, the MPS packages they
-% represent, the form of the analysis records, and any limits imposed by consent
-% or confidentiality.
-This section records how many projects were contacted, how many developers took part through each instrument, which MPS packages they represent, what form the analysis records take, and what limits consent and confidentiality place on reporting.
+Three developers took part, all of them through the semi-structured interview and none through the survey. The interviews were held on July~9, July~17, and August~5, 2026, and ran for 49, 36, and 24 minutes. No survey responses were available for analysis at the cut-off date, so every finding below rests on the interview instrument alone and the survey-specific considerations in Section~\ref{sec:threat-interviews} do not bear on it.
+% TODO(interview data): before submission, re-check the Microsoft Forms export and
+% update the counts here if further interviews or survey returns arrive by the
+% 2026-08-30 analysis date given in Section~\ref{sec:interview-component}.
 
-The developer evidence complements the repository evidence used earlier in the report. Public artifacts show visible practices, such as documentation, issue tracking, releases, test evidence, and continuous-integration configuration. Developers reach less visible information, such as internal decision making, perceived development obstacles, informal review practices, funding or time constraints, and the reasons behind particular engineering choices.
+Table~\ref{tab:interview-participants} records what each interview covers. Between them the three participants speak first-hand for five of the 28 measured packages, but not all five accounts describe present-day practice. One participant architected two packages in sequence and used the earlier one as a deliberate contrast to the later. A second founded two packages between 2009 and 2013 and, apart from minor contributions immediately afterwards, has not worked on either since; that account describes each project's founding period, and is marked as historical wherever the distinction matters.
+
+\begin{table}[H]
+\centering
+\caption{Coverage of the three developer interviews.}
+\label{tab:interview-participants}
+\begin{tabular}{@{}P{2.5cm}P{5.4cm}P{3.4cm}r@{}}
+\toprule
+\textbf{Package(s)} & \textbf{Relationship to the project} & \textbf{Period described} & \textbf{Length} \\
+\midrule
+Drake, Simbody & Chief architect of Simbody; architect of Drake's simulation component & Current; earlier practice for Simbody & 49 min \\
+OMPL, MoveIt!  & Founding developer of both packages & 2009--2013 & 36 min \\
+SOFA           & Project coordination and governance & Current & 24 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three participants is a response rate well below the 15\%--30\% range that prior applications of the methodology report, so the evidence below shows the range of practice in the domain but says nothing about its distribution; Section~\ref{sec:threat-interviews} treats the consequences as a threat to validity. Two reporting conventions follow from the small sample and from the approved consent terms, which link interview content to the software and not to the person: findings are attributed to a package and never to a named developer, and counts are given out of three instead of as percentages.
 
 \section{Overview of Developer Pain Points}
 \label{sec:developer-pain-points-overview}
 
-% TODO(interview data): summarize the recurring pain points, grouped by the
-% categories that emerged from the coded responses.
-This section summarizes the recurring pain points reported by MPS developers (RQ6) and distinguishes domain-wide themes from issues specific to one package or software role.
+Question~6 of the interview guide (Appendix~\ref{appendix:interview-materials}) asks for the most significant pain points in requirements definition, design, implementation, and verification. Only one answer stayed inside that frame, and it did so nominally: the SOFA participant named implementation but blamed the size of the development group, not the implementation activity itself. The Drake participant asked whether the answer had to be one of the four stages and then named adoption, describing the development process itself as smooth. The OMPL and MoveIt! participant declined to isolate a single stage, saying the difficulties run across all of them, and named verification only when asked directly. The four-stage decomposition, in short, did not match how any of the three explained the cause of their difficulties, so Table~\ref{tab:interview-pain-points} groups the answers under categories taken from the responses.
 
-Prior reports on the state of the practice (see the studies discussed in Chapter~\ref{ch:comparison-research-software}) offer comparison categories, such as resource constraints, testing and correctness, documentation, maintainability, tooling, and project management. The categories used below follow the MPS responses rather than being imported from those studies, so the two sets align only in part.
+\begin{table}[H]
+\centering
+\caption{Pain points raised in the three interviews, by category. The
+``Solved'' column counts pain points reported as resolved; an entry of ---
+means no interview placed the pain point in that column.}
+\label{tab:interview-pain-points}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Category} & \textbf{Pain point} & \textbf{Current} & \textbf{Solved} \\
+\midrule
+Capacity and adoption & Development group too small for the planned work & 1 & --- \\
+                      & User base smaller than the project wants           & 1 & --- \\
+\midrule
+Cost of the process   & Review gate delays every change                    & 1 & --- \\
+                      & Codebase size and complexity deter outside contributors & 1 & --- \\
+                      & Issue backlog too large to select work from        & 1 & --- \\
+\midrule
+Design commitment     & Architecture no longer open to revision at scale   & 1 & --- \\
+                      & Technical debt in the API and module structure     & --- & 1 \\
+                      & Architecture encodes a view of the domain that users do not share & 1 & --- \\
+\midrule
+Verification          & Verifying the assembled system rather than its parts & 1 & --- \\
+                      & Bit-level reproducibility of floating-point results  & 1 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seven of the ten rows come from a single interview, the longest of the three and the one covering the most heavily engineered process. The table therefore records which difficulties were raised, not how often they occur in the domain. Two pain points that the prior domain studies report prominently are absent here, and Section~\ref{sec:interview-cross-domain-comparison} returns to them.
+
+\subsection{Capacity and Adoption}
+\label{subsec:interview-capacity}
+
+The SOFA account puts the shortage of developers at the root of its implementation pain point. The participant described a group of roughly twenty contributors and nine core developers, and would like to see that number doubled. The Drake account describes the opposite imbalance. The group has produced a code base the participant put at roughly a million lines over ten years, with about seven people on simulation and three or four more on the robotics toolkit, and the difficulty is that the resulting software has fewer users than the team wants. The participant attributed this to the absence of any promotional capability, contrasting the project with simulators backed by corporate marketing organizations, and was explicit that the comparison concerned visibility and not quality. Adoption is not a pain point either prior domain study reports.
+
+Both team sizes describe the people actively working on the software. They are not the contributor counts in Table~\ref{tab:summary-metadata}, which record every account that has ever committed to the repository: 381 for Drake and 370 for SOFA. The size estimate is similarly approximate, since Table~\ref{tab:repository-metrics} records 705,686 code lines for the Drake repository.
+
+\subsection{Cost of the Development Process}
+\label{subsec:interview-process-cost}
+
+Drake admits no code that has not been unit tested and no change that has not passed two independent reviews: a feature reviewer with expertise in the affected subsystem, and a platform reviewer responsible for style and architectural fit. The participant judged that this process has produced ``beautiful code, but it's very slow'', because reviewers have to be found and scheduled and the two reviews are sequential. The comparison the participant drew is with Simbody, a package in the same study set that the same participant architected earlier under a much lighter process: one reviewer, informal testing, and occasional direct pushes. The consequence, in the participant's assessment, is that Simbody still has more features than Drake in certain areas, because code enters it faster.
+
+Outside contribution runs into a separate obstacle. The participant described development in Drake as ``scary for people'' and attributed this to the size and complexity of the code base, not to the review process, reporting that external contributions are mostly small corrections. Simbody again supplied the contrast: it is simpler, it is not actively maintained, and it nevertheless continues to attract substantial community contributions. The third process cost is selection. Drake carries several hundred open issues, and deciding which to act on is not straightforward for a research institute that does not have to prioritize by revenue.
+
+\subsection{Design Commitment}
+\label{subsec:interview-design-commitment}
+
+One participant described architecture as something that becomes fixed, and said it of both packages that participant had architected. Drake was designed to be modular, with components connected through ports in the manner of a block-diagram tool, but the participant did not consider the system easy to change now: local changes remain cheap, while the shape of a million-line code base is settled. The same was said of Simbody once a system has been in existence for ten or twenty years.
+
+The SOFA account runs the other way. A framework designed for genericity two decades ago has, in that participant's assessment, stayed modifiable at routine engineering cost, and the difficulty SOFA reported was accumulated technical debt in the API and in the structure of several modules. That debt is the one pain point in Table~\ref{tab:interview-pain-points} reported as resolved: the project detected it, analyzed and bounded it, designed the intended changes, and then funded and staffed the migration by the route described in Section~\ref{sec:practices-address-pain-points}.
+
+The third entry in this category is the most consequential for Chapter~\ref{ch:measurement-results}. Drake was built to match one senior figure's way of thinking about robot simulation, and the participant considered the project to have succeeded at that goal. Most other roboticists, on the same participant's account, do not think in those terms. MuJoCo is not as good a code base, the participant said, but roboticists find it easier to understand. Section~\ref{subsec:interview-usability} takes up what this costs.
+
+\subsection{Verification of Integrated Systems}
+\label{subsec:interview-verification}
+
+The OMPL and MoveIt! participant identified verification as the hardest stage, on the grounds that the assembled systems are complicated and have many interacting parts. The working principle described was to test components in isolation and to treat them as trustworthy from that point on, since ``when you put everything together, it never works''. For the MoveIt! work in particular the physical robot served as the integration oracle, because the available simulator was itself under development at the time; testing therefore took place directly on hardware in an environment padded with cardboard to limit damage, and the participant noted that a simulator would be the obvious choice for the same work today. The same participant declined the premise of Question~8, arguing that bugs and failing algorithms are the ordinary content of development and not obstacles to it.
 
 \section{Practices Used to Address Pain Points}
 \label{sec:practices-address-pain-points}
 
-% TODO(interview data): report the practices developers described, one grouping per
-% pain point, keeping current practice separate from proposed practice.
-This section covers the practices that MPS developers use, propose, or identify for addressing the RQ6 pain points and the RQ2 software qualities (RQ8). Practices developers already apply are kept separate from those they only propose, since implemented practice and aspiration are different kinds of evidence.
+Practices in current use are separated below from those raised only as proposals, since an implemented practice and an intention are different kinds of evidence.
 
-Each practice is tied to the pain point it addresses. Where developers discussed documentation, testing, continuous integration, release management, contribution review, modularization, or user support, the account below states whether the practice was reported as current practice, as a past attempt, or as an intention.
+Against the capacity pain point, SOFA reported one practice that worked and one that it declines to adopt. The practice that worked was to treat a bounded technical problem as fundable in its own right, obtain money for that specific scope, and recruit against it, so that applicants knew what the position involved before applying. The practice declined is substitution of tooling for staff: asked whether LLM-based tools reduce the need for more developers, the participant restated the original answer and sharpened it, saying that what the project needs is ``good people''.
+
+Against adoption, Drake described no practice at all. The participant identified the gap as promotional and proposed no remedy. Against the cost of the process, no participant proposed a concrete relaxation of the review gate, and the Drake participant reported that the gate has so far survived the arrival of AI-generated code unchanged: code produced by an assistant still passes both reviews. The same participant nonetheless described the process as under active reconsideration, an assessment reported in Section~\ref{sec:interview-llm-tools} and not treated here as current practice.
+
+The OMPL account supplies the most explicit practices for design commitment, all of them already in use.
+\begin{itemize}
+    \item Scope restriction as a design decision. OMPL was built to do less than the libraries available at the time. It provides no collision checking and no visualization, only planning interfaces intended for integration into someone else's system, and the participant treated this narrowness as the property that made the library adoptable.
+    \item Scope reduction under maintenance pressure. The original 2009 design was to cover both sampling-based and search-based planning. In 2010 the participant abandoned the second half and simplified the abstractions, on the explicit grounds that the reduced system was small enough for one person to continue maintaining.
+    \item Continuous redesign. The stated principle is that a component should have a duty expressible in one sentence, that features should not be added to a component that does not own them, and that components should be split and redefined whenever that condition stops holding.
+    \item Institutional maintenance. The participant returned to this point repeatedly and asked to have it emphasized: authorship was not what made the library succeed. A research group's decision to fund and advertise continued maintenance, and a second developer's sustained work on packaging, bindings, and community support, were treated as equally necessary.
+\end{itemize}
+
+SOFA described a governance structure serving the same end. An executive committee sets strategy and a technical committee turns it into work items, the two meet on a six-month cycle to fix the roadmap, and flexibility is retained between meetings so that unplanned work can still be attempted. Work is taken up voluntarily or agreed in committee, never assigned. Drake, by contrast, reported no formal management process, using GitHub issues throughout and project boards only for large multi-step efforts, on the reasoning that senior developers direct themselves.
 
 \section{Analysis by Software Quality}
 \label{sec:interview-analysis-software-quality}
 
-% TODO(interview data): quality by quality, relate what developers said to the
-% measured scores in Chapter 5.
-This section connects the developer findings to the software qualities measured in Chapter~\ref{ch:measurement-results}, covering why particular qualities are hard to improve and how teams try to improve them in practice.
+Only the qualities the participants discussed are covered below, so installability, surface reliability, surface robustness, and visibility and transparency do not appear; reproducibility is added because the measurement template does not reach it.
 
-Developer-reported evidence is kept separate from public-artifact evidence. Where the two diverge, the divergence refines the interpretation of the measurements rather than replacing the measurement record.
+\subsection{Correctness and Verifiability}
+
+The measurements record unit tests for 27 of 28 packages and automated testing for 26 of 28 (Section~\ref{sec:correctness-verifiability-results}), and all three interviews are consistent with those counts. What the interviews add is the difference between having tests and enforcing them. Behind Drake's merge condition (Section~\ref{subsec:interview-process-cost}) sits per-line coverage as the stated aim, coverage tooling that is available but not run on every change, and a full suite that runs on every push across two Linux versions and macOS, with debug builds enabled and disabled and compilation warnings treated as failures. SOFA reported unit, feature and regression, and performance testing, together with two practices the project reported working on recently, neither of which the measurement template asks about: verification against manufactured solutions, and comparison of simulation output against other simulators used as references. Neither practice is visible in the artifacts that produced the correctness scores, and both are stronger evidence of verification effort than the presence of a test directory.
+
+The accounts diverge on how hard correctness is. The OMPL and MoveIt! participant treated it as always hard, for the reason given in Section~\ref{subsec:interview-verification}, while the other two treated it as routine work. The Drake participant reported that the code almost always works and credited the merge gate for it, then located the residual difficulty elsewhere, in the engineering needed to make a simulation deterministic enough for a system-level test case to be written at all.
+
+\subsection{Maintainability and Design for Change}
+
+Chapter~\ref{ch:measurement-results} notes that a high issue-closure rate can reflect aggressive closing of stale issues instead of active maintenance. The Drake account supplies the complementary case: several hundred issues stay open, because the project files and assigns them but then selects work by interest and internal need; the queue is not the driver. A closure rate computed for that project would understate its maintenance activity, which supports treating the indicator as a weak proxy in both directions.
+
+On design for change the three accounts disagree. OMPL treated continuous refactoring as the mechanism that keeps modification cheap. SOFA, whose framework has stayed modifiable at routine cost (Section~\ref{subsec:interview-design-commitment}), reported a Python interface already shipped and not merely feasible. Drake reported modular construction and good local modifiability alongside architectural rigidity at the whole-system level. The distinguishing variable across the three is not the presence of modularity, which all three claim, but scale and the point in the project's life at which the architecture was last revisited.
+
+\subsection{Usability and Understandability}
+\label{subsec:interview-usability}
+
+Only one of the 28 packages documents its expected user characteristics (Section~\ref{sec:surface-usability-results}), and the Drake account shows what that gap costs. The participant identified the project's users without hesitation: roboticists building and simulating robots, and machine-learning practitioners generating training data for control policies. The architecture, however, had been built around a different party's conception of how robot simulation should be expressed (Section~\ref{subsec:interview-design-commitment}). The result is that users find the system hard to use, and that the team does not know whether better documentation would fix it. Documentation is therefore not always the lever for usability. It also follows that the missing artifact identified in Chapter~\ref{ch:comparison-research-software} matters less as a document than as an exercise: writing down who the users are and how they think about the problem would have exposed the mismatch earlier.
+
+SOFA described the opposite documentation strategy. Code and documentation live in separate repositories that the project works to keep synchronized, contributors are asked to update the documentation when they change the code, and the content deliberately combines an explanation of what the code does with the underlying theory, worked examples, and pointers into the source, with the stated aim of moving users toward becoming developers. The participant reported a concentrated documentation effort three or four years before the interview, described the result as adequate but not complete, and identified the remaining gap as a theoretical guide covering the simulation methods, for which the project currently relies on its own publications.
+
+\subsection{Reusability}
+
+The measurements credit API documentation to all 28 packages but a documentation generator to only twelve (Section~\ref{sec:reusability-results}). Three of the five packages covered by the interviews are in that group of twelve, and two participants attributed concrete benefits to it. For OMPL, generated reference documentation was treated as the precondition for reuse: a library offering only planning interfaces cannot be evaluated by running a demonstration, and must instead be readable enough to integrate. The participant credited it directly with attracting unsolicited and high-quality contributions from developers unknown to the project, and credited the separate addition of Python bindings with making the library easier to use. The Drake participant valued generated documentation for a reason the measurement template does not anticipate: assistants trained on the published output now answer users' questions about the project. Section~\ref{sec:interview-llm-tools} takes up what that implies.
+
+\subsection{Reproducibility}
+\label{subsec:interview-reproducibility}
+
+Reproducibility is not among the nine measured qualities, so this subsection rests on interview evidence alone. All three participants described a mechanism for it; two reported it as an active concern.
+
+Drake gave the most detailed account and the most pessimistic assessment of what is achievable. Identical floating-point results across machines or compilers were treated as out of reach, because instruction ordering differs and rounding differences accumulate through a simulation in which every step depends on the last. Same-machine, same-compiler determinism is the working target, and two practices support it. Random numbers are prohibited in tests outright, so that a failure always signals a change in behaviour and never a change in inputs. Data structures whose iteration order would otherwise depend on heap addresses are constrained to produce a fixed order, because address layout varies between runs. SOFA approached the problem through the dependency graph instead, using a Conda-based package manager to pin the project and its dependencies to specific versions, which the participant described as easing distribution and reproducibility together. OMPL published automated and repeatable benchmarking platforms and demonstrations, on the position that a result the author cannot re-run does not exist, and left them online so that anyone else can re-run them too.
+
+\section{Development with LLM-Based Tools}
+\label{sec:interview-llm-tools}
+
+Questions~14 and~15 of the interview guide ask about the effect of LLM-based tools. No research question depends on the answers and the measurement template does not cover them, but the two participants describing current practice both gave substantial answers, the Drake participant returned to the topic unprompted several times, and neither prior domain study could have collected the material at all.
+
+The reported benefits are narrow and specific. SOFA uses these tools for documentation, for low-risk code such as the graphical interface, and for tests, and restricts them elsewhere. The Drake participant named enjoyment as the leading positive effect, then automated pull-request review, which reliably finds small things human reviewers might have missed, and then generation of unit tests. Neither participant claimed a speed improvement. The Drake participant hesitated to say the tools had made the work faster, on the grounds that a good deal of time goes into playing with them, and the SOFA participant reported that implementing a change directly is sometimes faster than generating, reviewing, correcting, and re-reviewing it.
+
+Three costs were reported, and the two accounts converge on the first. Both participants described the review time demanded by machine-generated contributions as the dominant cost. SOFA called it a ``tremendous review time'' for contributions arriving as AI-assisted pull requests, and Drake located the same cost in an extra step, in which the author has to decide whether to read machine-written code as though someone else had written it. The second cost came from Drake alone and concerns tests. A generated test can be vacuous, computing the expected value the same way as the value under test, so it passes while carrying less information than it appears to. SOFA's objection is about the team, not the code. Heavy reliance on generated code risks losing knowledge of a large framework whose solvers, collision detection, and remaining simulation components someone still has to understand, which is the stated reason for restricting the tools and not a general objection to them.
+
+Two further observations bear on qualities measured elsewhere in this report. The Drake participant argued that the tools change the value of code itself, drawing an analogy with assembly language, which stopped being worth reading once compilers became reliable. A process built to make every line excellent may therefore be answering a question of diminishing weight, and the participant stated plainly that the current process would not have been designed this way had the tools existed ten years earlier, calling it too clunky for the present environment. The same participant argued that generated documentation is now written for machine readers as much as human ones, saying it is ``directed more to the AIs now than to the humans'', on the observation that assistants answer questions about the project accurately because they were trained on its open-source documentation and code. If that is right, it changes what the documentation-generator indicator in Section~\ref{sec:reusability-results} measures.
+
+The retrospective account offers a control. OMPL and MoveIt! were written a decade before these tools existed, and the participant confirmed that none were used. Asked to assess them now, the participant reported using them experimentally on the OMPL code base, judged them valuable when used carefully and damaging when not, and identified downstream dependency breakage as the specific risk in refactoring the API of a widely integrated library.
 
 \section{Comparison with Other Research Software Domains}
 \label{sec:interview-cross-domain-comparison}
 
-% TODO(interview data): name the pain points shared with the MI and LBM domains and
-% those specific to MPS, citing the developer evidence for each.
 RQ7 and RQ9 compare the MPS developer findings with prior state-of-the-practice studies, particularly the medical imaging and Lattice Boltzmann method reports discussed in Chapter~\ref{ch:comparison-research-software}, separating pain points that recur across domains from those specific to MPS software.
 
-The comparison also feeds the recommendations in Chapter~\ref{ch:recommendations}: a practice observed in another research software domain is carried over as a candidate practice for MPS only where its connection to an MPS pain point is clear.
+Three of the MPS pain points recur in the prior studies. The shortage of development capacity reported by SOFA matches the lack of development time that both prior domains report as their leading pain point. Correctness recurs as well, although the MPS accounts are more divided about it than the prior reports: one of the three participants described ensuring correctness as always hard, while the other two treated it as routine work already covered by the infrastructure they had built, which is more infrastructure than the LBM report describes. Usability recurs with the same asymmetry the prior studies note, in that the developers can describe the problem more readily than the remedy.
+
+Adoption and the cost of a strong process do not appear in the prior domains in the same form. Drake competes for users against industrially marketed simulators (Section~\ref{subsec:interview-capacity}), which is a condition of the MPS domain and not of research software generally, since medical imaging and Lattice Boltzmann packages do not have industrially resourced direct substitutes in the same way. The prior studies also report pain points arising from too little process, where the Drake account reports one arising from process that works: the review gate that produces reliable code also slows delivery, alongside a code base whose size deters the outside contributors the project would otherwise gain. The Drake and Simbody comparison within a single participant's experience is the clearest evidence in this study for that trade-off, and it should be read as one informed judgement and not as a controlled result.
+
+Neither the lack of software development experience that the LBM study reports, nor funding as a standing pain point, was raised at all; SOFA raised funding only as a solved instance. The teams described here are staffed predominantly by doctoral graduates and career engineers working in a research institute, a consortium, a corporate research lab, and a university group, which is not representative of the whole MPS domain and is a more likely explanation of the difference than any domain-level property. One participant volunteered not being a software engineer by training, but raised it as a reason for setting aside a question about development models, not as a difficulty.
+
+Chapter~\ref{ch:comparison-research-software} carries two artifact gaps into this chapter, and the interviews resolve one of them. The user-characteristics gap is a real gap and not an unwritten convention: the Drake mismatch described in Section~\ref{subsec:interview-usability} surfaced through adoption difficulty, never through design. The coding-standard gap is not resolved. Only the Drake participant raised coding standards, describing a written standard derived from a published style guide and enforced by a formatter at review time. The measurement record nevertheless credits an explicit coding standard to OMPL and MoveIt! as well, so for those two packages the artifact answers a question the conversation never reached. Three interviews cannot distinguish a real absence from a topic that did not come up.
+
+The recommendations in Chapter~\ref{ch:recommendations} can draw two proposals from these accounts, both from projects and not from the literature. Verification against manufactured solutions and against reference implementations, which SOFA reported working on, addresses the correctness pain point common to all three domains, and is standard in computational science. Funding a bounded remediation project and recruiting against its specific scope, as SOFA did for its API technical debt, addresses the capacity pain point directly, and is a more actionable proposal than the general appeals for more funding that the prior studies record.
