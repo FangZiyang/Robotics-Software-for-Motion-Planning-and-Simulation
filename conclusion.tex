@@ -4,137 +4,119 @@
 \section{Summary}
 \label{sec:conclusion-summary}
 
-This study assessed the state of the practice for robotics motion planning and
-simulation (MPS) software by adapting the Domain~X methodology
-(Chapter~\ref{ch:methodology}) to a new domain. From 295 consolidated candidate
-names, 28 packages were selected and measured in May 2026 against the Domain~X
-template, spanning full simulators, physics and dynamics engines, planning
-libraries, manipulation frameworks, and middleware. A commonality analysis
-(Chapter~\ref{ch:selected-software-commonality}) described the selected packages
-as a software family, and the findings were compared with prior studies of the
-state of the practice for medical imaging and Lattice Boltzmann method software.
-Developer interviews and an anonymous survey, cleared by the McMaster Research
-Ethics Board (project~\#8215), addressed the pain points and practices that
-public artifacts do not expose (Chapter~\ref{ch:developer-interviews}).
+This study applied the Domain~X methodology (Chapter~\ref{ch:methodology}) to
+robotics motion planning and simulation (MPS) software. It consolidated 295
+candidate names and selected 28 packages for measurement in May 2026. The set
+includes simulators, physics and dynamics engines, planning libraries,
+manipulation frameworks, and middleware. The commonality analysis in
+Chapter~\ref{ch:selected-software-commonality} distinguishes these roles before
+the measurement results are compared with prior studies of medical imaging and
+Lattice Boltzmann method software. Chapter~\ref{ch:developer-interviews} reports
+the developer interviews and anonymous survey cleared under MREB
+project~\#8215.
 
 \section{Answers to Research Questions}
 \label{sec:answers-research-questions}
 
-\textbf{RQ1 (candidate packages).} Filtering the
-295 candidates by open-source availability, repository-based measurability,
-activity status, and scope coherence (Chapter~\ref{ch:methodology},
-Appendix~\ref{appendix:full-candidate-software-list}) yielded the 28 measured packages; notable
-exclusions include MATLAB/Simulink, Unity, NVIDIA Isaac Sim, and RaiSim (closed
-core components), MRDS and USARSim (inactive), and GPMP2 and CHOMP
-(single-algorithm scope).
+\textbf{RQ1 (candidate packages).} Applying the selection criteria to the 295
+candidates yielded 28 measurable, open-source packages with a coherent scope
+(Chapter~\ref{ch:methodology},
+Appendix~\ref{appendix:full-candidate-software-list}). Major exclusions were
+MATLAB/Simulink, Unity, NVIDIA Isaac Sim, and RaiSim because their core
+components are closed; MRDS and USARSim because they are inactive; and GPMP2 and
+CHOMP because they are single-algorithm implementations.
 
-\textbf{RQ2 (quality ranking).} Across the nine quality categories
-(Chapter~\ref{ch:measurement-results}), the unweighted quality mean is led by
-Gazebo (10.0), Drake (8.8), and a tied group of MoveIt!, OMPL, Pinocchio, and
-ROS~2 (8.7); GraspIt! (5.0), Newton Dynamics (5.6), and Flightmare (6.1) rank
-lowest, consistent with their inactive, migrated, or low-activity status. Category
-means are tightly bunched (7.3--7.8), so the rankings separate the top and
-bottom tiers more clearly than the middle. An elicited-weight AHP ranking remains future work; an illustrative
-equal-weight AHP ranking reproduces the same leaders.
+\textbf{RQ2 (quality ranking).} The equal-weight AHP ranking places Gazebo
+first, followed by Drake, MoveIt!, Pinocchio, ROS~2, and OMPL
+(Chapter~\ref{ch:measurement-results}). GraspIt!, Newton Dynamics, and Flightmare
+form the bottom three. In the sensitivity analysis, Gazebo remains first and
+Newton Dynamics and GraspIt! remain last, but the order among closely grouped
+packages varies. Ranking with elicited quality weights remains future work.
 
-\textbf{RQ3 (repository artifacts).} Practical artifacts are near-universal in the MPS sample
-(Chapter~\ref{ch:comparison-research-software}):
-installation instructions, installation automation, tutorials, user manuals,
-API documentation, issue tracking, and version control are present for all 28
-packages, which compares favourably with the medical imaging and LBM samples.
-The recurring gaps are formal artifacts: documented user characteristics (1 of
-28) and explicit coding standards (14 of 28).
+\textbf{RQ3 (repository artifacts).} All 28 packages provide installation
+instructions and automation, tutorials, user manuals, API documentation, issue
+tracking, and version control
+(Chapter~\ref{ch:comparison-research-software}). Documented user characteristics
+(1 of 28) and explicit coding standards (14 of 28) are much less common.
 
-\textbf{RQ4 (tool usage).} The measured MPS projects are tightly connected to
-modern open-source tooling: git-based version control and issue tracking are
-universal, continuous-integration evidence appears for 26 of 28 packages, and
-documentation-generation tools are recorded for 12. The repository-based
-inclusion rule partly explains this uniformity, but within the measured set
-version control, continuous integration, and unit testing are more widely
-evidenced than at the LBM comparison point, and at least comparable with medical
-imaging.
+\textbf{RQ4 (tool usage).} All measured packages use git-based version control
+and issue tracking, 26 show continuous-integration evidence, and 12 record a
+documentation-generation tool. Version control and continuous integration are
+more visible than at the LBM comparison point, although the repository-based
+inclusion rule and the later measurement date limit the comparison.
 
-\textbf{RQ5 (principles, processes, and methodologies).} Process evidence is
-visible but artifact-bound: 25 of 28 packages expose a defined development
-process, 27 publish release notes, and 26 provide contribution guidance. What
-repositories do not reveal---design rationale, requirements assumptions, and
-internal decision making---remains under-documented in MPS software, the same
-broad pattern reported for other research software domains.
+\textbf{RQ5 (principles, processes, and methodologies).} Public artifacts show a
+defined development process for 25 packages, release notes for 27, and
+contribution guidance for 26. They provide less evidence about how teams apply
+these processes or make internal decisions. The developer evidence adds examples
+of review, governance, and maintenance practice, but does not support a
+domain-wide process model.
 
-\textbf{RQ6 (pain points).} Three developers speaking for five of the 28
-packages raised ten pain points in four groups
-(Chapter~\ref{ch:developer-interviews}): capacity and adoption, the cost of the
-development process, design commitment, and verification. One, technical debt in
-an API and module structure, was reported as solved. The interview guide's
-four-stage decomposition of development fitted none of the three accounts. With
-seven of the ten entries drawn from a single interview, the set is evidence of
-range and not of distribution.
+\textbf{RQ6 (pain points).} Three developers discussing five packages reported
+ten pain points concerning capacity and adoption, process cost, design
+commitment, and verification (Chapter~\ref{ch:developer-interviews}). One case of
+API and module-structure debt had been resolved. Seven entries came from one
+interview, so the results indicate the range of reported problems, not their
+frequency in the domain.
 
 \textbf{RQ7 (cross-domain comparison).} Capacity, correctness, and usability
-recur from the medical imaging and LBM domains~\citep{Smith2024MI,Smith2024LBM}.
-Two pain points take a form neither study reports: competition for users against
-industrially marketed alternatives, and the cost of a review process strong
-enough to slow delivery. Funding as a standing problem was not raised, nor was
-the shortage of software development experience the LBM study
-reports~\citep{Smith2024LBM}; the teams described are staffed largely by
-doctoral graduates and career engineers, which explains that difference more
-readily than any property of the domain.
+also appear in the medical imaging and LBM studies~\citep{Smith2024MI,Smith2024LBM}.
+One account described both competition for users against industrially marketed
+alternatives and delay caused by a stringent review gate; neither form appears
+in those two studies. Participants did not report
+funding as a standing problem or the shortage of software development experience
+reported for LBM~\citep{Smith2024LBM}. This absence may reflect the backgrounds
+and organizations represented by the three participants, and cannot be
+attributed to the MPS domain from this sample.
 
-\textbf{RQ8 (practices in use).} No practice was described against adoption. The
-other pain points drew specific ones: verification is addressed by testing
-components in isolation and by publishing results others can re-run; design
-commitment by restricting scope, cutting it when maintenance demands, and
-refactoring continuously; capacity by scoping a technical problem and funding it
-as such. On the qualities measured in Chapter~\ref{ch:measurement-results}, the
-developer evidence adds what artifacts cannot show: whether tests are enforced
-as a merge condition or merely present, and how a simulation is engineered to
-reproduce its own results, a quality the template does not ask about.
+\textbf{RQ8 (practices in use).} Reported practices include isolated component
+testing and publication of reproducible results for verification; scope
+restriction and continuous refactoring for design commitment; and funding and
+staffing a bounded technical problem to address capacity. The accounts also
+distinguish the presence of tests from their enforcement at review. Practices
+used by one project, including verification against manufactured solutions or a
+reference implementation, are proposed for transfer in
+Chapter~\ref{ch:recommendations}. No participant described a practice that
+addressed adoption.
 
-\textbf{RQ9 (practices beyond current use).} Two of the practices above are
-candidates for transfer to the rest of the domain, both in use at a single
-project: verification against manufactured solutions and reference
-implementations, and funding a bounded remediation project against a defined
-scope. Chapter~\ref{ch:recommendations} carries both forward. Nothing was
-proposed against adoption or against the delay the review gate imposes, and
-those two silences bound what the developer evidence can offer.
+\textbf{RQ9 (practices beyond current use).} The developer evidence did not
+identify a practice that was both absent from the practices reported by the MPS
+participants and linked to their pain points. RQ9 is therefore only partially
+answered: this study can recommend transferring practices already used by one
+MPS project to others, but it does not establish a practice beyond current MPS
+use. Addressing that part of the question requires a targeted review of
+research-software practice followed by validation with MPS developers.
 
 \section{Key Findings}
 \label{sec:key-findings}
 
-Four findings stand out from the artifact evidence. First, the practical
-engineering infrastructure of MPS software is strong: every measured package
-can be installed from documented instructions with some form of automation, and
-only two installations broke during measurement, both recoverably. Second, the
-weaknesses are concentrated in formal and explanatory artifacts rather than in
-tooling: user assumptions, coding standards, and design rationale are the
-recurring gaps. Third, community popularity and measured quality are different
-signals: Gazebo leads on quality yet sits mid-table on stars,
-and several highly starred packages place mid-table on quality,
-so popularity indicators are not quality proxies. Fourth,
-activity status only loosely predicts measured quality: packages that go
-inactive decay at different rates depending on the engineering capital they
-accumulated while active, as the contrast between OpenRAVE and GraspIt!
-illustrates.
+The measured packages have extensive practical infrastructure. Each provides
+documented, automated installation, and the two installation failures observed
+during measurement were recoverable. The less common artifacts concern explicit
+engineering intent, especially expected user characteristics and coding
+standards.
+
+Repository attention and measured quality are different signals. Gazebo ranks
+first by AHP despite a mid-table star count, while several highly starred
+repositories have mid-table quality rankings. Repository activity is also an
+incomplete predictor: OpenRAVE and GraspIt! are both inactive under the study's
+rule but occupy different parts of the quality ranking.
 
 \section{Future Work}
 \label{sec:future-work}
 
-The most immediate direction is an elicited-weight AHP ranking, replacing the
-equal weights of Chapter~\ref{ch:measurement-results} with weights obtained by
-pairwise comparison of the qualities. A wider developer sample is a second
-direction: the number of responses obtainable within the project timeline was
-small (Section~\ref{sec:threat-interviews}), and a larger and more varied set of
-participants would test how far the reported pain points generalize across the
-domain. Longitudinal repeat measurements would track how the domain's practices
-change over time, and the same methodology could be extended to adjacent
-robotics software domains.
+Future work should elicit pairwise quality weights and compare the resulting AHP
+ranking with the equal-weight result in Chapter~\ref{ch:measurement-results}. A
+larger and more varied developer sample would test whether the reported pain
+points occur beyond the participating projects
+(Section~\ref{sec:threat-interviews}). RQ9 also needs a targeted review of
+research-software practices and follow-up with MPS developers to determine which
+practices are not already in use. Repeating the measurements longitudinally
+would show how repository evidence and project practices change over time.
 
-One further direction concerns the measurement process itself, since completing
-the template by hand is the most time-consuming part of the work. An exploratory
-trial in which an AI coding agent installed, verified, and measured two physics
-engines (Appendix~\ref{appendix:ai-assisted-measurement}) produced factual
-entries tied to public sources but subjective scores that still needed human
-review. With a person checking the evidence, this kind of agent-assisted
-measurement could make it practical to cover more packages, or to repeat the
-measurements over time, without straining the time budget that constrains a
-manual study.
+The exploratory AI-agent trial in
+Appendix~\ref{appendix:ai-assisted-measurement} produced source-linked factual
+entries for two physics engines, but its subjective scores still required human
+review. Further trials should therefore assess agent-assisted measurement with
+an explicit evidence record and human validation before it is used to expand or
+repeat the study.

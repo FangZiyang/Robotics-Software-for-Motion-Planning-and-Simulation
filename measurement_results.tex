@@ -3,7 +3,7 @@
 
 This chapter answers RQ2 by ranking the 28 selected packages across the nine quality categories (Section~\ref{sec:software-quality-attributes}) and comparing the result with community-facing indicators. Sections~\ref{sec:repository-project-metadata}--\ref{sec:visibility-transparency-results} report the metadata and category-level findings; Section~\ref{sec:repository-metrics-results} gives the repository measures; Section~\ref{sec:overall-observations} presents the complete score matrix and AHP ranking; and Section~\ref{sec:quality-vs-community} compares the AHP ranking with repository stars. The May 2026 data capture the repositories, documentation, and project activity visible during measurement.
 
-Readers can browse the complete measurement dataset interactively on the \href{https://domainx.cas.mcmaster.ca}{DomainX project page}, under the \emph{Robotics Software for Motion Planning and Simulation} entry, which presents every package's raw scores together with the generated figures. The same package-by-question table is also archived with the thesis materials in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/summary.csv}{project repository}. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} later reports every package's nine impression scores.
+The complete package-by-question measurement table is retained in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/summary.csv}{access-controlled project repository}. During thesis review, access is limited to the researcher and supervisor. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} reports every package's nine impression scores.
 
 \section{Repository and Project Metadata}
 \label{sec:repository-project-metadata}
@@ -254,13 +254,13 @@ Code is modularized & 28 & 100\% \\
 {\footnotesize \textit{Note:} $^{\dagger}$~Hard-coded constants are a negative indicator: a higher count is worse, not better. The remaining rows are positive indicators.}
 \end{table}
 
-All 28 packages exhibit consistent indentation and formatting, meaningful identifiers, clear comments, and modularized code organization. These are baseline indicators of professional software development practice, and their universal presence is a positive signal for the MPS domain.
+Across the ten-file samples, all 28 packages showed consistent indentation and formatting, meaningful identifiers, clear comments, and modular organization. These observations describe the sampled surface rather than every file in each codebase.
 
 Fourteen of 28 packages (50\%) explicitly identify a coding standard. This is stronger than the MI comparison point, where code style guides were rare~\citep{Smith2024MI}, but it still leaves half of the measured MPS packages without an explicit coding-standard artifact. Packages that do identify a coding standard include Gazebo, Webots, Bullet/PyBullet, MuJoCo, ROS~2, Drake, OMPL, Pinocchio, MoveIt!, Habitat, Project Chrono, MRPT, YARP, and OpenRTM-aist.
 
 Surface understandability averaged 7.3 (5--10). Gazebo scored 10; MoveIt! and OMPL scored 9. GraspIt! scored 5, while Flightmare, MORSE, Newton~Dynamics, and OROCOS scored 6. Table~\ref{tab:overall-impressions} gives the complete per-package scores used for this comparison.
 
-The near-universal positive rates in Table~\ref{tab:understandability-summary} and this mean of 7.3 are consistent rather than contradictory, for three reasons. First, not every row in the table is a strength: hard-coded constants are a negative indicator recorded for all 28 packages, an explicit coding standard is present in only half, and the parameter-order check was not recorded. Second, the binary checks ask whether a practice is visible at all, not how well it is carried out; a package can use meaningful identifiers and clear comments throughout its public API while still being hard to follow in its numerical core. Third, the impression score is not a tally of these checks but a graded judgement over the same ten sampled files (Section~\ref{subsec:measurement-template}), so it reflects how consistently a convention holds across a codebase. The spread from 5 to 10 therefore comes from the graded observations, not from the binary rows.
+The binary indicators and the mean score measure different things. The table records whether a feature appeared in the ten sampled files---and includes the negative hard-coded-constant check---whereas the impression score grades the observations across that sample. The 5--10 spread therefore cannot be inferred by counting positive rows.
 
 \section{Visibility and Transparency}
 \label{sec:visibility-transparency-results}
