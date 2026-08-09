@@ -61,48 +61,60 @@ The analysis uses a question-led qualitative summary. Responses are first organi
 \section{Overview of Developer Pain Points}
 \label{sec:developer-pain-points-overview}
 
-Question~6 of the interview guide (Appendix~\ref{appendix:interview-materials}) asks about pain points in requirements definition, design, implementation, and verification. None of the three participants used these stages to explain the cause of a difficulty. The SOFA participant selected implementation but attributed the problem to the size of the development group. The Drake participant named adoption after asking whether the answer had to fit one of the four stages. The OMPL and MoveIt! participant said that difficulties span all four stages and identified verification only after a follow-up question. Table~\ref{tab:interview-pain-points} therefore uses categories derived from the responses.
+Question~6 of the interview guide (Appendix~\ref{appendix:interview-materials}) asks about pain points in requirements definition, design, implementation, and verification. All three interview participants answered it, as did seven of the eight survey respondents. In neither instrument did the four offered stages organize the answers.
+
+None of the three interview participants used the stages to explain the cause of a difficulty. The SOFA participant selected implementation but attributed the problem to the size of the development group. The Drake participant named adoption after asking whether the answer had to fit one of the four stages. The OMPL and MoveIt! participant said that difficulties span all four stages and identified verification only after a follow-up question.
+
+The survey repeated the pattern in writing, where no interviewer could reframe the question. Two respondents nominated a stage by its letter. Only one of the two explained the choice, selecting implementation and then attributing the difficulty to the absence of a full-time developer and to maintainers' competing job deadlines, which is capacity rather than implementation; the other gave the single character ``A'' with no accompanying text, recording a stage but no pain point. Two respondents answered with activities that the four stages do not separate, ``Code review'' and ``The verification, the integration''. One gave ``code complexity, architecture implications not clear'' as the whole answer, locating the difficulty in the code rather than in an activity. The remaining two set the stages aside and described how work is distributed: one reported the project as too centralized for its lead's available bandwidth, and the other that development is led by individuals and, because the group is small, is now largely undiscussed. Table~\ref{tab:interview-pain-points} therefore uses categories derived from the responses rather than the four stages.
 
 \begin{table}[!htbp]
 \centering
-\caption{Pain points raised in the three interviews, by category. The
-``Solved'' column counts pain points reported as resolved; an entry of ---
-means no interview placed the pain point in that column.}
+\caption{Pain points reported by the two instruments, by category. Counts are
+out of the three interview participants and out of the seven survey
+respondents who answered the question; an entry of --- means that instrument
+did not raise the pain point. The entry marked $^{\dagger}$ was reported as
+resolved rather than current.}
 \label{tab:interview-pain-points}
 \begingroup
 \small
 \singlespacing
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}P{2.6cm}P{8.0cm}cc@{}}
+\begin{tabular}{@{}P{2.5cm}P{7.4cm}cc@{}}
 \toprule
-\textbf{Category} & \textbf{Pain point} & \textbf{Current} & \textbf{Solved} \\
+\textbf{Category} & \textbf{Pain point} & \textbf{Int.} & \textbf{Survey} \\
+ & & \textbf{(of 3)} & \textbf{(of 7)} \\
 \midrule
-Capacity and adoption & Development group too small for the planned work & 1 & --- \\
+Capacity and adoption & Too little developer capacity for the work in hand & 1 & 3 \\
+                      & Work or decisions concentrated in one or few people & --- & 2 \\
                       & User base smaller than the project wants           & 1 & --- \\
 \midrule
 Cost of the process   & Review gate delays every change                    & 1 & --- \\
+                      & Code review as the current difficulty              & --- & 1 \\
                       & Codebase size and complexity deter outside contributors & 1 & --- \\
                       & Issue backlog too large to select work from        & 1 & --- \\
 \midrule
 Design commitment     & Architecture no longer open to revision at scale   & 1 & --- \\
-                      & Technical debt in the API and module structure     & --- & 1 \\
+                      & Technical debt in the API and module structure     & 1$^{\dagger}$ & --- \\
                       & Architecture encodes a view of the domain that users do not share & 1 & --- \\
+                      & Code complexity with unclear architectural implications & --- & 1 \\
 \midrule
-Verification          & Verifying the assembled system rather than its parts & 1 & --- \\
+Verification          & Verifying the assembled system rather than its parts & 1 & 1 \\
                       & Bit-level reproducibility of floating-point results  & 1 & --- \\
 \bottomrule
 \end{tabular}
 \endgroup
 \end{table}
 
-Seven of the ten rows come from the longest interview, which described the most heavily engineered process in this sample. The table should therefore not be read as a frequency distribution. Section~\ref{sec:interview-cross-domain-comparison} discusses two prominent pain points from prior domains that were not raised here.
+Seven of the ten interview entries come from the longest interview, which described the most heavily engineered process in this sample, and each survey entry rests on a single written sentence. The table should therefore not be read as a frequency distribution. What the two instruments agree on is where the largest category lies. Capacity is the most frequently reported difficulty in the survey, named by three of the seven who answered, and it is also the difficulty the SOFA interview placed at the root of its own answer. The survey adds a form of it that the interviews did not describe: two respondents reported not a shortage of people in total but a concentration of the work in one or a few of them, in one case with the consequence that development is no longer discussed within the group. Section~\ref{sec:interview-cross-domain-comparison} discusses two prominent pain points from prior domains that were not raised here.
 
 \subsection{Capacity and Adoption}
 \label{subsec:interview-capacity}
 
 The SOFA participant attributed the implementation pain point to staffing. The group has roughly twenty contributors and nine core developers, and the participant would like to double the latter number. Drake reported a different imbalance. About seven people work on simulation and another three or four on the robotics toolkit, producing what the participant estimated to be roughly a million lines of code over ten years, yet the software has fewer users than the team wants. The participant attributed this to limited promotional capacity relative to simulators backed by corporate marketing organizations and emphasized that the comparison concerned visibility, not quality. Neither prior domain study reports adoption as a pain point.
 
-These team sizes count people actively working on the software, not every account that has committed to the repositories. Table~\ref{tab:summary-metadata} records 381 contributors for Drake and 370 for SOFA. The Drake size estimate is also approximate; Table~\ref{tab:repository-metrics} records 705,686 code lines in the measured repository.
+These team sizes count people actively working on the software, not every account that has committed to the repositories. Table~\ref{tab:summary-metadata} records 381 contributors for Drake and 370 for SOFA. The Drake size estimate is also approximate; Table~\ref{tab:repository-metrics} records 705,686 code lines in the measured repository. The survey group sizes in Table~\ref{tab:survey-participants} carry the same caveat, and they are small: four of the eight responses report a development group of two to five people and two report six to ten, for packages whose repositories record contributor histories an order of magnitude larger.
+
+The survey's three capacity accounts each name a different mechanism. The Project Chrono response describes the project as ``too centralized'', with the core development lead lacking the bandwidth to cover, develop, and respond to everything; its own account of the management process, in which module leaders hold delegated authority, describes the same arrangement from the other side. The OMPL response reports that because no one works on the library full time, progress depends on the free time of contributors and maintainers, so a maintainer occupied by a deadline in their main job cannot answer issues or pull requests. The response from outside the study set reports that development is led by individuals and, given the small group, is no longer much discussed. None of the three describes a shortage of people in the abstract; each describes work that outruns the attention available to it. SOFA's interview account, which asked for the number of core developers to be doubled, is the one case in either instrument that states the problem as headcount.
 
 \subsection{Cost of the Development Process}
 \label{subsec:interview-process-cost}
@@ -118,12 +130,16 @@ For both Drake and Simbody, one participant described architecture as increasing
 
 The SOFA participant described a different experience. In that participant's assessment, a framework designed for genericity two decades ago remains modifiable at routine engineering cost. Its difficulty was accumulated technical debt in the API and in several modules. This is the one pain point in Table~\ref{tab:interview-pain-points} reported as resolved: the project identified and bounded the problem, designed the changes, and funded and staffed the migration as described in Section~\ref{sec:practices-address-pain-points}.
 
-The third design issue connects to the usability findings. Drake was built around one senior figure's model of robot simulation, and the participant considered the project successful on those terms. The same participant reported that most roboticists do not think about simulation in that way and judged MuJoCo's code base to be worse but its model easier for roboticists to understand. Section~\ref{subsec:interview-usability} discusses this mismatch.
+The third design issue connects to the usability findings. Drake was built around one senior figure's model of robot simulation, and the participant considered the project successful on those terms. The same participant reported that most roboticists do not think about simulation in that way and judged MuJoCo's code base to be worse but its model easier for roboticists to understand. Section~\ref{subsec:interview-usability} discusses this mismatch. The survey includes a MuJoCo response, but the survey does not ask developers to compare their package with another, so it neither supports nor contradicts that judgement.
+
+One survey answer belongs to this category. A former Bullet developer gave ``code complexity, architecture implications not clear'' as the entire pain-point answer, which names the same difficulty of reading a large system's architecture that the Drake account described from the inside. The same response was also the only one to report that documentation is not maintained systematically. It is a partial response and stops after that question, so nothing further is recorded for the package.
 
 \subsection{Verification of Integrated Systems}
 \label{subsec:interview-verification}
 
 The OMPL and MoveIt! participant identified verification as the hardest stage because the assembled systems contain many interacting parts. The reported practice was to test components in isolation and then treat them as trustworthy, since ``when you put everything together, it never works''. For MoveIt!, the physical robot served as the integration oracle because the available simulator was itself under development. Testing therefore took place directly on hardware in an area padded with cardboard to limit damage. The participant noted that a simulator would be the obvious choice for the same work today. The same participant rejected the premise of Question~8, regarding bugs and failing algorithms as ordinary development work rather than obstacles to it.
+
+The survey supplies one written answer in the same terms. The YARP response gave ``The verification, the integration'' as its whole pain-point answer, pairing the two exactly as the interview account did, although the survey format left no way to ask what made the pairing difficult. One further survey answer concerns checking rather than integration: the MuJoCo response named code review as its most significant current pain point, while also selecting code review among the methods it uses to check correctness. A practice can therefore be in use and be the difficulty at the same time, which the closed-form questions on their own would not reveal.
 
 \section{Practices Used to Address Pain Points}
 \label{sec:practices-address-pain-points}
