@@ -52,12 +52,15 @@ these processes or make internal decisions. The developer evidence adds examples
 of review, governance, and maintenance practice, but does not support a
 domain-wide process model.
 
-\textbf{RQ6 (pain points).} Three developers discussing five packages reported
-ten pain points concerning capacity and adoption, process cost, design
-commitment, and verification (Chapter~\ref{ch:developer-interviews}). One case of
-API and module-structure debt had been resolved. Seven entries came from one
-interview, so the results indicate the range of reported problems, not their
-frequency in the domain.
+\textbf{RQ6 (pain points).} Eleven developers discussing ten packages reported
+pain points concerning capacity and adoption, process cost, design commitment,
+and verification (Chapter~\ref{ch:developer-interviews}). Capacity is the
+largest category in both instruments, and the accounts describe it as attention
+spread too thin rather than as hours unavailable. One case of API and
+module-structure debt had been resolved. Seven of the ten interview entries came
+from a single interview and each survey entry rests on one written sentence, so
+the results indicate the range of reported problems, not their frequency in the
+domain.
 
 \textbf{RQ7 (cross-domain comparison).} Capacity, correctness, and usability
 also appear in the medical imaging and LBM studies~\citep{Smith2024MI,Smith2024LBM}.
@@ -65,19 +68,27 @@ One account described both competition for users against industrially marketed
 alternatives and delay caused by a stringent review gate; neither form appears
 in those two studies. Participants did not report
 funding as a standing problem or the shortage of software development experience
-reported for LBM~\citep{Smith2024LBM}. This absence may reflect the backgrounds
-and organizations represented by the three participants, and cannot be
-attributed to the MPS domain from this sample.
+reported for LBM~\citep{Smith2024LBM}; seven of the eight survey respondents
+report computer science or software engineering among their developers'
+backgrounds. This absence may therefore reflect the backgrounds and
+organizations represented by the eleven participants, and cannot be attributed
+to the MPS domain from this sample. The prior studies predate the general
+availability of LLM-based tools and offer no comparison point for the practices
+reported around them.
 
 \textbf{RQ8 (practices in use).} Reported practices include isolated component
 testing and publication of reproducible results for verification; scope
 restriction and continuous refactoring for design commitment; and funding and
-staffing a bounded technical problem to address capacity. The accounts also
-distinguish the presence of tests from their enforcement at review. Practices
-used by one project, including verification against manufactured solutions or a
-reference implementation, are proposed for transfer in
-Chapter~\ref{ch:recommendations}. No participant described a practice that
-addressed adoption.
+staffing a bounded technical problem to address capacity. The survey adds two
+more that address capacity by changing how the available effort is spent rather
+than by obtaining more of it: rebuilding a build architecture so that adding a
+component stops being painful, and converting work that had depended on
+contributors' free time into weekly meetings with tasks broken out, prioritized,
+and assigned. The accounts also distinguish the presence of tests from their
+enforcement at review. Practices used by one project, including verification
+against manufactured solutions or a reference implementation, are proposed for
+transfer in Chapter~\ref{ch:recommendations}. No participant described a
+practice that addressed adoption.
 
 \textbf{RQ9 (practices beyond current use).} The developer evidence did not
 identify a practice that was both absent from the practices reported by the MPS
