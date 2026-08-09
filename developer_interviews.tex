@@ -6,10 +6,7 @@ Public artifacts answer RQ1--RQ5, whereas RQ6--RQ9 require evidence from develop
 \section{Evidence Base}
 \label{sec:interview-evidence-base}
 
-Three developers took part, all of them through the semi-structured interview and none through the survey. The interviews were held on July~9, July~17, and August~5, 2026, and ran for 49, 36, and 24 minutes. No survey responses were available for analysis at the cut-off date, so every finding below rests on the interview instrument alone and the survey-specific considerations in Section~\ref{sec:threat-interviews} do not bear on it.
-% TODO(interview data): before submission, re-check the Microsoft Forms export and
-% update the counts here if further interviews or survey returns arrive by the
-% 2026-08-30 analysis date given in Section~\ref{sec:interview-component}.
+Eleven developers took part: three through the semi-structured interview and eight through the anonymous online survey. The interviews were held on July~9, July~17, and August~5, 2026, and ran for 49, 36, and 24 minutes. The survey opened once the amendment adding it was cleared, and its eight responses arrived between August~3 and August~5, 2026. Both instruments put the same questions (Appendix~\ref{appendix:interview-materials}), but the survey carries none of the interviewer's follow-up prompts, so its answers are shorter and could not be probed.
 
 Table~\ref{tab:interview-participants} records the coverage of each interview. The three participants discussed five of the 28 measured packages, although not all accounts concern current practice. One participant architected two packages in sequence and contrasted the earlier package with the later one. A second founded two packages between 2009 and 2013 and made only minor contributions immediately afterwards; findings from that participant therefore describe the projects' founding periods and are identified as historical where relevant.
 
@@ -28,9 +25,38 @@ SOFA           & Project coordination and governance & Current & 24 min \\
 \end{tabular}
 \end{table}
 
-Only three developers participated. Because two participants each discussed two packages, the evidence covers five packages but contains three independent accounts. It illustrates practices and experiences rather than their prevalence in the domain; Section~\ref{sec:threat-interviews} discusses this limitation. In accordance with the approved consent terms, findings are attributed to packages rather than named developers, and participant counts are reported as counts out of three rather than as percentages.
+Table~\ref{tab:survey-participants} records the coverage of the survey. Seven of the eight responses name a package inside the study set, and between them they cover six measured packages: Bullet~/~PyBullet, MuJoCo, OMPL, Project Chrono, Webots, and YARP. The eighth names a university laboratory's robotics software ecosystem rather than one of the 28 packages; its answers are used only where they bear on a point and are identified as coming from outside the study set. Bullet~/~PyBullet is the only package with two responses, and those two disagree about development-group size, development model, and documentation practice, so they are treated as two accounts of related software rather than as one account confirmed twice. One of them is a partial response that stops after the documentation question, so from that point onwards the survey denominator is seven rather than eight. Two further responses describe past rather than current involvement, and one of those reports that active development of its package has been suspended.
 
-The analysis uses a question-led qualitative summary. Responses are first organized against the interview guide; statements relevant to RQ6--RQ9 are then grouped into categories derived from the answers, such as capacity, process cost, design commitment, and verification. Counts refer to independent participants, and short quotations illustrate the categories rather than measure their prevalence. The grouping and excerpt selection were not independently coded, and no inter-coder agreement statistic is reported.
+\begin{table}[H]
+\centering
+\caption{Coverage of the eight survey responses. Group size is the respondent's
+estimate of the current development group, not a repository contributor count.}
+\label{tab:survey-participants}
+\begingroup
+\small
+\singlespacing
+\begin{tabular}{@{}P{2.7cm}P{4.6cm}P{2.6cm}P{2.2cm}@{}}
+\toprule
+\textbf{Package named} & \textbf{Reported role} & \textbf{Involvement} & \textbf{Group size} \\
+\midrule
+Bullet / PyBullet & Developer, maintainer, researcher, team lead & More than 10 years & Not sure \\
+Bullet / PyBullet & Former developer; partial response & More than 10 years & 11--25 \\
+MuJoCo            & Maintainer, developer & 3--5 years & 6--10 \\
+OMPL              & Maintainer, developer, student & 1--2 years & 2--5 \\
+Project Chrono    & Developer, maintainer, team lead, researcher & 6--10 years & 6--10 \\
+Webots            & Former lead developer & 3--5 years & 2--5 \\
+YARP              & Maintainer, developer & More than 10 years & 2--5 \\
+Outside study set & Developer, maintainer, researcher & 6--10 years & 2--5 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+Together the two instruments reach ten of the 28 measured packages. OMPL is the only package covered by both, and the two accounts describe different periods: the interview covers the founding years 2009--2013, while the survey respondent reports one to two years of involvement as a current maintainer. Where both are used the text states which period it refers to, because accounts from different vantage points can agree without corroborating each other. The remaining eighteen packages have no developer evidence at all.
+
+Recruitment delivered roughly 240 first-wave invitations and issued a further 223 in the second wave (Section~\ref{sec:interview-component}), so eleven participants is a response rate near 2\%, far below the 15\%--30\% range that prior applications of the methodology report. The evidence therefore shows the range of practice in the domain and says nothing about its distribution; Section~\ref{sec:threat-interviews} treats the consequences as a threat to validity. Three reporting conventions follow. In accordance with the approved consent terms, findings are attributed to packages rather than to named developers. Counts are given out of the number of participants who answered the question, never as percentages. Finally, the survey's closed-form questions ask which measures support a goal, not which artifacts exist, so a respondent leaving an option unselected is not evidence that the practice is absent from that project.
+
+The analysis uses a question-led qualitative summary. Responses are first organized against the interview guide, which the survey reproduces; statements relevant to RQ6--RQ9 are then grouped into categories derived from the answers, such as capacity, process cost, design commitment, and verification. Closed-form survey answers are tabulated as counts and reported alongside the free-text and interview material for the same question. The grouping and excerpt selection were not independently coded, and no inter-coder agreement statistic is reported.
 
 \section{Overview of Developer Pain Points}
 \label{sec:developer-pain-points-overview}
