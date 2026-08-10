@@ -118,7 +118,7 @@ Four packages (OpenRAVE, MORSE, GraspIt!, and Flightmare) received a dead reposi
 
 Two algorithm-level reference implementations were excluded to keep the selected packages methodologically coherent rather than for quality reasons. \textbf{GPMP2} (Gaussian Process Motion Planner 2) and \textbf{CHOMP} (Covariant Hamiltonian Optimization for Motion Planning) are optimization-based motion planning algorithms with public reference implementations. They are relevant to motion planning research but are narrower in scope than the general-purpose simulators, physics engines, planning frameworks, and middleware tools that dominate the candidate list. Including them alongside Gazebo, MoveIt!, or ROS~2 would force a comparison between full software stacks and single-algorithm libraries, which would distort the commonality analysis and the cross-package measurements.
 
-Filtering decisions use a measurement-time snapshot of repository activity and release status; these signals can change afterward, so the measurement date is recorded with the results (Chapter~\ref{ch:measurement-results}).
+Filtering decisions use the same measurement-time snapshot as the measurements themselves (Chapter~\ref{ch:measurement-results}).
 
 \section{Final Software Set}
 \label{sec:final-software-set}
@@ -218,16 +218,16 @@ The measurement procedure follows the Domain~X method for collecting structured 
 The primary measurement instrument is the measurement template from Appendix~B of \citet{Smith2021}; the version used in this study is reproduced in Appendix~\ref{appendix:measurement-template}. The template contains approximately 108 fields when supplementary entries (free-text ``additional comments'' fields after each section and the GitHub-style and GitStats/SCC repository metric panels) are counted alongside the substantive questions. The substantive questions are grouped into the following sections:
 
 \begin{enumerate}
-    \item \textbf{Summary Information} (17 questions): software name, URL, affiliation, purpose, number of developers, funding, initial release date, last commit date, status, license, platforms, software category, development model, publications, source code URL, programming languages, and evidence of performance consideration.
-    \item \textbf{Installability} (14 questions): installation instructions (presence, one-place organization, linear ordering, completeness, and assumed pre-installed dependencies), compatible operating system versions, installation automation, error handling, a validation procedure, the number of steps, the operating system used, dependency guidance and version listing, and uninstall behaviour (problems and residue).
-    \item \textbf{Correctness and Verifiability} (8 questions): requirements or theory documentation, correctness techniques, tutorial availability and quality, unit tests, and continuous integration evidence.
-    \item \textbf{Surface Reliability} (5 questions): installation and tutorial breakage, error messages, and recoverability.
-    \item \textbf{Surface Robustness} (2 questions): handling of unexpected input and edge cases.
-    \item \textbf{Surface Usability} (4 questions): tutorial, user manual, user characteristics, support model.
-    \item \textbf{Maintainability} (7 questions): version number, contribution guidance, available artifacts, issue tracking, issue closure rate, comment percentage, and version control.
-    \item \textbf{Reusability} (2 questions): number of code files and API documentation.
-    \item \textbf{Surface Understandability} (8 questions): code formatting, coding standards, identifier quality, constant usage, comment clarity, algorithm references, parameter ordering, and modularization.
-    \item \textbf{Visibility and Transparency} (4 questions): development process definition, process documentation, development environment documentation, and release notes.
+    \item \textbf{Summary Information} (17 questions)
+    \item \textbf{Installability} (14 questions)
+    \item \textbf{Correctness and Verifiability} (8 questions)
+    \item \textbf{Surface Reliability} (5 questions)
+    \item \textbf{Surface Robustness} (2 questions)
+    \item \textbf{Surface Usability} (4 questions)
+    \item \textbf{Maintainability} (7 questions)
+    \item \textbf{Reusability} (2 questions)
+    \item \textbf{Surface Understandability} (8 questions)
+    \item \textbf{Visibility and Transparency} (4 questions)
 \end{enumerate}
 
 Each quality section concludes with an overall impression score on a scale of 1 to 10, assigned using the scoring guidelines of the impression calculator in Appendix~C of \citet{Smith2021}. The impression scores summarize more than the recorded checklist answers alone: they also reflect observations made during measurement, such as the quality and currency of documentation, the clarity of error messages, and the overall installation and tutorial experience, which the mostly binary checklist fields do not capture. Two packages with identical checklist answers can therefore receive different impression scores; Chapter~\ref{ch:threats-to-validity} discusses the subjectivity this introduces.
