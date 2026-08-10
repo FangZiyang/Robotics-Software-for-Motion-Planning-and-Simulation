@@ -1,7 +1,7 @@
 \chapter{Recommendations for Future Practice}
 \label{ch:recommendations}
 
-This chapter gives recommendations based on the artifact measurements and commonality analysis. It also draws on the cross-domain comparison and developer accounts where they bear on RQ8 and RQ9. The recommendations are scoped to the measured sample and available developer evidence; they do not rank packages or prescribe one process for every project.
+This chapter gives recommendations based on the artifact measurements and commonality analysis. It also draws on the cross-domain comparison and on the interview and survey accounts where they bear on RQ8, and answers RQ9 from the guideline literature in Section~\ref{sec:recommendations-rq9}. The recommendations are scoped to the measured sample and available developer evidence; they do not rank packages or prescribe one process for every project.
 
 \section{Recommendations by Software Quality}
 \label{sec:recommendations-by-quality}
@@ -33,11 +33,31 @@ Public artifacts are useful for due diligence. Users can inspect installation in
 \section[Recommendations for MPS Software Maintainers]{Recommendations for MPS Software\\ Maintainers}
 \label{sec:recommendations-maintainers}
 
-Maintainers can begin with the audience, coding-standard, and installation-version gaps summarized in Section~\ref{sec:recommendations-by-quality}. These are specific documentation gaps; the measurements do not establish that one remedy suits every package.
+Maintainers can begin with the audience, coding-standard, and installation-version gaps summarized in Section~\ref{sec:recommendations-by-quality}. These are specific documentation gaps; the measurements do not establish that one remedy suits every package. Each of the three can be discharged by recording information the project already holds.
+
+\textbf{Installation versions.} The gap is not the absence of instructions, which all 28 packages provide, but the absence of the versions those instructions were written against. Recording the operating-system releases and the dependency versions on which the documented route was last run, together with the date it was run, converts an untestable instruction into a claim a user can check. Where continuous integration already builds the package, its configuration names a working combination and can be cited instead of maintained separately.
+
+\textbf{Audience statement.} Chapter~\ref{ch:comparison-research-software} notes that the LBM study describes expected users by academic background, whereas the MPS interview participants described theirs by task. An audience statement for MPS software therefore needs both: the tasks the software is intended for, the integration context it expects, and the prior knowledge it assumes the reader already has. The Drake account gives the concrete case: two distinct user groups, roboticists and machine-learning practitioners generating training data, whose different expectations were not written down anywhere (Section~\ref{subsec:interview-usability}). A short statement naming the intended tasks and the assumed background would give tutorial authors and users a common reference, though no evidence here shows that it would have prevented that mismatch.
+
+\textbf{Coding standard.} All 28 packages format their code consistently, so the missing artifact is the rule rather than the practice. Publishing the formatter configuration already in the repository, and naming the base style it derives from, makes the rule explicit at no cost in new work. The Drake account describes a reviewer responsible for style and architectural fit, supported by a formatter run during review (Section~\ref{sec:interview-cross-domain-comparison}); a project without such a reviewer can rely on the published configuration to carry the same information.
 
 One interview case suggests an option for projects facing a bounded technical-debt problem: define the remediation scope, seek funding for that scope, and recruit for the resulting work (Section~\ref{sec:practices-address-pain-points}). The project reported that this approach supported its migration, but one case is not enough to treat it as a generally effective funding strategy.
 
 Maintainers should also make repository identity clear. PhysX, OROCOS, and Newton Dynamics show how internal development, multiple repositories, or migration complicate interpretation (Section~\ref{sec:repository-project-metadata}). Old locations should point to the current development repository so that users can locate the relevant history and issue tracker.
+
+\section[Practices Not Reported by the Participants]{Practices Not Reported by\\ the Participants}
+\label{sec:recommendations-rq9}
+
+RQ9 asks which research software development practices, beyond those the MPS developers already use, address the pain points reported under RQ6. The developer evidence cannot answer it on its own, because no participant proposed a practice that was absent from their own project (Section~\ref{sec:practices-address-pain-points}). The nine guidelines catalogued in Table~\ref{tab:guideline-artifact-comparison} supply candidates instead: artifacts that the guideline literature recommends, that the measurements find rare or uneven in the MPS sample, and that bear on a pain point the participants did name. The four below are proposals derived from that literature, not practices validated with MPS developers, and each is stated with the pain point it would address.
+
+\begin{itemize}
+\item \textbf{A written test plan} is recommended by two of the nine guidelines and is Rare in the MPS sample. Verification of the assembled system was named as a pain point in both instruments, and the practice reported against it is to test components in isolation and then trust them (Section~\ref{subsec:interview-verification}). A test plan is where the coverage a project intends at the integration level, as opposed to the component level, would be stated and checked.
+\item \textbf{A product roadmap} is recommended by three guidelines and is Rare in the MPS sample. Drake reported several hundred open issues and no straightforward basis for choosing among them, and three survey respondents reported work outrunning the attention available to it (Section~\ref{subsec:interview-capacity}). A roadmap is a published basis for deciding what a project will not do, which is the decision those accounts describe as difficult.
+\item \textbf{A published coding standard} is recommended by four guidelines and is present for half the MPS sample. Two survey respondents named inconsistent style or architecture as a risk of LLM-based tools, and the one project describing a formal review gate uses a style reviewer to enforce what a standard would otherwise state (Section~\ref{sec:interview-llm-tools}).
+\item \textbf{A frequently-asked-questions document} is recommended by three guidelines and is Uncommon in the MPS sample. Six of the seven survey respondents reported an area in which users had misunderstood the software, most often parameter tuning, and the four concrete cases were answered by email, by no action, or not at all (Section~\ref{subsec:interview-usability}). A FAQ is the artifact that would convert those repeated individual answers into a durable one.
+\end{itemize}
+
+RQ9 is therefore answered as a set of candidate transfers rather than as a validated finding. Confirming any of them would require putting these four practices to MPS developers and asking whether they would adopt them, which this study did not do.
 
 \section[Recommendations for Future State-of-the-Practice Studies]{Recommendations for Future\\ State-of-the-Practice Studies}
 \label{sec:recommendations-sop}

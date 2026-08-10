@@ -1,13 +1,12 @@
 \chapter{Interview and Survey Materials}
 \label{appendix:interview-materials}
 
-% Drafting note: this appendix reproduces the semi-structured interview guide
-% referenced in Section~\ref{sec:interview-component}. Source: the MREB interview
-% guide in the project materials (interview_materials/MACREM-2026). Include only
-% approved ethics materials and interview artifacts that are actually available;
-% do not invent interview or survey data or findings.
+This appendix reproduces both instruments referred to in Section~\ref{sec:interview-component}: the semi-structured interview guide and the online survey. Participants chose one or the other.
 
-This appendix reproduces the semi-structured interview guide referenced in Section~\ref{sec:interview-component}. The guide contains 18 questions in three groups: the participant's background, the development process and tools, and the software's users. The interviewer may adjust the exact wording during the conversation and may use short clarification prompts to ask for more detail or concrete examples. The online survey put the same questions to participants who preferred to answer in writing; it was administered through Microsoft Forms and collected no participant names, so it carries neither the interviewer's follow-up prompts nor any identifying detail.
+\section{Interview Guide}
+\label{sec:appendix-interview-guide}
+
+The guide contains 18 questions in three groups: the participant's background, the development process and tools, and the software's users. The interviewer may adjust the exact wording during the conversation and may use short clarification prompts to ask for more detail or concrete examples.
 
 \paragraph{Interviewee background.}
 \begin{enumerate}
@@ -40,3 +39,70 @@ This appendix reproduces the semi-structured interview guide referenced in Secti
     \item Can you provide instances where users have misunderstood or misused the software? What actions, if any, were taken to address usability issues?
     \item Do you think the current documentation clearly conveys all necessary knowledge to users? If yes, how did you successfully achieve it? If no, what improvements are needed?
 \end{enumerate}
+
+\section{Survey Instrument}
+\label{sec:appendix-survey-instrument}
+
+The survey was administered through Microsoft Forms as approved in the 2026-08-02 amendment. It covers the topics of the interview guide, but renders most of them as closed-form option lists and carries none of the interviewer's follow-up prompts, which is why the two instruments yield different kinds of evidence (Section~\ref{sec:threat-interviews}). The item numbers below are the survey's own. Items marked \emph{(select all)} are multiple-selection, \emph{(select one)} is single-selection, and the rest are free text. Every option list is reproduced in full, including the ``no specific measures'' style options, because the counts reported in Chapter~\ref{ch:developer-interviews} can only be read against what respondents were offered.
+
+The form recorded no participant name. Item~28 optionally collects an email address so that a respondent can be sent the study results; those addresses are administrative and are not used as data.
+
+\paragraph{Consent.}
+\begin{enumerate}
+    \item Do you agree to participate in this proposed online survey and continue to the survey questions, knowing that you may skip questions or stop at any time without consequences? \emph{(select one)} --- Yes, I agree and wish to continue; No, I do not agree.
+\end{enumerate}
+
+\paragraph{Questions about the respondent.}
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Which research software package are you involved with that forms the basis for your responses?
+    \item What is your current role in relation to the software? \emph{(select all)} --- Developer; Maintainer; Project or team lead; Researcher; Engineer; Student; User or integrator; Testing or documentation contributor; Other.
+    \item What is the highest degree or credential you have completed? \emph{(select one)} --- No university degree; College or technical diploma; Bachelor's degree; Master's degree; Doctorate; Prefer not to say; Other.
+    \item How long have you been involved with this software? \emph{(select one)} --- Less than 1 year; 1--2 years; 3--5 years; 6--10 years; More than 10 years; Not sure.
+\end{enumerate}
+
+\paragraph{Questions about developers.}
+\begin{enumerate}
+    \setcounter{enumi}{5}
+    \item Approximately how large is the current development group? \emph{(select one)} --- 1 developer; 2--5 developers; 6--10 developers; 11--25 developers; 26--50 developers; More than 50 developers; Not sure.
+    \item What backgrounds are typical among the software's developers? \emph{(select all)} --- Computer science or software engineering; Robotics or mechatronics; Mechanical engineering; Electrical engineering or controls; Mathematics or physics; Other engineering discipline; Self-taught or non-traditional background; Mixed or multidisciplinary team; Other.
+\end{enumerate}
+
+\paragraph{Development process, tools, and techniques.}
+\begin{enumerate}
+    \setcounter{enumi}{7}
+    \item Which option best describes the project's primary software development model? \emph{(select one)} --- Agile~--- Scrum; Agile~--- Kanban; Other Agile; Waterfall; Iterative or incremental; Hybrid; Ad hoc or no formal model; Not sure; Other.
+    \item Which project-management tools are used? \emph{(select all)} --- GitHub Issues or Projects; GitLab issues or boards; Jira; Azure DevOps; Trello or similar kanban board; Spreadsheets or shared documents; Email or chat only; No dedicated project-management tool; Other.
+    \item What is your project management process? How are decisions made and priorities set?
+    \item Currently, what are the most significant pain points in your development process? Specifically, you may choose to comment on the pain points in the following stages of the development process: a) requirements definition (defining what the software should do), b) design, c) implementation, and d) verification.
+    \item Where does documentation fit into the development process? \emph{(select all)} --- Requirements or planning; Architecture or design; Code or API documentation; Testing or verification; Release or migration information; Tutorials or user support; Contribution or developer onboarding; Documentation is not maintained systematically; Other.
+    \item If improved documentation would help with the obstacles you typically face, how would you like to change or add to the documentation?
+    \item Was there any major obstacle to your development process that has been solved? How did you solve it?
+    \item Which methods are used to improve or check software correctness? \emph{(select all)} --- Unit testing; Integration or system testing; Regression testing; Continuous integration; Code review; Static analysis; Simulation or scenario testing; Formal methods or model checking; No systematic method; Other.
+    \item Which measures support future changes and maintenance? \emph{(select all)} --- Modular architecture; Stable interfaces or APIs; Automated tests; Continuous integration; Coding standards; Developer documentation; Regular refactoring; Versioning or deprecation policy; Dependency management; No specific measures; Other.
+    \item Which measures support reproducibility, where reproducibility is defined as the ability to obtain the exact same computational results in the future using the original dataset, code, software environment and analytical steps? \emph{(select all)} --- Version control; Dependency lockfiles or environment records; Containers or virtual machines; Fixed random seeds; Workflow or experiment scripts; Continuous integration; Archived releases or persistent identifiers; Public code or data; No specific measures; Extensive documentation; Other.
+\end{enumerate}
+
+\paragraph{LLM-based tools.}
+\begin{enumerate}
+    \setcounter{enumi}{17}
+    \item What positive contributions have LLM-based tools made to the development process? \emph{(select all)} --- Documentation drafting or revision; Code generation or completion; Debugging or explanation; Test generation; Code review or refactoring; Learning unfamiliar APIs or tools; No positive contribution observed; LLM-based tools are not used; Other.
+    \item Please add any additional thoughts on the positive contributions of LLM-based tools to your development process now, or in the future.
+    \item What negatives or risks are associated with LLM-based tools? \emph{(select all)} --- Incorrect or fabricated output; Security or privacy concerns; Licensing or intellectual-property concerns; Additional verification burden; Maintainability or readability problems; Over-reliance or skill loss; Inconsistent style or architecture; No negative effects observed; LLM-based tools are not used; Other.
+    \item Please add any additional thoughts on the negative contributions of LLM-based tools on the development process now, or in the future.
+\end{enumerate}
+
+\paragraph{Questions about users.}
+\begin{enumerate}
+    \setcounter{enumi}{21}
+    \item What backgrounds are typical among the software's users? \emph{(select all)} --- Researchers; Robotics engineers; Software developers; Students; Industrial practitioners; Educators; Hobbyists; Mixed audience; Other.
+    \item In which areas have users misunderstood or misused the software? \emph{(select all)} --- Installation or setup; Configuration; API usage; Units or coordinate frames; Parameter tuning; Interpreting outputs; Performance expectations; Safety or real-world use; Documentation; No known misunderstanding or misuse; Other.
+    \item Follow-up. Provide one example of a user misunderstanding and the action taken (if any) to address the usability issue. One or two sentences are sufficient.
+    \item How clearly does the current documentation convey the knowledge users need? \emph{(select one)} --- Extremely clearly; Somewhat clearly; Neutral; Somewhat unclearly; Extremely unclearly.
+    \item If improvements are needed in the current documentation for users, what improvements are needed?
+    \item How do you learn about and understand the needs of your users? What channels do you use to gather user feedback?
+    \item Optional: If you would like a copy of the study results, please provide your email address.
+\end{enumerate}
+
+\paragraph{Correspondence between the two instruments.}
+The survey splits several interview questions into a closed-form item and a free-text follow-up, and adds one topic the guide does not carry. Interview question~1 corresponds to survey items~3 and~4, question~2 to item~3, question~3 to item~5, question~4 to item~6, question~5 to item~7, question~6 to item~11, question~7 to items~12 and~13, question~8 to item~14, question~9 to item~8, question~10 to items~9 and~10, question~11 to item~15, question~12 to item~16, question~13 to item~17, question~14 to items~18 and~19, question~15 to items~20 and~21, question~16 to item~22, question~17 to items~23 and~24, and question~18 to items~25 and~26. Survey item~27, on the channels through which a project learns what its users need, has no counterpart in the interview guide; Section~\ref{subsec:interview-usability} reports it as survey-only evidence.
