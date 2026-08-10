@@ -451,6 +451,13 @@ Documentation is universally present but varies in depth. All packages provide t
 \end{figure}
 
 Repository activity is concentrated in a small subset of packages, with a few large or long-running projects accounting for a disproportionate share of total commits while several others show minimal activity in the last 12 months (Section~\ref{sec:repository-metrics-results}).
+\subsection{Scores by Sub-Family}
+\label{subsec:scores-by-subfamily}
+
+Chapter~\ref{ch:selected-software-commonality} groups the packages into three role-based sub-families, and the scores can be read against that grouping. The unweighted means are close: 7.8 for S1, the robotics simulators, 7.6 for S3, the planning, middleware, and manipulation software, and 7.1 for S2, the physics engines and dynamics libraries. In each case the spread inside a sub-family is much wider than the distance between sub-families. S3 runs from rank~2 to rank~28, S1 from rank~1 to rank~26, and S2 from rank~5 to rank~27. Role therefore does not predict the measured score, which is what the commonality analysis would lead one to expect, since the sub-families are defined by what the software does rather than by how it is built.
+
+Two observations survive that caveat. Four of the six highest-ranked packages are S3: Drake, ROS~2, OMPL, and MoveIt!. These are the packages whose users are other developers integrating them into a stack, and they carry the artifacts an integrator needs. S2 holds the lowest sub-family mean and only one package in the top six, Pinocchio at rank~5; the physics and dynamics libraries include most of the dead or migrated repositories in the set (Section~\ref{sec:repository-project-metadata}), which the activity-sensitive maintainability and visibility scores register directly. Neither observation is a controlled result, because sub-family, repository activity, and project age are not separated in this sample.
+
 \section{Comparison with Community Indicators}
 \label{sec:quality-vs-community}
 
