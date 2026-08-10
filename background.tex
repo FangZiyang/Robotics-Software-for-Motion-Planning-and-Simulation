@@ -127,7 +127,7 @@ w_i = \frac{1}{n} \sum_{j=1}^{n} \frac{a_{ij}}{\sum_{l=1}^{n} a_{lj}}.
 \end{equation}
 The priorities $w_1,\dots,w_n$ are non-negative and sum to one, and $w_i$ is the priority of package~$i$ on that quality; sorting the packages by $w_i$ gives their ranking on that quality. Repeating the procedure for all nine qualities gives nine priority vectors $\mathbf{w}^{(1)},\dots,\mathbf{w}^{(9)}$, and hence nine per-quality rankings.
 
-Combining the nine per-quality rankings into a single overall ranking requires weights $c_1,\dots,c_9$ that express the importance of each quality; these weights are obtained by applying the same AHP pairwise-comparison procedure to the qualities themselves. A package's overall priority is the weighted sum of its per-quality priorities:
+Combining the nine per-quality rankings into a single overall ranking requires weights $c_1,\dots,c_9$ that express the importance of each quality. The Domain~X methodology obtains them by applying the same pairwise-comparison procedure to the qualities themselves. This report does not elicit them: it uses equal weights and reports the result as illustrative, for the reason given in Section~\ref{subsec:ahp-ranking}. A package's overall priority is the weighted sum of its per-quality priorities:
 \begin{equation}
 p_i = \sum_{k=1}^{9} c_k\, w_i^{(k)},
 \qquad \sum_{k=1}^{9} c_k = 1,
