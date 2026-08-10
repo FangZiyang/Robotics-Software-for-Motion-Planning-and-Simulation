@@ -6,7 +6,7 @@ This chapter presents the study methodology and addresses RQ1 (software candidat
 \begin{enumerate}
     \item \textbf{Select the research domain} (Section~\ref{sec:domain-selection}).
     \item \textbf{Engage a domain expert} who participates in the assessment and later reviews the candidate list (Section~\ref{sec:domain-expert-interaction}).
-    \item \textbf{Identify candidate software} from academic survey papers, community-curated lists, and LLM-assisted lists (Section~\ref{sec:candidate-software-discovery}).
+    \item \textbf{Identify candidate software} from academic surveys, lists curated by the community, and LLM-assisted lists (Section~\ref{sec:candidate-software-discovery}).
     \item \textbf{Rank the candidates} by mention count (Section~\ref{sec:mention-count-ranking}).
     \item \textbf{Filter the ranked list} to the selected set of 28 packages (Sections~\ref{sec:filtering-criteria} and~\ref{sec:final-software-set}).
     \item \textbf{Measure each package} with the Domain~X template and rank the results with AHP (Section~\ref{sec:measurement-procedure}).
@@ -63,32 +63,23 @@ The reason for including LLM-assisted discovery is practical: a large language m
 \section{Mention Count Ranking}
 \label{sec:mention-count-ranking}
 
-After consolidating equivalent names across the collected sources, each unique software package was counted once per source to produce a mention count. A package that appeared in five academic papers and three community-curated lists would receive a mention count of eight. The consolidated ranking was recorded during the discovery phase and is a transparent input to the filtering process.
+After consolidating equivalent names across the collected sources, each unique software package was counted once per source to produce a mention count. A package that appeared in five academic papers and three community-curated lists would receive a mention count of eight. Candidates with at least four mentions were taken forward to filtering; lower-count candidates remained in the full supplementary ranking but were not taken forward. The four-mention threshold is an operational boundary for this study, not a measure of adoption or importance.
 
-Consolidation produced 295 unique candidate names. The top entries in the consolidated ranking include Gazebo (22 mentions), Webots (16), Bullet/PyBullet (16), CoppeliaSim/V-REP (13), MuJoCo (12), ODE (10), ROS~2 (10), and OpenRAVE (9). Appendix~\ref{appendix:full-candidate-software-list} records every candidate with at least four mentions, together with its mention count and filtering outcome, and Appendix~\ref{appendix:mention-count-source-list} lists the counted sources. The full ranked list of all 295 names, including packages that did not survive the filtering step described in Section~\ref{sec:filtering-criteria}, is preserved in the supplementary project materials that accompany this report (a consolidated ranking spreadsheet and a companion source catalogue).\footnote{The supplementary project materials are available in the project repository at \suppurl.}
+Consolidation produced 295 unique candidate names. The top entries in the consolidated ranking include Gazebo (22 mentions), Webots (16), Bullet/PyBullet (16), CoppeliaSim/V-REP (13), MuJoCo (12), ODE (10), ROS~2 (10), and OpenRAVE (9). Appendix~\ref{appendix:full-candidate-software-list} records every candidate with at least four mentions, together with its mention count and filtering outcome, and Appendix~\ref{appendix:mention-count-source-list} lists the counted sources. The full ranked list of all 295 names, including packages that did not survive the filtering step described in Section~\ref{sec:filtering-criteria}, is preserved in the supplementary project materials that accompany this report (a consolidated ranking spreadsheet and a companion source catalogue).\footnote{The supplementary project materials are available in the \suppurl.}
 
 Mention count is a source-appearance signal and must be interpreted accordingly. It does not measure software quality, user adoption, research impact, maintainability, or the overall suitability of any particular software package. A package may appear often because it is historically established or broadly useful, while a newer or more specialized package may be under-represented even when it is technically strong.
 
 \section{Filtering Criteria}
 \label{sec:filtering-criteria}
 
-The ranked candidate list was filtered to identify packages suitable for repository-based measurement of the state of the practice. In the Domain~X methodology, the initial filters are scope, usage, and age, applied in priority order until the list reaches a manageable size of approximately 30 packages~\citep{Smith2021}. In this report, these filters are implemented through three criteria: open-source availability, repository-based measurability, and activity and maintenance status.
+The ranked candidate list was filtered to identify packages suitable for repository-based measurement of the state of the practice. In the Domain~X methodology, the initial filters are scope, usage, and age, applied in priority order until the list reaches a manageable size of approximately 30 packages~\citep{Smith2021}. This report implements them through four criteria: open-source availability, repository-based measurability, activity and maintenance status, and scope coherence.
 
 \subsection{Open Source Availability}
 \label{subsec:open-source-availability}
 
 Open-source availability was required because the study depends on public software artifacts for measurement. The Domain~X candidate criteria require that source code be viewable and express a preference for GitHub-style repositories from which empirical measures can be collected~\citep{Smith2021}. Source code, repository history, issue trackers, documentation, and release information provide the evidence base for the measurements reported in Chapter~\ref{ch:measurement-results}.
 
-This criterion led to the exclusion of several prominent robotics tools whose core components are not open source:
-
-\begin{itemize}
-    \item \textbf{MATLAB and Simulink} are major platforms in both robotics research and industry, widely used for algorithm development, control design, and simulation.
-    \item \textbf{Unity} is a widely used game engine with robotics simulation capabilities.
-    \item \textbf{NVIDIA Isaac Sim} builds on NVIDIA Omniverse and provides advanced robotics simulation features.
-    \item \textbf{RaiSim} is a high-performance physics simulator for robotics.
-\end{itemize}
-
-The exclusions above are methodological constraints, not judgements about the quality or importance of the excluded tools; the resulting coverage limit is discussed in Chapter~\ref{ch:threats-to-validity}.
+Four tools were excluded under this criterion: MATLAB/Simulink, Unity, NVIDIA Isaac Sim, and RaiSim. Appendix~\ref{appendix:excluded-software-packages} records the reasons. These are methodological constraints, not judgements about software quality; Chapter~\ref{ch:threats-to-validity} discusses the resulting coverage limit.
 
 \subsection{Repository-Based Measurability}
 \label{subsec:repository-based-measurability}
@@ -104,19 +95,14 @@ Activity and maintenance status were considered because the study focuses on con
 
 The primary activity indicator used in this report is the Domain~X 18-month repository-activity flag: a package receives the value \emph{alive} if its measured repository has received any commit or version release within the 18 months preceding the measurement date, and \emph{dead} otherwise. The flag records repository events; it does not by itself establish that substantive software development or project stewardship is continuing. AirSim illustrates this distinction. Its measured repository, \texttt{microsoft/AirSim}, has a last commit date of 2026-03-15 and therefore receives an alive value under the 18-month rule. However, the project's README has stated since 2022 that development has ended (``no further updates will be made, effective immediately'') and directs users to Project AirSim; the later commits are README-level changes. AirSim is therefore treated as officially discontinued despite its alive repository-activity flag.
 
-The flag was used as a weighted signal rather than as an automatic cutoff: a package was set aside on activity grounds only when prolonged inactivity coincided with the tool no longer being prominent or having been superseded by an actively maintained alternative. On that basis, the following packages were excluded:
-
-\begin{itemize}
-    \item \textbf{MRDS} (Microsoft Robotics Developer Studio) has not received updates since 2012 and is no longer supported by Microsoft.
-    \item \textbf{USARSim} (Unified System for Automation and Robot Simulation) is no longer actively maintained and does not represent current practice.
-\end{itemize}
+The flag was used as a weighted signal rather than as an automatic cutoff: a package was set aside on activity grounds only when prolonged inactivity coincided with the tool no longer being prominent or having been superseded by an actively maintained alternative. This excluded MRDS and USARSim; Appendix~\ref{appendix:excluded-software-packages} gives the project-specific evidence.
 
 Four packages (OpenRAVE, MORSE, GraspIt!, and Flightmare) received a dead repository-activity flag at the measurement date but remain prominent and widely referenced, and so were retained in the measured set. Their flags are reported as measured outcomes in Chapter~\ref{ch:measurement-results} (Section~\ref{sec:repository-project-metadata}), where they are interpreted together with project-specific maintenance evidence rather than as stand-alone claims about project viability.
 
 \subsection{Scope and Coverage Filters}
 \label{subsec:scope-coverage-filters}
 
-Two algorithm-level reference implementations were excluded to keep the selected packages methodologically coherent rather than for quality reasons. \textbf{GPMP2} (Gaussian Process Motion Planner 2) and \textbf{CHOMP} (Covariant Hamiltonian Optimization for Motion Planning) are optimization-based motion planning algorithms with public reference implementations. They are relevant to motion planning research but are narrower in scope than the general-purpose simulators, physics engines, planning frameworks, and middleware tools that dominate the candidate list. Including them alongside Gazebo, MoveIt!, or ROS~2 would force a comparison between full software stacks and single-algorithm libraries, which would distort the commonality analysis and the cross-package measurements.
+GPMP2 and CHOMP were excluded because their public implementations represent individual motion-planning algorithms rather than software systems comparable in scope with the selected simulators, engines, frameworks, and middleware. Appendix~\ref{appendix:excluded-software-packages} records the full rationale.
 
 Filtering decisions use the same measurement-time snapshot as the measurements themselves (Chapter~\ref{ch:measurement-results}).
 
@@ -125,7 +111,7 @@ Filtering decisions use the same measurement-time snapshot as the measurements t
 
 After ranking by mention count and applying the filtering criteria described above, the selected set consists of 28 software packages. Appendix~\ref{appendix:full-candidate-software-list} records the disposition of the leading candidates, and Appendix~\ref{appendix:excluded-software-packages} details the excluded packages. Figure~\ref{fig:candidate-selection} summarizes the full selection pipeline, from the three discovery sources through the mention-count ranking and the filtering criteria to the final set. Table~\ref{tab:final-software-set} lists the packages alphabetically with their primary roles in the robotics software ecosystem.
 
-The domain expert, Dr.~Matthew Giamou, reviewed the candidate list and the filtering outcome. He confirmed that the list was reasonable and that most of the shortlisted packages were familiar to him, and he noted that ROS~2, MoveIt!, and OMPL are not full simulators but fit within a coherent narrative when their roles are explained carefully. He agreed that excluding MATLAB/Simulink, Unity, NVIDIA Isaac Sim, and RaiSim on open-source grounds (Section~\ref{subsec:open-source-availability}) would not misrepresent the MPS domain; MRDS and USARSim were filtered on activity grounds (Section~\ref{subsec:activity-maintenance-status}) rather than by a separate expert decision.
+The domain expert, Dr.~Matthew Giamou, reviewed the candidate list and filtering outcome. He considered the scope reasonable and noted that ROS~2, MoveIt!, and OMPL fit the domain when their roles are distinguished from full simulators. Appendix~\ref{appendix:excluded-software-packages} records his review of the open-source exclusions.
 
 \begin{figure}[htbp]
 \centering
@@ -246,7 +232,7 @@ Repository metrics are collected separately from the quality impression scores. 
 From these raw data, three processed measures are calculated:
 
 \begin{enumerate}
-    \item \textbf{Repository-activity flag:} computed under the 18-month commit-or-release rule (Section~\ref{subsec:activity-maintenance-status}), with \emph{alive} and \emph{dead} recorded as repository-event values rather than complete maintenance judgments.
+    \item \textbf{Repository-activity flag:} computed under the 18-month commit-or-release rule (Section~\ref{subsec:activity-maintenance-status}), with \emph{alive} and \emph{dead} recorded as repository-event values rather than complete maintenance judgements.
     \item \textbf{Percentage of identified issues that are closed:} computed as closed issues divided by total identified issues, using GitHub issue data where available.
     \item \textbf{Percentage of code that is comments:} computed with the SCC tool's line-based method, as comment lines divided by total lines.
 \end{enumerate}
@@ -292,12 +278,12 @@ Because the selected packages span multiple roles, the commonality analysis does
 
 The Domain~X methodology includes a developer component designed to capture information that is not visible in public repositories: the development process as experienced by practitioners, the pain points they encounter, their perceptions of software quality threats, and the strategies they use to address those threats~\citep{Smith2021}. The methodology prescribes semi-structured interviews based on a list of 18 questions covering developer background, project organization, user understanding, development obstacles (past and present), documentation practices, and specific software qualities including maintainability, understandability, usability, and reproducibility.
 
-Developers were offered two ways to take part: an anonymous online survey or a one-to-one semi-structured interview. Both instruments cover the same topics about the development process and the development group, but the survey renders most of them as closed-form option lists and carries none of the interviewer's follow-up prompts. The interview was conducted and audio-recorded over Microsoft Teams and took up to sixty minutes; the survey was administered through Microsoft Forms, took about thirty minutes, and collected no participant names. Offering the two together lowers the cost of participating for developers who cannot commit to an hour-long conversation, at the price of losing the follow-up prompts that a live interview allows. Section~\ref{sec:threat-interviews} treats the resulting differences between the two kinds of evidence as a threat to validity.
+Developers were offered two ways to take part: an anonymous online survey or a one-to-one semi-structured interview. Both instruments cover the same topics about the development process and the development group, but the survey renders most of them as closed-form option lists and carries none of the interviewer's follow-up prompts. The interviews were conducted and audio-recorded over Microsoft Teams and took up to sixty minutes; the survey was administered through Microsoft Forms, took about thirty minutes, and collected no participant names. Section~\ref{sec:threat-interviews} treats the difference between the two kinds of evidence as a threat to validity.
 
-Both instruments follow a McMaster Research Ethics Board (MREB) protocol. The study received MREB ethics clearance under project~\#8215 on 2026-06-22, and the amendment adding the survey instrument was cleared on 2026-08-02; recruitment of developers began after clearance. Participants could withdraw up to 2026-08-30, the date from which the responses were analyzed for this report. Only evidence supported by approved records and consented summaries is reported. Participants are software developers, maintainers, or programmers associated with the studied packages. The interview guide and the survey instrument are described in Appendix~\ref{appendix:interview-materials}.
+Both instruments follow a McMaster Research Ethics Board (MREB) protocol. The study received MREB ethics clearance under project~\#8215 on 2026-06-22, and the amendment adding the survey instrument was cleared on 2026-08-02; recruitment of developers began after clearance. Participants could withdraw up to 2026-08-30, the date from which the responses were analyzed for this report. Only evidence supported by approved records and consented summaries is reported. Ten participants were associated with packages in the measured set; one survey respondent described software outside that set and is used only as contextual evidence. The interview guide and the survey instrument are described in Appendix~\ref{appendix:interview-materials}.
 
 The methodology recommends contacting developers from all packages in the study set to avoid selection bias, and contacts were identified through project websites, code repositories, publications, and institutional biography pages. Recruitment ran in two waves against the approved scripts. The first wave sent 339 invitations across the study set, of which 99 addresses bounced, leaving roughly 240 delivered; a follow-up reached 215 of those contacts once the survey option became available. A second wave then invited a further 223 contacts drawn from the same packages and ordered by contribution. Prior applications of the methodology report response rates roughly in the 15\%--30\% range~\citep{Smith2021,Smith2024MI}; Section~\ref{sec:interview-evidence-base} reports what this outreach yielded.
 
-Chapter~\ref{ch:developer-interviews} reports the developer evidence and answers research questions RQ6--RQ9.
+Chapter~\ref{ch:developer-interviews} reports the developer evidence and answers RQ6--RQ8. Chapter~\ref{ch:recommendations} combines the reported pain points with the guideline literature to answer RQ9.
 
 Chapter~\ref{ch:selected-software-commonality} applies the selection and commonality-analysis procedures to the resulting 28-package study set. It defines the family and its role-based sub-families, then maps each package to the variability values used later to interpret the measurements.

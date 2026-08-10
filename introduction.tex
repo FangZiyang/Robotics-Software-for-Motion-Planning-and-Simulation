@@ -14,7 +14,7 @@ In practice, this software is central to experimental reproducibility and to the
 
 Software engineers have developed methods and tools for improving software quality: version control, automated testing, and continuous integration are standard practice in professional contexts. However, a gap exists between these practices and what researchers actually do when developing scientific software. Scientists and engineers working on research software tend to learn software engineering skills informally, picking them up from colleagues or through trial and error rather than through formal training~\citep{Hannay2009}. \citet{Hannay2009} observe that many scientists show indifference to standard software engineering concepts, and \citet{Prabhu2011} report that more than half of the scientists they surveyed did not use a debugger. Because much of the software studied in this report originates in research settings, these concerns apply directly to the MPS domain.
 
-Previous studies of the state of the practice have investigated this gap across several scientific software domains, most recently medical imaging~\citep{Smith2024MI} and Lattice Boltzmann method software~\citep{Smith2024LBM}; Section~\ref{sec:state-of-practice-background} reviews these studies. This report adapts the same methodology~\citep{Smith2021} to MPS software. The aim is to understand how MPS software holds up against established software engineering practices and how it compares with other research software domains. The report ranks the selected packages according to the defined quality attributes; these rankings describe the current state of the practice in software development, rather than serving as recommendations for any particular software package.
+Previous studies of the state of the practice have investigated this gap across several scientific software domains, most recently medical imaging~\citep{Smith2024MI} and Lattice Boltzmann method software~\citep{Smith2024LBM}; Section~\ref{sec:state-of-practice-background} reviews these studies. This report adapts the same methodology~\citep{Smith2021} to MPS software. The aim is to understand how MPS software holds up against established software engineering practices and how it compares with other research software domains. The comparison identifies strengths, gaps, and practices that may be useful in other research-software domains. The report ranks the selected packages according to the defined quality attributes; these rankings describe the current state of the practice in software development, rather than serving as recommendations for any particular software package.
 
 The remainder of this chapter states the research questions (Section~\ref{sec:research-questions}), defines the scope (Section~\ref{sec:introduction-scope}), overviews the methodology (Section~\ref{sec:methodology-overview}), lists the contributions (Section~\ref{sec:contributions}), and outlines the remaining chapters (Section~\ref{sec:organization}).
 
@@ -32,22 +32,22 @@ The following research questions guide this report.
     \item What are the pain points for developers working on MPS software projects?
     \item How do the pain points for MPS developers compare to the pain points for developers in other research software domains?
     \item For MPS developers, what specific best practices address the pain points identified in RQ6 and the software qualities mentioned in RQ2?
-    \item What research software development practices, beyond those already used by MPS developers, address the pain points identified in RQ6?
+    \item Which research software practices that are rare or uneven in the measured MPS sample could address the pain points identified in RQ6?
 \end{enumerate}
 
-RQ1--RQ5 are answered from public artifacts, while RQ6--RQ9 depend on what developers reported through interviews and the survey.
+RQ1--RQ5 are answered from public artifacts. RQ6--RQ8 use the interview and survey accounts; RQ9 combines the reported pain points with practices identified in research software guidelines.
 
 \section{Scope}
 \label{sec:introduction-scope}
 
-This report covers MPS software: robotics packages for motion planning, dynamics, physics, simulation, and supporting middleware. To be included, a package must expose sufficient public evidence, such as a source repository, documentation, issue tracker, releases, or project metadata, to support consistent repository-based measurement. Tools whose core components are proprietary or otherwise closed therefore fall outside the measured set even if they are widely used in robotics practice. Chapter~\ref{ch:methodology} states the full inclusion and exclusion criteria and gives the rationale for individual tools that were considered and removed.
+This report covers MPS software: robotics packages for motion planning, dynamics, physics, simulation, and supporting middleware. To be included, a package must expose sufficient public evidence, such as a source repository, documentation, issue tracker, releases, or project metadata, to support consistent repository-based measurement. Tools whose core components are proprietary or otherwise closed therefore fall outside the measured set regardless of their use in robotics practice.
 
 The selected packages play different roles within shared MPS workflows; Chapter~\ref{ch:selected-software-commonality} explains those roles before the measurement results are interpreted.
 
 \section{Overview of the Methodology}
 \label{sec:methodology-overview}
 
-This report follows the methodology of \citet{Smith2021} (hereafter the Domain~X methodology): it defines the MPS domain, identifies candidate packages from academic, community-curated, and auxiliary LLM-assisted sources, filters them to a measurable set, measures and ranks the selected packages from their public artifacts, analyzes them as a software family, compares the findings with prior domain studies, and reports the developer interview and survey component. Chapter~\ref{ch:methodology} details eachstep. The scope and exclusions were reviewed with a domain expert to reduce the risk of misrepresenting the MPS domain.
+This report adapts the Domain~X methodology of \citet{Smith2021} to MPS software. It combines public-artifact measurement with developer evidence, and a domain expert reviewed the scope and exclusions.
 
 \section{Contributions}
 \label{sec:contributions}
@@ -60,7 +60,7 @@ This report makes the following contributions:
     \item A public-artifact measurement dataset for 28 selected software packages, covering repository evidence, documentation, releases, issue trackers, testing and continuous-integration evidence, and project metadata, organized across the nine quality categories defined in the measurement template of \citet{Smith2021}.
     \item A commonality analysis identifying shared capabilities, variability points, and parameters of variation across the selected packages.
     \item A comparison of MPS software with findings from prior studies of the state of the practice in other research software domains~\citep{Smith2024LBM,Smith2024MI,Smith2018Seismology}.
-    \item Developer-reported evidence from eleven participants covering ten of the 28 measured packages, gathered under McMaster Research Ethics Board clearance through a semi-structured interview and an anonymous survey, reported as counts attributed to packages rather than to people, and kept separate from the public-artifact measurements.
+    \item Developer-reported evidence from eleven participants: ten represented ten of the 28 measured packages, and one described software outside the measured set. The evidence was gathered under McMaster Research Ethics Board clearance through three semi-structured interviews and an anonymous survey, and is kept separate from the public-artifact measurements.
 \end{enumerate}
 
 These contributions are descriptive and methodological.
@@ -76,8 +76,8 @@ The remainder of this report is organized as follows. The research questions are
     \item \textbf{Chapter~\ref{ch:selected-software-commonality}} presents the 28 selected packages as a software family and reports the commonality analysis.
     \item \textbf{Chapter~\ref{ch:measurement-results}} reports the measurement results, the quality-based rankings, and their comparison with community-facing indicators.
     \item \textbf{Chapter~\ref{ch:comparison-research-software}} compares MPS software with prior studies in other research software domains.
-    \item \textbf{Chapter~\ref{ch:developer-interviews}} reports the developer interviews and survey for RQ6--RQ9.
-    \item \textbf{Chapter~\ref{ch:recommendations}} gives recommendations for future MPS software practice.
+    \item \textbf{Chapter~\ref{ch:developer-interviews}} reports the developer interviews and survey for RQ6--RQ8.
+    \item \textbf{Chapter~\ref{ch:recommendations}} gives recommendations for future MPS software practice and answers RQ9 from the guideline literature.
     \item \textbf{Chapter~\ref{ch:threats-to-validity}} discusses threats to validity.
     \item \textbf{Chapter~\ref{ch:conclusions}} summarizes the study, answers the research questions, and identifies directions for future work.
 \end{itemize}

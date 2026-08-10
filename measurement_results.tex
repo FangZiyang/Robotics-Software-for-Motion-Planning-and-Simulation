@@ -3,7 +3,7 @@
 
 This chapter answers RQ2 by ranking the 28 selected packages across the nine quality categories (Section~\ref{sec:software-quality-attributes}) and comparing the result with community-facing indicators. Sections~\ref{sec:repository-project-metadata}--\ref{sec:visibility-transparency-results} report the metadata and category-level findings; Section~\ref{sec:repository-metrics-results} gives the repository measures; Section~\ref{sec:overall-observations} presents the complete score matrix and AHP ranking; and Section~\ref{sec:quality-vs-community} compares the AHP ranking with repository stars. The May 2026 data capture the repositories, documentation, and project activity visible during measurement.
 
-The complete package-by-question measurement table is retained in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/summary.csv}{access-controlled project repository}. During report review, access is limited to the researcher and supervisor. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} reports every package's nine impression scores.
+The per-package measurement workbook is retained with the public supplementary project materials in the \suppurl. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} reports every package's nine impression scores.
 
 \section{Repository and Project Metadata}
 \label{sec:repository-project-metadata}
@@ -18,11 +18,11 @@ Table~\ref{tab:summary-metadata} presents summary metadata for all 28 packages, 
 \caption{Summary metadata for the 28 selected software packages (May 2026). The Initial Release column records the date associated with the measured public repository: for packages with a single continuous open-source history this is the first public release, while for packages that were renamed, re-licensed, or migrated to open source after an earlier proprietary or pre-release phase (for example CoppeliaSim, MuJoCo, Webots, Gazebo, PhysX), the date reflects that later event rather than the project's original creation.}
 \label{tab:summary-metadata}\\
 \toprule
-\textbf{Software} & \textbf{Primary Affiliation} & \textbf{Developers} & \textbf{License} & \textbf{Initial Release} & \textbf{Primary Languages} \\
+\textbf{Software} & \textbf{Primary Affiliation} & \textbf{Developers} & \textbf{Licence} & \textbf{Initial Release} & \textbf{Primary Languages} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Software} & \textbf{Primary Affiliation} & \textbf{Developers} & \textbf{License} & \textbf{Initial Release} & \textbf{Primary Languages} \\
+\textbf{Software} & \textbf{Primary Affiliation} & \textbf{Developers} & \textbf{Licence} & \textbf{Initial Release} & \textbf{Primary Languages} \\
 \midrule
 \endhead
 \bottomrule
@@ -58,7 +58,7 @@ YARP & IIT (Italy) & 125 & BSD & 2006 & C++, Python \\
 \end{longtable}
 \endgroup
 
-All 28 packages have publicly accessible source repositories. Twenty-seven follow an open-source development model under standard permissive or copyleft licenses; CoppeliaSim is the exception, with a mixed model that combines a GPL-licensed open-source codebase with commercial and educational licenses for its packaged distribution. The most common licenses are BSD (11 packages), Apache~2.0 (5), and MIT (4). The packages span more than two decades of measured public release history: ODE is the oldest, with a first public release in 2001, while PhysX's open-source SDK is the newest, with a release date in 2022.
+All 28 packages have publicly accessible source repositories. Twenty-seven follow an open-source development model under standard permissive or copyleft licences; CoppeliaSim is the exception, with a mixed model that combines a GPL-licensed open-source codebase with commercial and educational licences for its packaged distribution. The most common licences are BSD (11 packages), Apache~2.0 (5), and MIT (4). The packages span more than two decades of measured public release history: ODE is the oldest, with a first public release in 2001, while PhysX's open-source SDK is the newest, with a release date in 2022.
 
 C++ is the dominant implementation language, listed as a primary or major language by 25 of 28 packages in the measurement records. Three packages fall outside that count: MORSE (primary languages: C and Python), ODE (primary language listed as ``unclear'' because the public source tree mixes C and C++ files without a single declared primary), and ROS~2 (also ``unclear'' because the ROS~2 organization spans hundreds of repositories with different primary languages, although the core communication libraries themselves are in C++). Python is a primary or secondary language in most packages, where it is used for scripting, bindings, and machine learning integration. All 28 packages support Linux. Twenty-four packages support Windows and 23 support macOS.
 
@@ -68,12 +68,12 @@ Table~\ref{tab:summary-metadata} records the measured contributor count for each
 
 PhysX requires a particular caveat. The measured repository (\texttt{NVIDIA-\allowbreak Omniverse/\allowbreak PhysX}) is the public open-source SDK release of NVIDIA's PhysX engine; the broader production engine and its associated engineering process are developed in an internal NVIDIA codebase that is not publicly accessible. All PhysX scores reported in this chapter, including the small public commit count and the per-quality impression scores, reflect only the public SDK surface as it appeared at the measurement date. They should not be read as an assessment of the PhysX engine as a product, or of NVIDIA's internal development practices.
 
-Two further repository-identity caveats apply. The OROCOS measurements are based on the \texttt{orocos\_kinematics\_dynamics} repository, which hosts the Kinematics and Dynamics Library (KDL); the project's other components, such as the Real-Time Toolkit, live in separate repositories and are not represented in the OROCOS code-size, commit, or activity figures. For Newton Dynamics, the measured repository is the maintainer's current development home, created in January 2026 when development moved away from the project's long-standing original repository. Its star and fork counts therefore describe a repository that was only a few months old at measurement time, not the community attention the project accumulated over two decades.
+Two further repository-identity caveats apply. The OROCOS measurements are based on the \texttt{orocos\_kinematics\_dynamics} repository, which hosts the Kinematics and Dynamics Library (KDL); the project's other components, such as the Real-Time Toolkit, live in separate repositories and are not represented in the OROCOS code-size, commit, or activity figures. For Newton Dynamics, the 2013 release entry in Table~\ref{tab:summary-metadata} refers to the project's earlier public history, whereas the repository metrics use the maintainer's current development home, created in January 2026 after development moved from the original repository. Its star and fork counts therefore describe a repository that was only a few months old at measurement time, not the community attention the project accumulated over two decades.
 
 \section{Installability}
 \label{sec:installability-results}
 
-Installability (Section~\ref{sec:software-quality-attributes}) was assessed on Linux-based virtual machines (Section~\ref{subsec:measurement-execution}). Table~\ref{tab:installability} summarizes key installability indicators across the selected packages.
+Installability (Section~\ref{sec:software-quality-attributes}) was measured on Linux virtual machines (Section~\ref{subsec:measurement-execution}). Table~\ref{tab:installability} summarizes key indicators across the selected packages.
 
 \begin{table}[H]
 \centering
@@ -103,7 +103,7 @@ The number of installation steps ranged from 1 to 11, with a median of 2. The nu
 
 All 28 packages were installed successfully. Installation initially broke for OpenRAVE and YARP, but both instances were recoverable; no package broke during initial tutorial testing. Section~\ref{sec:comparison-artifacts} sets this rate against the prior domains.
 
-The mean installability score was 7.4 (range 4--10). Gazebo and Pinocchio scored 10; ODE and PhysX scored 4. The two low scores reflect documentation gaps: ODE's official installation guide dates from 2006 and refers to GNU make, VC6 project files, and manual copying of library files, while PhysX's correct build documentation is hard to locate. MuJoCo's score of 7, despite a one-step pip installation with no extra packages, reflects a recorded mismatch between installation and verification: running the documented example script after the standard installation failed with a file-not-found error.
+Installability averaged 7.4 (range 4--10). Gazebo and Pinocchio received 10, while ODE and PhysX received 4 because their build documentation was outdated or difficult to locate. MuJoCo's one-step installation succeeded, but its documented example later failed with a file-not-found error, resulting in a score of 7.
 
 \section{Correctness and Verifiability}
 \label{sec:correctness-verifiability-results}
@@ -135,7 +135,7 @@ The tutorial-output check succeeded for 23 of the full 28-package set (82\%). Fi
 
 CoppeliaSim is the one package without visible unit tests: its status is unclear because its test infrastructure is not publicly visible in the same way as the other packages, a consequence of its mixed commercial/open-source licensing model.
 
-Correctness and verifiability averaged 7.7 (5--10). Gazebo and Drake scored 10; GraspIt! and Newton~Dynamics scored 5.
+Correctness and verifiability averaged 7.7 (range 5--10). Gazebo and Drake occupy the upper end; GraspIt! and Newton~Dynamics occupy the lower end.
 
 \section{Surface Reliability}
 \label{sec:surface-reliability-results}
@@ -144,14 +144,14 @@ Surface reliability covers only the interactions performed during measurement: i
 
 The two installation breakages noted in Section~\ref{sec:installability-results} (OpenRAVE, YARP) lower surface reliability: OpenRAVE displayed a descriptive error message, whereas the YARP measurement record contains no captured error text, so YARP's error-message quality could not be assessed from the retained evidence. Both breakages were recoverable and neither package broke during tutorial testing, so the effect on their scores is limited: OpenRAVE received 8 and YARP 7.
 
-Surface reliability had a mean of 7.8 (6--10). Gazebo and Drake scored 10; GraspIt!, Newton~Dynamics, and PhysX scored 6.
+Surface reliability has the narrowest score range, 6--10, and a mean of 7.8. The recoverable failures above separate OpenRAVE and YARP from packages whose initial use produced no recorded breakage.
 
 \section{Surface Robustness}
 \label{sec:surface-robustness-results}
 
 Surface robustness was assessed for all 28 packages as handling unexpected input reasonably (producing appropriate error messages or graceful degradation rather than crashes or undefined behaviour). For the newline-conversion check (replacing newlines with carriage returns and newlines in plain-text input files), 25 of 28 packages handled the conversion gracefully; the remaining three (CoppeliaSim, ODE, PhysX) were recorded as not applicable because their workflows do not take plain-text input files in this form.
 
-For surface robustness the mean was 7.4 (5--10). Gazebo scored 10 and Drake 9; GraspIt! scored 5, followed by Newton~Dynamics, OROCOS, and PhysX at 6. Because both binary checks pass for nearly all packages, the score spread comes from the broader observations feeding the impression calculator: the quality of error messages and input validation encountered during installation and tutorial use (Section~\ref{subsec:measurement-template}).
+Surface robustness averaged 7.4 (range 5--10). Because the two binary checks pass for nearly all packages, most of the spread comes from the error messages and input validation observed during installation and tutorial use (Section~\ref{subsec:measurement-template}).
 
 \section{Surface Usability}
 \label{sec:surface-usability-results}
@@ -182,9 +182,7 @@ ROS Answers integration & 4 \\
 \end{tabular}
 \end{table}
 
-Beyond the universal issue tracker and documentation website, the pattern partly tracks project age and governance model. Newer packages and those stewarded by companies or large labs tend to favour Discord and GitHub Discussions, while older academic packages more commonly use mailing lists and dedicated forums.
-
-Surface usability averaged 7.3 (5--10). Gazebo scored 10; Drake, MoveIt!, and ROS~2 scored 9. GraspIt! and Newton~Dynamics scored 5. The leading packages pair multiple support channels with thorough user, developer, and API documentation.
+Surface usability averaged 7.3 (range 5--10). Packages at the upper end combine several support channels with user, developer, and API documentation; the score does not measure whether users receive timely answers through those channels.
 
 \section{Maintainability}
 \label{sec:maintainability-results}
@@ -214,7 +212,7 @@ The percentage of identified issues that are closed ranges from 34.6\% (Flightma
 
 The percentage of code that consists of comments ranges from 1.1\% (Project Chrono) to 28.0\% (OROCOS), with a mean of 13.2\% across the 27 packages with comparable single-repository measurements. The ROS~2 entry is excluded from this range and mean because its multi-repository structure does not yield a comparable single-repository code-line count (Table~\ref{tab:repository-metrics} marks it as not measured rather than as zero). The Domain~X methodology treats 10\% as a threshold for the maintainability impression calculator.
 
-The mean maintainability score was 7.5 (4--10). Gazebo scored 10; Drake, MoveIt!, Pinocchio, and ROS~2 scored 9. GraspIt! and Flightmare scored 4, held back by dead or very low repository activity and limited contribution infrastructure.
+Maintainability averaged 7.5 (range 4--10). The lower scores for GraspIt! and Flightmare reflect inactive or very low repository activity together with limited contribution infrastructure; Gazebo received 10.
 
 \section{Reusability}
 \label{sec:reusability-results}
@@ -223,12 +221,12 @@ Reusability is measured through two indicators: the number of code files (a roug
 
 The number of code files varies widely across the 27 packages with a comparable single-repository count, from 118 (Flightmare) to 7,823 (Newton Dynamics), with a median of 1,266 (Pinocchio at the midpoint of the sorted list). ROS~2 is again excluded, for the multi-repository reason noted in Section~\ref{sec:maintainability-results}. All 28 packages provide API documentation. The measurement records identify a documentation generator (most often Doxygen or Sphinx) for twelve packages: DART, Drake, Habitat, MRPT, Newton~Dynamics, OMPL, OpenRTM-aist, OROCOS, PhysX, Pinocchio, Project~Chrono, and SOFA.
 
-Reusability had a mean of 7.6 (5--10). Gazebo scored 10; MoveIt!, MuJoCo, OMPL, Pinocchio, and ROS~2 scored 9. GraspIt! and MORSE scored 5. The highest-scoring packages are built for integration into larger robotics systems or as foundations for other tools.
+Reusability averaged 7.6 (range 5--10). The packages scoring 9 or 10 are used as components or foundations for larger robotics systems, whereas GraspIt! and MORSE received 5.
 
 \section{Surface Understandability}
 \label{sec:surface-understandability-results}
 
-Surface understandability was assessed through a review of 10 randomly selected source files per package. One template question, whether parameters appear in the same order across functions, was not recorded during measurement; the discussion and scores below rest on the remaining checks.
+Surface understandability was assessed through a review of 10 randomly selected source files per package. One template question, whether parameters appear in the same order across functions, was not recorded during measurement and is marked accordingly in the workbook; the discussion and scores below rest on the remaining checks.
 
 Table~\ref{tab:understandability-summary} summarizes the surface understandability indicators.
 
@@ -258,7 +256,7 @@ Across the ten-file samples, all 28 packages showed consistent indentation and f
 
 Fourteen of 28 packages (50\%) explicitly identify a coding standard. This is stronger than the MI comparison point, where code style guides were rare~\citep{Smith2024MI}, but it still leaves half of the measured MPS packages without an explicit coding-standard artifact. Packages that do identify a coding standard include Gazebo, Webots, Bullet/PyBullet, MuJoCo, ROS~2, Drake, OMPL, Pinocchio, MoveIt!, Habitat, Project Chrono, MRPT, YARP, and OpenRTM-aist.
 
-Surface understandability averaged 7.3 (5--10). Gazebo scored 10; MoveIt! and OMPL scored 9. GraspIt! scored 5, while Flightmare, MORSE, Newton~Dynamics, and OROCOS scored 6. Table~\ref{tab:overall-impressions} gives the complete per-package scores used for this comparison.
+Surface understandability averaged 7.3 (range 5--10). Table~\ref{tab:overall-impressions} gives the per-package scores; the sampled indicators above explain why these values should not be interpreted as whole-codebase assessments.
 
 The binary indicators and the mean score measure different things. The table records whether a feature appeared in the ten sampled files---and includes the negative hard-coded-constant check---whereas the impression score grades the observations across that sample. The 5--10 spread therefore cannot be inferred by counting positive rows.
 
@@ -287,7 +285,7 @@ A defined development process (25 of 28 packages) is typically manifested throug
 
 Three packages are recorded as unclear for the defined-development-process metric: CoppeliaSim, ODE, and OMPL. For CoppeliaSim, the mixed licensing model means parts of the development process are not publicly visible. For ODE, the unclear result is consistent with its low activity level and sparse process documentation. For OMPL, the result is best read narrowly as the outcome of this measurement item, not as a claim that the project lacks public development infrastructure in every respect.
 
-The mean visibility and transparency score was 7.4 (5--10). Gazebo scored 10; Drake, MoveIt!, OMPL, and ROS~2 scored 9. GraspIt!, Flightmare, MORSE, and Newton~Dynamics scored 5. The leaders publish thorough documentation of their development workflows.
+Visibility and transparency averaged 7.4 (range 5--10). Packages at the upper end publish contribution, release, and automation information; the lower-scoring group exposes less of this workflow evidence.
 
 \section{Repository Metrics}
 \label{sec:repository-metrics-results}
@@ -411,7 +409,7 @@ Table~\ref{tab:overall-impressions} reports the complete matrix of 1--10 impress
     \label{fig:category-distribution}
 \end{figure}
 
-A handful of packages anchor the top of the table. Gazebo scores 10 in all nine categories, the only such sweep in the study. Within this template and time budget, no measured indicator separated it from the top of each scale; this is not a claim that the software is flawless. Drake and MoveIt! score 9 or 10 across most categories, and ROS~2, OMPL, and Pinocchio sit just below them. These packages share several traits: established stewardship (large organizations or active research groups), continuous contributor activity, comprehensive documentation, automated testing wired into CI/CD, and published contribution guidelines and release notes. None of these traits is individually decisive, but the combination separates the top tier from the rest.
+Gazebo received 10 in all nine categories. Within this template and time budget, no measured indicator separated it from the top of a scale; this does not imply that the software is flawless. Drake and MoveIt! receive 9 or 10 in most categories, followed by ROS~2, OMPL, and Pinocchio. These packages have active stewardship, current documentation, automated testing, contribution guidance, and release notes, although this descriptive study does not isolate the effect of any one feature.
 
 For comparability with the descriptive summaries reported in the LBM and Medical Imaging assessments~\citep{Smith2024LBM,Smith2024MI}, Table~\ref{tab:overall-impressions} was also examined using a top-two coverage rule. A package was counted when it occupied one of the two highest distinct impression-score tiers in at least two of the nine quality categories. Six of the 28 packages (21\%) meet this criterion: Gazebo, Drake, MoveIt!, OMPL, Pinocchio, and ROS~2. The corresponding studies reported 67\% for LBM and almost 70\% for Medical Imaging. This difference does not establish that the MPS domain is unhealthy: the statistic is sensitive to tied scores, score calibration, the qualities measured, and the package-selection process in each study. Here it is used only to characterize the concentration of top-tier performance, which is clustered in a small leading group rather than broadly distributed across the sample.
 
@@ -424,11 +422,11 @@ For comparability with the descriptive summaries reported in the LBM and Medical
 
 The AHP and arithmetic-mean orderings are close but not identical. Across the 28 packages, their ranks have Spearman correlation $\rho=0.987$ and Kendall correlation $\tau=0.944$. Gazebo, Drake, and MoveIt! occupy the same first three positions. The largest change is MORSE, which moves from 19th by arithmetic mean to 14th by AHP; all other packages move by at most three positions. AHP first converts each quality's pairwise score differences into a local priority vector and then aggregates those vectors. Equal criterion weights therefore do not reduce the calculation to an arithmetic mean of the original 1--10 scores.
 
-To check that this ordering does not hinge on the precise impression scores, the AHP ranking was recomputed under a Monte~Carlo perturbation of its inputs. Each of the 252 score entries in Table~\ref{tab:overall-impressions} was independently scaled by a factor drawn uniformly from $[0.9, 1.1]$ (a $\pm 10\%$ perturbation clipped to the 1--10 range), and the equal-weight global priorities were re-derived over $1{,}000$ trials with a fixed random seed.
+To check that this ordering does not hinge on the precise impression scores, the AHP ranking was recomputed under a Monte~Carlo perturbation of its inputs on June~19, 2026. Each of the 252 score entries in Table~\ref{tab:overall-impressions} was independently scaled by a factor drawn uniformly from $[0.9, 1.1]$ (a $\pm 10\%$ perturbation clipped to the 1--10 range), and the equal-weight global priorities were re-derived over $1{,}000$ trials using NumPy's \texttt{default\_rng} with seed 0.
 
 The ordering is well preserved: the mean Spearman rank correlation with the baseline is $0.97$ (minimum $0.87$) and the mean Kendall~$\tau$ is $0.88$ (minimum $0.74$). Gazebo remains top-ranked in every trial, and the two lowest, Newton~Dynamics and GraspIt!, are likewise fixed. The five highest-scoring packages after Gazebo never leave the top eight positions, though they are interchangeable within that band, with Drake alone ranging over ranks 2--6 (Figure~\ref{fig:ahp-sensitivity}).
 
-The exact ordering among the leaders should therefore not be over-interpreted: the precise top-three and top-five sets recur in only $22\%$ and $26\%$ of trials, because their score gaps are smaller than the perturbation. The largest movement, up to ten positions, occurs in the densely packed middle of the table. The check thus supports the coarse structure of the ranking: a clear leader, a stable leading tier, a closely packed middle, and a fixed bottom (Section~\ref{sec:ahp-background}).
+The exact ordering among the leaders should therefore not be over-interpreted: the precise top-three and top-five sets recur in only $22\%$ and $26\%$ of trials, because their score gaps are smaller than the perturbation. The largest movement, up to ten positions, occurs in the densely packed middle of the table. These results support interpreting the ranking in bands rather than treating adjacent positions as stable (Section~\ref{sec:ahp-background}).
 
 \begin{figure}[htbp]
     \centering
@@ -437,11 +435,11 @@ The exact ordering among the leaders should therefore not be over-interpreted: t
     \label{fig:ahp-sensitivity}
 \end{figure}
 
-The bottom of the table tracks maintenance status, but only loosely. GraspIt!, Flightmare, and MORSE (the dead packages of Section~\ref{sec:repository-project-metadata}) appear in the lower tier for most quality categories. Newton Dynamics, though technically alive at the May 2026 measurement date, joins them; it is largely individually maintained and its documentation infrastructure is thin. OpenRAVE is also classified as dead under the 18-month rule, but its quality scores cluster in the middle of the table rather than the bottom; the documentation, test infrastructure, and codebase organization built during years of active development have not visibly degraded. In short, packages that go inactive tend to accumulate outdated documentation, broken installation procedures, and unresolved issues, but the rate at which they do so depends on the engineering capital accumulated before they went quiet.
+Maintenance status does not determine the ranking. GraspIt!, Flightmare, and MORSE, all dead under the rule in Section~\ref{sec:repository-project-metadata}, score near the lower end in most categories. OpenRAVE has the same activity flag but remains near the middle because its documentation, tests, and code organization are still visible. Newton Dynamics is active under the rule yet also appears in the lower group.
 
-Installability is generally strong across the MPS domain, most plausibly because of the widespread adoption of standard package managers (APT, pip, Conda), containerization (Docker), and CMake-based builds in the robotics community.
+Package managers (APT, pip, and Conda), Docker images, and CMake builds are common installation routes in the sample. The study did not test whether these tools caused the generally strong installability results.
 
-Documentation is universally present but varies in depth. All packages provide tutorials, user manuals, and API documentation, but the two indicators that record explicit engineering intent, coding standards and documented user characteristics, are far less common. The same gaps appear in the medical imaging and LBM samples~\citep{Smith2024MI,Smith2024LBM}, so they look more like patterns of research software practice than peculiarities of MPS. Figure~\ref{fig:key-indicators} summarizes this contrast across the template: the indicators tied to day-to-day installation and use sit at or near full coverage, while coding standards and documented user characteristics fall to 50\% and 4\%.
+Documentation is universal but varies in depth. All packages provide tutorials, user manuals, and API documentation, whereas coding standards and documented user characteristics appear in 50\% and 4\% of the sample. The prior medical imaging and LBM studies report similar gaps~\citep{Smith2024MI,Smith2024LBM}, so they are not unique to MPS. Figure~\ref{fig:key-indicators} summarizes the contrast between material for day-to-day use and artifacts that state engineering intent.
 
 \begin{figure}[htbp]
     \centering

@@ -18,13 +18,12 @@ project~\#8215.
 \section{Answers to Research Questions}
 \label{sec:answers-research-questions}
 
-\textbf{RQ1 (candidate packages).} Applying the selection criteria to the 295
-candidates yielded 28 measurable, open-source packages with a coherent scope
-(Chapter~\ref{ch:methodology},
-Appendix~\ref{appendix:full-candidate-software-list}). Major exclusions were
-MATLAB/Simulink, Unity, NVIDIA Isaac Sim, and RaiSim because their core
-components are closed; MRDS and USARSim because they are inactive; and GPMP2 and
-CHOMP because they are single-algorithm implementations.
+\textbf{RQ1 (candidate packages).} Applying the mention-count threshold and
+selection criteria to 295 candidates yielded 28 measurable, open-source
+packages with a coherent scope (Chapter~\ref{ch:methodology},
+Appendix~\ref{appendix:full-candidate-software-list}). Exclusions concerned
+closed-source components, inactivity, insufficient public evidence, or a scope
+narrower than the selected software family.
 
 \textbf{RQ2 (quality ranking).} The equal-weight AHP ranking places Gazebo
 first, followed by Drake, MoveIt!, Pinocchio, ROS~2, and OMPL
@@ -55,15 +54,15 @@ these processes or make internal decisions. The developer evidence adds examples
 of review, governance, and maintenance practice, but does not support a
 domain-wide process model.
 
-\textbf{RQ6 (pain points).} Eleven developers discussing ten packages reported
-pain points concerning capacity and adoption, process cost, design commitment,
-and verification (Chapter~\ref{ch:developer-interviews}). Capacity is the
-largest category in the survey, named by three of the seven who answered, and
-the difficulty one interview placed at the root of its own answer; the interview
-entries cluster instead on process cost and design commitment. Where capacity
-was reported, the accounts describe it as attention spread too thin rather than
-as hours unavailable. One case of API and
-module-structure debt had been resolved. Seven of the ten interview entries came
+\textbf{RQ6 (pain points).} Ten participants associated with ten measured
+packages, plus one outside-set respondent used as context, reported pain points
+concerning capacity and adoption, process cost, design commitment, and
+verification (Chapter~\ref{ch:developer-interviews}). Capacity is the largest
+survey category, named by three of the seven who answered, including the
+outside-set response; the interview entries cluster instead on process cost and
+design commitment. Where capacity was reported, the accounts describe it as
+attention spread too thin rather than as hours unavailable. One case of API and
+module-structure debt had been resolved. Seven of the ten interview pain-point entries came
 from a single interview and each survey entry rests on one written sentence, so
 the results indicate the range of reported problems, not their frequency in the
 domain.
@@ -84,36 +83,21 @@ reported around them.
 
 \textbf{RQ8 (practices in use).} Reported practices include isolated component
 testing and publication of reproducible results for verification; scope
-restriction and continuous refactoring for design commitment; and funding and
-staffing a bounded technical problem to address capacity. The survey adds two
-more that redirect existing effort rather than adding to it
-(Section~\ref{sec:interview-cross-domain-comparison}). The accounts also
-distinguish the presence of tests from their enforcement at review. Practices used by one project, including verification
-against manufactured solutions or a reference implementation, are proposed for
-transfer in Chapter~\ref{ch:recommendations}. No participant described a
-practice that addressed adoption.
+restriction and continuous refactoring for design commitment; funding and
+staffing a bounded technical problem; and weekly meetings that divide large
+changes into assigned tasks. The accounts also distinguish the presence of
+tests from their enforcement at review. An outside-set respondent described a
+build architecture that made new components easier to add; this remains
+contextual rather than part of the measured-sample answer. No participant
+described a practice that addressed adoption.
 
-\textbf{RQ9 (practices beyond current use).} No participant proposed a practice
-absent from their own project, so the developer evidence cannot answer RQ9 by
-itself. Section~\ref{sec:recommendations-rq9} answers it from the guideline
-literature instead, naming four practices that the guidelines recommend, that
-the measurements find rare or uneven in the MPS sample, and that bear on a pain
-point the participants did report: a written test plan against verification of
-assembled systems, a product roadmap against the difficulty of selecting work, a
-published coding standard against review cost and generated-code style drift,
-and a frequently-asked-questions document against the recurring user
-misunderstandings. These are candidate transfers derived from the literature.
-Establishing whether MPS developers would adopt any of them requires putting
-them to those developers, which this study did not do.
-
-\section{Key Findings}
-\label{sec:key-findings}
-
-Repository attention and measured quality are different signals. Gazebo ranks
-first by AHP despite a mid-table star count, while several highly starred
-repositories have mid-table quality rankings. Repository activity is also an
-incomplete predictor: OpenRAVE and GraspIt! are both inactive under the study's
-rule but occupy different parts of the quality ranking.
+\textbf{RQ9 (candidate practices).} Section~\ref{sec:recommendations-rq9}
+combines the guideline literature, measured artifact frequencies, and reported
+pain points. It identifies four candidate transfers: a written test plan for
+verification of assembled systems, a product roadmap for selecting work, a
+published coding standard for review and generated-code style, and a FAQ for
+recurring user misunderstandings. The study did not test whether MPS developers
+would adopt them.
 
 \section{Future Work}
 \label{sec:future-work}

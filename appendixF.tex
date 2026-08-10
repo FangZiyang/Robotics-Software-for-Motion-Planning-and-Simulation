@@ -2,7 +2,7 @@
 \label{appendix:ai-assisted-measurement}
 
 This appendix records a small exploratory trial in which an AI coding agent
-carried out this study's measurement protocol on its own, over two physics
+attempted this study's measurement protocol on its own, over two physics
 engines from the selected set (PyBullet and MuJoCo), using the template of
 Appendix~\ref{appendix:measurement-template} and the procedure of
 Section~\ref{sec:measurement-procedure}. It is not part of the validated results
@@ -99,11 +99,18 @@ Result              & Succeeded & Succeeded \\
 \end{tabular}
 \end{table}
 
+These were agent-written smoke tests, not the documented examples used in the
+main measurement. In particular, the MuJoCo result does not revise the
+file-not-found failure recorded for the documented example in
+Section~\ref{sec:installability-results}; it answers a narrower question about
+whether the installed library could compile and run a minimal model at the
+later snapshot.
+
 The agent also queried the GitHub API and recorded the template's project
 metadata, each entry tied to the source it read. For PyBullet
-(\path{bulletphysics/bullet3}) it recorded 311 contributors, a zlib license, a
+(\path{bulletphysics/bullet3}) it recorded 311 contributors, a zlib licence, a
 first commit in April 2011, and a most recent push in October 2025; for MuJoCo
-(\path{google-deepmind/mujoco}), 116 contributors, an Apache-2.0 license, a
+(\path{google-deepmind/mujoco}), 116 contributors, an Apache-2.0 licence, a
 first commit in August 2021, and a most recent push in June 2026. These
 contributor counts come from the GitHub contributors API, whereas the main
 study counts developers from the commit log
@@ -111,7 +118,10 @@ study counts developers from the commit log
 routes agree: Table~\ref{tab:summary-metadata} records the same 311 and 116.
 The agreement is not general, because the contributors API caps its result set
 and omits accounts the commit log retains, so a larger project can return fewer
-entries by this route.
+entries by this route. The first-commit and most-recent-push dates are also
+proxies rather than exact matches for the template's initial-release and
+last-commit fields. The trial therefore did not reproduce those metadata fields
+on the same basis as the main study.
 
 \section*{Problems Encountered and Recovery}
 
@@ -127,7 +137,7 @@ installed one.
 
 As a single run over two packages by one agent, this shows feasibility, not a
 result. The checkable, factual entries (installation command, installed version,
-license, contributor count, verification result) were each tied to a public
+licence, contributor count, verification result) were each tied to a public
 source and straightforward to confirm. The subjective impression scores and
 free-text judgements were not validated here, and in places disagree with the
 agent's own notes, which is the clearest reason a human must still review the
@@ -137,3 +147,5 @@ The trial's artifacts, the completed template and the notes document, are
 preserved in the supplementary project materials. The trial motivates the
 agent-assisted measurement under human supervision discussed in
 Section~\ref{sec:future-work}.
+
+\label{NumDocumentPages}

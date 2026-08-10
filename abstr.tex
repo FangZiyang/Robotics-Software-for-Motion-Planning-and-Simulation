@@ -1,43 +1,34 @@
 \prefacesection{Abstract}
 
-Software for motion planning and simulation (MPS) supports the design, testing,
-and deployment of robotic systems. Because experiments and applications depend
-on this software behaving correctly, its engineering quality matters beyond any
-single project. This report assesses the state of the practice for MPS software
-by adapting the research-software assessment methodology of Smith et al.
-Candidate packages were gathered from academic surveys, community-curated
-lists, and auxiliary LLM-assisted discovery; after consolidation of 295 unique
-candidate names and filtering by open-source availability, repository-based
-measurability, and maintenance activity, 28 packages were selected, spanning
-full simulators, physics and dynamics engines, motion planning libraries, manipulation
-frameworks, and middleware. Each package was measured in May 2026 against a standard template
-covering installability, correctness and verifiability, surface reliability,
-surface robustness, surface usability, maintainability, reusability, surface
-understandability, and visibility and transparency, together with repository
-metrics. A commonality analysis describes the selected packages as a software
-family.
+Software for motion planning and simulation (MPS) supports the design and
+testing of robotic systems. This report assesses the state of the practice for
+MPS software by adapting the research-software assessment methodology of Smith
+et al. Candidate discovery combined academic surveys, community-curated lists,
+and LLM-assisted lists. Consolidation produced 295 names. A
+four-mention threshold and filters for open-source availability,
+repository-based measurability, maintenance activity, and scope yielded 28
+packages, including simulators, physics and dynamics engines, planning
+libraries, manipulation frameworks, and middleware.
 
-The measured packages show strong practical infrastructure: all 28 provide
-installation instructions, installation automation, tutorials, user manuals,
-and API documentation, and only two installations broke during measurement.
-Weaknesses concentrate in formal artifacts: only one package documents expected
-user characteristics, and half do not identify a coding standard. An
-equal-weight AHP ranking over the nine impression scores places Gazebo first,
-followed by Drake, MoveIt!, Pinocchio, ROS~2, and OMPL; the leading and trailing
-positions hold under a $\pm10\%$ perturbation of the scores, while the order
-among closely grouped packages does not. Measured
-quality and community popularity diverge for several packages, so popularity
-indicators such as GitHub stars are not reliable proxies for engineering
-quality. The 28 measured packages record the same or a higher artifact and
-tooling frequency than the medical imaging and Lattice Boltzmann samples,
-although the later measurement date and the repository-based inclusion rule
-both work in their favour. Developer interviews
-and an anonymous survey investigate the pain points and practices that public
-artifacts do not expose. Eleven developers, speaking for ten of the measured
-packages, report difficulties the artifact record does not reach. The most
-frequent is capacity, described as attention spread too thin rather than as
-hours unavailable. Others are competition for users against industrially
-marketed alternatives, and an architecture that encodes a view of the domain its
-own users do not share. The latter case illustrates one possible consequence of
-leaving expected user characteristics undocumented; eleven accounts cannot
-establish how widespread this problem is across the domain.
+Each package was measured in May 2026 against nine software-quality categories
+and a set of repository metrics. A commonality analysis characterized the
+packages as a role-diverse software family. All 28 provide installation
+instructions and automation, tutorials, user manuals, and API documentation;
+two installations failed during measurement, and both were recoverable. Only
+one package documents expected user characteristics, and 14 identify a coding
+standard. An equal-weight AHP ranking places Gazebo first, followed by Drake,
+MoveIt!, Pinocchio, ROS~2, and OMPL. Perturbing the impression scores preserves
+the leading and trailing bands but not the precise order of closely grouped
+packages. Repository stars and measured quality also produce different
+rankings. For most practical artifacts and tools reported by the prior studies,
+MPS frequencies are at least as high, although the later measurement date and
+repository-based inclusion rule limit that comparison.
+
+Three interviews and eight survey responses provide evidence about development
+practice. Ten participants represented ten measured packages; one additional
+response concerned software outside the measured set and is used only as
+context. Capacity was the largest survey category, reported by three of seven
+respondents who answered the question, including the outside-set response.
+Other accounts concerned adoption, process cost, design commitments, and
+system-level verification. The sample identifies reported problems and
+practices, not their prevalence across the domain.

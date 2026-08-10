@@ -18,14 +18,14 @@ The selected packages can be grouped into three broad functional roles by their 
 Robotics simulators provide virtual environments for representing robots, worlds, sensors, and actuators, letting users test algorithms, validate designs, and collect synthetic data before deploying to hardware. They typically offer graphical rendering, physics simulation, sensor models, and programmatic interfaces for controlling simulated robots. The selected packages primarily classified as simulators are:
 
 \begin{itemize}
-    \item \textbf{Gazebo} (including the Ignition/Gazebo Sim lineage) is a long-established open-source 3D robotics simulator developed by Open Robotics. It provides physics simulation through multiple backends, rendering, sensor models, and ROS integration.
-    \item \textbf{Webots} is a multi-platform robot simulator maintained by Cyberbotics. It supports modelling, programming, and simulating robots, vehicles, and mechanical systems, with a large library of pre-built robot models.
-    \item \textbf{CoppeliaSim} (formerly V-REP) is a versatile robot simulation framework developed by Coppelia Robotics. It supports rapid algorithm development, factory automation simulation, prototyping, verification, and digital twin applications.
+    \item \textbf{Gazebo} (including the Ignition/Gazebo Sim lineage) is an open-source 3D robotics simulator developed by Open Robotics. It provides rendering, sensor models, ROS integration, and several physics backends.
+    \item \textbf{Webots} is a multi-platform robot simulator maintained by Cyberbotics. It models robots, vehicles, and mechanical systems and includes a library of robot models.
+    \item \textbf{CoppeliaSim} (formerly V-REP) is a robot simulation framework developed by Coppelia Robotics. It supports algorithm development, automation simulation, prototyping, verification, and digital-twin applications.
     \item \textbf{AirSim} is an open-source simulator for autonomous vehicles (drones and ground vehicles) built on Unreal Engine and developed by Microsoft Research. Its repository-activity classification and officially discontinued status are discussed in Section~\ref{subsec:activity-maintenance-status}.
-    \item \textbf{CARLA} is an open-source autonomous driving simulator built on Unreal Engine and developed by the Computer Vision Center in Barcelona and Intel. It provides photorealistic urban environments and a broad sensor suite for autonomous driving research.
+    \item \textbf{CARLA} is an open-source autonomous driving simulator built on Unreal Engine and developed by the Computer Vision Center in Barcelona and Intel. It provides urban environments and simulated sensors for autonomous-driving research.
     \item \textbf{MORSE} (Modular OpenRobots Simulation Engine) is a generic academic robotic simulator based on Blender and the Bullet physics engine, designed to remain middleware-agnostic across ROS, YARP, and other frameworks.
-    \item \textbf{Habitat} is a 3D simulator for embodied AI research developed by Meta AI Research. It supports training and evaluation of embodied AI agents in photorealistic indoor environments.
-    \item \textbf{Flightmare} is a flexible modular quadrotor simulator developed by the Robotics and Perception Group at the University of Zurich and ETH Zurich. It separates rendering from the RL environment for flexible configuration between fast and photorealistic modes.
+    \item \textbf{Habitat} is a 3D simulator for embodied AI research developed by Meta AI Research. It supports training and evaluation of embodied AI agents in indoor environments.
+    \item \textbf{Flightmare} is a quadrotor simulator developed by the Robotics and Perception Group at the University of Zurich and ETH Zurich. It separates rendering from the reinforcement-learning environment so that the two can be configured independently.
 \end{itemize}
 
 Drake, MRPT, and SOFA also provide simulation capabilities as part of broader roles (Section~\ref{sec:boundary-cases}).
@@ -36,15 +36,15 @@ Drake, MRPT, and SOFA also provide simulation capabilities as part of broader ro
 Physics engines and dynamics libraries provide the computational foundation for simulating rigid-body and multibody dynamics, collision detection, and contact resolution. They often serve as backends to higher-level simulators but can also be used directly. The selected packages primarily classified as physics engines or dynamics libraries are:
 
 \begin{itemize}
-    \item \textbf{Bullet/PyBullet} is a widely used open-source physics engine for simulation, robotics, and deep reinforcement learning. PyBullet provides Python bindings that have made it popular in the machine learning community.
-    \item \textbf{MuJoCo} (Multi-Joint dynamics with Contact) is a general-purpose physics simulator maintained by Google DeepMind. It is designed for fast and accurate simulation of articulated structures and is widely used in robotics and reinforcement learning research.
-    \item \textbf{ODE} (Open Dynamics Engine) is one of the earliest open-source libraries for simulating rigid body dynamics. It has been used extensively in robotics and served as a physics backend for Gazebo Classic.
+    \item \textbf{Bullet/PyBullet} is an open-source physics engine used in simulation, robotics, and reinforcement learning. PyBullet provides its Python interface.
+    \item \textbf{MuJoCo} (Multi-Joint dynamics with Contact) is a general-purpose physics simulator maintained by Google DeepMind. It simulates articulated structures and contact dynamics and provides C and Python interfaces.
+    \item \textbf{ODE} (Open Dynamics Engine) is an open-source rigid-body dynamics library and a physics backend used by Gazebo Classic.
     \item \textbf{PhysX} is NVIDIA's real-time physics engine SDK. The open-source SDK provides capabilities for simulating rigid bodies, particles, vehicles, and deformable bodies, primarily targeted at real-time simulation applications.
-    \item \textbf{DART} (Dynamic Animation and Robotics Toolkit) is a C++ physics engine and kinematics/dynamics library developed at Georgia Tech and other institutions. It is designed for stable simulation in manipulation and locomotion research.
+    \item \textbf{DART} (Dynamic Animation and Robotics Toolkit) is a C++ physics engine and kinematics/dynamics library developed at Georgia Tech and other institutions. It supports manipulation and locomotion simulation.
     \item \textbf{Simbody} is a multibody dynamics library developed at Stanford University for simulating articulated biomechanical and mechanical systems. It is the physics engine underlying OpenSim (biomedical simulation software).
-    \item \textbf{Pinocchio} is a fast and flexible C++ library for rigid-body dynamics computations and their analytical derivatives, developed primarily at Inria and LAAS-CNRS. It implements state-of-the-art algorithms for kinematics, dynamics, and Jacobians.
+    \item \textbf{Pinocchio} is a C++ library for rigid-body dynamics and analytical derivatives, developed primarily at Inria and LAAS-CNRS. It provides algorithms for kinematics, dynamics, and Jacobian computation.
     \item \textbf{Project Chrono} is an open-source multi-physics simulation library developed at the University of Wisconsin-Madison and the University of Parma. It supports multibody dynamics, finite element analysis, vehicle dynamics, and GPU-accelerated simulation.
-    \item \textbf{Newton Dynamics} is a cross-platform physics simulation engine optimized for real-time deterministic rigid-body simulation. It is used in game development and robotics simulation.
+    \item \textbf{Newton Dynamics} is a cross-platform engine for real-time deterministic rigid-body simulation. It is used in game development and robotics simulation.
     \item \textbf{SOFA} (Simulation Open Framework Architecture) is an open-source real-time simulation framework developed primarily at Inria. It focuses on deformable object simulation, finite element methods, and haptic feedback, with applications in surgical simulation and soft robotics.
 \end{itemize}
 
@@ -54,9 +54,9 @@ Physics engines and dynamics libraries provide the computational foundation for 
 Motion planning libraries, robotics middleware, and manipulation packages cover parts of the workflow outside full-world simulation: planning algorithms, communication layers, grasp planning, and system integration. They are included because MPS workflows typically combine planning, simulation, and execution rather than using simulators alone. The selected packages primarily classified as planning or middleware packages are:
 
 \begin{itemize}
-    \item \textbf{ROS~2} (Robot Operating System 2) is an open-source software development kit and middleware framework for building robot applications. It provides communication infrastructure (based on DDS), hardware abstraction, drivers, libraries, visualization tools, and a large ecosystem of community packages. ROS~2 is the successor to ROS~1 and represents a major redesign with emphasis on real-time control, multi-robot deployment, and production use.
+    \item \textbf{ROS~2} (Robot Operating System 2) is an open-source software development kit and middleware framework for robot applications. It provides DDS-based communication, hardware abstraction, drivers, libraries, and visualization tools. It succeeds ROS~1 and adds support for real-time control and multi-robot deployment.
     \item \textbf{MoveIt!} refers to the active MoveIt~2 generation for ROS~2 in this report. It is an open-source robotics manipulation framework that provides motion planning, kinematics, collision checking, trajectory execution, and perception integration for robot arms and manipulators, integrating OMPL and other planners as plugins.
-    \item \textbf{OMPL} (Open Motion Planning Library) is an open-source C++ library for sampling-based motion planning algorithms developed at Rice University. It provides implementations of widely used planners such as PRM, RRT, RRT*, and EST, and is the default planning backend for MoveIt!.
+    \item \textbf{OMPL} (Open Motion Planning Library) is an open-source C++ library for sampling-based motion planning developed at Rice University. It includes PRM, RRT, RRT*, and EST and is used as a planning backend by MoveIt!.
     \item \textbf{OpenRAVE} (Open Robotics Automation Virtual Environment) is an open-source robotics planning framework focused on simulation and analysis of kinematic and geometric information for motion planning, particularly for manipulation tasks.
     \item \textbf{Drake} is an open-source C++ and Python toolbox for model-based design and verification of robotics systems, developed by MIT and the Toyota Research Institute (TRI). It covers multibody dynamics, trajectory optimization, model predictive control, perception, and manipulation planning.
     \item \textbf{OROCOS} (Open RObot COntrol Software) is an open-source C++ framework for real-time robot control developed at KU Leuven. Its major components include the Real-Time Toolkit for component-based hard real-time software and the Kinematics and Dynamics Library.
@@ -92,7 +92,7 @@ Physical, kinematic, dynamic, contact, or multiphysics computation\\[2pt]
 Planning, manipulation, middleware, and control abstractions\\[2pt]
 \textit{Associated:} V1, V3, V4, V7};
 \node[var, below=13mm of s2] (vars) {\textbf{Family variability catalogue:}
-V1 role; V2 interaction; V3 scope; V4 computation/execution; V5 platform; V6 languages; V7 ecosystem integration; V8 license; V9 governance; V10 repository host.\\[2pt]
+V1 role; V2 interaction; V3 scope; V4 computation/execution; V5 platform; V6 languages; V7 ecosystem integration; V8 licence; V9 governance; V10 repository host.\\[2pt]
 V8--V10 cut across all three sub-families; the arrows above identify the role-dependent variability dimensions most directly associated with each sub-family.};
 \draw[arr] (root.south) -- (s1.north);
 \draw[arr] (root.south) -- (s2.north);
@@ -105,11 +105,11 @@ V8--V10 cut across all three sub-families; the arrows above identify the role-de
 \label{fig:feature-model}
 \end{figure}
 
-\textbf{C1: MPS-related software artifact.} Every selected package performs at least one task in an MPS workflow: planning, simulation, dynamics, control, manipulation, or integration. This is the top-level commonality. The packages are not interchangeable, but each belongs to the domain this report studies, and the sub-families below (with V1--V4) record the different roles they play.
+\textbf{C1: MPS-related software artifact.} Every selected package performs at least one task in an MPS workflow: planning, simulation, dynamics, control, manipulation, or integration. This is the top-level commonality; the sub-families below (with V1--V4) record the different roles they play.
 
 \textbf{C2: Three-dimensional robot or world state.} Every selected package supports three-dimensional robot or environment state. Simulators and physics libraries provide 3D geometry, kinematics, and dynamics directly; planning and manipulation software plans in 3D configuration spaces or workspaces, even when, as in OMPL, the underlying algorithms are dimension-agnostic; middleware carries 3D pose and transform data. How this state is used differs (V3, V4), but support for three dimensions is universal. The nearest candidate with a substantially two-dimensional simulation model, Player/Stage, was not selected, for the activity reasons recorded in Appendix~\ref{appendix:full-candidate-software-list}.
 
-\textbf{C3: Public measurable technical artifact.} Every package has a public source repository and enough user-facing documentation to be measured. The measurement records confirm a documented API, installation instructions, a getting-started tutorial, and a user manual for all 28 packages. This commonality is partly a product of the selection criteria (Section~\ref{subsec:repository-based-measurability}); it does not mean that all MPS software is equally open or equally documented. License (V8), governance (V9), and repository host (V10) remain variable.
+\textbf{C3: Public measurable technical artifact.} Every package has a public source repository and enough user-facing documentation to be measured. This commonality follows partly from the selection criteria (Section~\ref{subsec:repository-based-measurability}); licence (V8), governance (V9), and repository host (V10) remain variable.
 
 The three sub-families in Table~\ref{tab:subfamily-commonalities} make the role-specific commonalities explicit. These commonalities should not be read as claims about all 28 packages; they hold within the stated sub-family and become variabilities when the whole family is compared.
 
@@ -152,7 +152,7 @@ The family-wide and sub-family commonalities above are realized differently acro
 
 \textbf{V7: Robotics-Ecosystem Integration.} MoveIt! is ROS-native, Gazebo is closely ROS-integrated, and simulators such as Webots and CARLA provide bridges. MORSE supports several middleware systems. YARP, OROCOS, and OpenRTM-\allowbreak aist provide alternative middleware or component models, while other libraries are usable independently. Ecosystem integration is therefore a variability with native, bridge, multi-middleware, alternative-middleware, and standalone values.
 
-\textbf{V8: License Model.} The measured source artifacts use permissive, reciprocal, dual, and mixed distribution models. CoppeliaSim is the principal mixed-model case because the measured GPL source coexists with commercial and educational distribution licences. License choice affects how software can be redistributed and integrated.
+\textbf{V8: Licence Model.} The measured source artifacts use permissive, reciprocal, dual, and mixed distribution models. CoppeliaSim is the principal mixed-model case because the measured GPL source coexists with commercial and educational distribution licences. Licence choice affects how software can be redistributed and integrated.
 
 \textbf{V9: Governance Model.} Governance ranges across companies, open-source foundations, academic or public research institutions, mixed consortia, and independent communities or maintainers. The categories describe the primary stewardship visible in the measurement snapshot rather than legal ownership of every component.
 
@@ -187,7 +187,7 @@ V6: Recorded languages & C++; C/C++; C/Python; C++/Python; multi-language; uncle
 \hline
 V7: Ecosystem integration & ROS-native/integrated, ROS bridge, multi-middleware, alternative middleware/component model, standalone & Build / configuration / run time \\
 \hline
-V8: License & Specific permissive, reciprocal, dual, or mixed open-source/commercial licence recorded in the sub-family package maps below & Specification time \\
+V8: Licence & Specific permissive, reciprocal, dual, or mixed open-source/commercial licence recorded in the sub-family package maps below & Specification time \\
 \hline
 V9: Governance & Company, foundation, academic/public institution, mixed consortium, independent/community & Specification time \\
 \hline
@@ -204,7 +204,7 @@ For compactness, L, W, M, A, and B denote Linux, Windows, macOS, Android, and BS
 
 \newcommand{\variationmapheader}{%
 \toprule
-\textbf{Software} & \textbf{V1 Role} & \textbf{V2 Interact.} & \textbf{V3 Scope} & \textbf{V4 Execution} & \textbf{V5 Platform} & \textbf{V6 Languages} & \textbf{V7 Integration} & \textbf{V8 License} & \textbf{V9 Governance} & \textbf{V10 Host} \\
+\textbf{Software} & \textbf{V1 Role} & \textbf{V2 Interact.} & \textbf{V3 Scope} & \textbf{V4 Execution} & \textbf{V5 Platform} & \textbf{V6 Languages} & \textbf{V7 Integration} & \textbf{V8 Licence} & \textbf{V9 Governance} & \textbf{V10 Host} \\
 \midrule}
 
 \begin{landscape}
@@ -291,11 +291,9 @@ YARP & Middleware & API & Humanoid/general robotics & Middleware runtime & L/W/M
 \section{Boundary Cases}
 \label{sec:boundary-cases}
 
-Several of the selected packages occupy intermediate positions in the classification above; the boundaries between roles are not always sharp.
+\textbf{ROS~2} is classified as middleware in this analysis, but its scope extends beyond communication infrastructure. It is an integration layer for robotics software components, and many packages in the selected set assume it as their runtime environment.
 
-\textbf{ROS~2} is classified as middleware in this analysis, but its scope extends well beyond communication infrastructure. It is the de facto integration layer for robotics software components, and many other packages in the selected set assume it as their runtime environment.
-
-\textbf{Drake} spans multiple roles. It provides simulation capabilities without being a full simulator in the sense of Gazebo or Webots. It includes sophisticated multibody dynamics without being solely a physics engine. It offers trajectory optimization and model predictive control without being only a planning library.
+\textbf{Drake} spans multiple roles. It provides simulation without being a full simulator in the sense of Gazebo or Webots, includes multibody dynamics without being solely a physics engine, and offers trajectory optimization and model predictive control without being only a planning library.
 
 The boundary between \textbf{MoveIt!} and \textbf{OMPL} reflects architectural layering rather than functional separation: OMPL is a general-purpose planning library usable independently, while MoveIt! builds kinematics, collision checking, and trajectory execution around it (Section~\ref{subsec:motion-planning-middleware-manipulation}).
 
