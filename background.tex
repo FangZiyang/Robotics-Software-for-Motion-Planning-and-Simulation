@@ -1,7 +1,7 @@
 \chapter{Background}
 \label{ch:background}
 
-This chapter sets out the concepts the rest of the report relies on: the MPS domain, the software licensing categories, state-of-the-practice methodology, the nine quality attributes, commonality analysis, the Analytic Hierarchy Process, and the role of repository-based measurement.
+This chapter sets out the concepts that the rest of the report relies on: the MPS domain, the software licensing categories, state-of-the-practice methodology, the nine quality attributes, commonality analysis, the Analytic Hierarchy Process, and the role of repository-based measurement.
 
 \section{Robotics Software for Motion Planning and Simulation}
 \label{sec:robotics-software-background}
@@ -78,18 +78,18 @@ Practitioner-facing research software checklists provide complementary guidance 
 This report treats software quality operationally: a package exhibits quality to the extent that observable attributes support dependable installation, use, modification, reuse, and understanding. Following common practice in software engineering, quality is decomposed into distinct attributes, often called ``ilities''~\citep{Smith2021}. This report assesses nine quality attributes drawn from the measurement template in Appendix~B of \citet{Smith2021}; this template is reproduced, as adapted for this study, in Appendix~\ref{appendix:measurement-template} of this report. Several of the qualities use the word ``surface'' to indicate that the assessment is based on shallow but systematic checks performed within a limited time budget, not on exhaustive experimental evaluation~\citep{Smith2024MI}.
 
 \begin{description}
-    \item[Installability:] The effort required for the installation and uninstallation of software in a specified environment. Measured through the presence and quality of installation instructions, the number of steps required, the availability of automation, the handling of dependencies, and the presence of validation procedures.
-    \item[Correctness and Verifiability:] A program is correct if it matches its specification, which may be stated explicitly or implicitly. The related quality of verifiability is the ease with which the software components or the integrated product can be checked to demonstrate correctness. Measured through the presence of requirements or theory documentation, techniques used to build confidence in correctness (such as automated testing, assertions, or continuous integration), and the availability and quality of tutorials with expected outputs.
-    \item[Surface Reliability:] The probability of failure-free operation of a computer program in a specified environment for a specified time. Surface reliability is assessed through whether the software breaks during installation or initial tutorial use, whether descriptive error messages are displayed, and whether recovery is possible.
-    \item[Surface Robustness:] Software possesses robustness if it behaves reasonably when it encounters circumstances not anticipated in the requirements specification, and when users violate the assumptions in its requirements specification. Surface robustness is assessed through whether the software handles unexpected or malformed input gracefully, including edge cases such as modified line endings in text input files.
-    \item[Surface Usability:] The extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use. Surface usability is assessed through the presence of getting-started tutorials, user manuals, documented user characteristics, and the availability and variety of user support channels.
-    \item[Maintainability:] The effort with which a software system or component can be modified to correct faults, improve performance or other attributes, or satisfy new requirements. Assessed through version information, contribution and review guidance, available non-code artifacts, issue tracking practices, the percentage of identified issues that are closed, the percentage of code that consists of comments, and the version control system in use.
-    \item[Reusability:] The extent to which a software component can be used with or without adaptation in a problem solution other than the one for which it was originally developed. Assessed through the number of code files and the presence and quality of API documentation.
-    \item[Surface Understandability:] The capability of the software product to enable the user to understand whether the software is suitable, and how it can be used for particular tasks and conditions of use. Surface understandability is assessed through a review of randomly selected source files, examining indentation consistency, coding standards, identifier quality, use of named constants, comment clarity, algorithm references, parameter ordering, and modularization.
-    \item[Visibility and Transparency:] The extent to which all steps of a software development process and the current status of that process are conveyed clearly to external observers. Assessed through whether the development process is defined and documented, whether the development environment is documented, and whether release notes are published.
+    \item[Installability:] The effort required for the installation and uninstallation of software in a specified environment.
+    \item[Correctness and Verifiability:] A program is correct if it matches its specification, which may be stated explicitly or implicitly. The related quality of verifiability is the ease with which the software components or the integrated product can be checked to demonstrate correctness.
+    \item[Surface Reliability:] The probability of failure-free operation of a computer program in a specified environment for a specified time.
+    \item[Surface Robustness:] Software possesses robustness if it behaves reasonably when it encounters circumstances not anticipated in the requirements specification, and when users violate the assumptions in its requirements specification.
+    \item[Surface Usability:] The extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use.
+    \item[Maintainability:] The effort with which a software system or component can be modified to correct faults, improve performance or other attributes, or satisfy new requirements.
+    \item[Reusability:] The extent to which a software component can be used with or without adaptation in a problem solution other than the one for which it was originally developed.
+    \item[Surface Understandability:] The capability of the software product to enable the user to understand whether the software is suitable, and how it can be used for particular tasks and conditions of use.
+    \item[Visibility and Transparency:] The extent to which all steps of a software development process and the current status of that process are conveyed clearly to external observers.
 \end{description}
 
-These nine qualities organize public evidence into comparable categories. They are not complete evaluations of each package. Scores may vary with the use case, platform, user background, or measurement date. Later chapters therefore report both the measurements and their limitations.
+Section~\ref{subsec:measurement-template} lists the template fields used to assess each quality. These nine qualities organize public evidence into comparable categories. They are not complete evaluations of each package. Scores may vary with the use case, platform, user background, or measurement date. Later chapters therefore report both the measurements and their limitations.
 
 \section{Commonality Analysis}
 \label{sec:commonality-analysis-background}
@@ -127,7 +127,7 @@ w_i = \frac{1}{n} \sum_{j=1}^{n} \frac{a_{ij}}{\sum_{l=1}^{n} a_{lj}}.
 \end{equation}
 The priorities $w_1,\dots,w_n$ are non-negative and sum to one, and $w_i$ is the priority of package~$i$ on that quality; sorting the packages by $w_i$ gives their ranking on that quality. Repeating the procedure for all nine qualities gives nine priority vectors $\mathbf{w}^{(1)},\dots,\mathbf{w}^{(9)}$, and hence nine per-quality rankings.
 
-Combining the nine per-quality rankings into a single overall ranking requires weights $c_1,\dots,c_9$ that express the importance of each quality. The Domain~X methodology obtains them by applying the same pairwise-comparison procedure to the qualities themselves. This report does not elicit them: it uses equal weights and reports the result as illustrative, for the reason given in Section~\ref{subsec:ahp-ranking}. A package's overall priority is the weighted sum of its per-quality priorities:
+Combining the nine per-quality rankings into a single overall ranking requires weights $c_1,\dots,c_9$ that express the importance of each quality. The Domain~X methodology obtains them by applying the same pairwise-comparison procedure to the qualities themselves; Section~\ref{subsec:ahp-ranking} states how this report sets them. A package's overall priority is the weighted sum of its per-quality priorities:
 \begin{equation}
 p_i = \sum_{k=1}^{9} c_k\, w_i^{(k)},
 \qquad \sum_{k=1}^{9} c_k = 1,
