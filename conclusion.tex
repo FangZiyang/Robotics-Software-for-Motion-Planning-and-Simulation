@@ -31,13 +31,16 @@ first, followed by Drake, MoveIt!, Pinocchio, ROS~2, and OMPL
 (Chapter~\ref{ch:measurement-results}). GraspIt!, Newton Dynamics, and Flightmare
 form the bottom three. In the sensitivity analysis, Gazebo remains first and
 Newton Dynamics and GraspIt! remain last, but the order among closely grouped
-packages varies. Ranking with elicited quality weights remains future work.
+packages varies.
 
 \textbf{RQ3 (repository artifacts).} All 28 packages provide installation
 instructions and automation, tutorials, user manuals, API documentation, issue
 tracking, and version control
-(Chapter~\ref{ch:comparison-research-software}). Documented user characteristics
-(1 of 28) and explicit coding standards (14 of 28) are much less common.
+(Chapter~\ref{ch:comparison-research-software}); the two installation failures
+observed during measurement were both recoverable. Documented user
+characteristics (1 of 28) and explicit coding standards (14 of 28) are much less
+common, and both concern explicit engineering intent rather than practical
+infrastructure.
 
 \textbf{RQ4 (tool usage).} All measured packages use git-based version control
 and issue tracking, 26 show continuous-integration evidence, and 12 record a
@@ -105,12 +108,6 @@ them to those developers, which this study did not do.
 
 \section{Key Findings}
 \label{sec:key-findings}
-
-The measured packages have extensive practical infrastructure. Each provides
-documented, automated installation, and the two installation failures observed
-during measurement were recoverable. The less common artifacts concern explicit
-engineering intent, especially expected user characteristics and coding
-standards.
 
 Repository attention and measured quality are different signals. Gazebo ranks
 first by AHP despite a mid-table star count, while several highly starred
