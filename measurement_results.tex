@@ -3,7 +3,7 @@
 
 This chapter answers RQ2 by ranking the 28 selected packages across the nine quality categories (Section~\ref{sec:software-quality-attributes}) and comparing the result with community-facing indicators. Sections~\ref{sec:repository-project-metadata}--\ref{sec:visibility-transparency-results} report the metadata and category-level findings; Section~\ref{sec:repository-metrics-results} gives the repository measures; Section~\ref{sec:overall-observations} presents the complete score matrix and AHP ranking; and Section~\ref{sec:quality-vs-community} compares the AHP ranking with repository stars. The May 2026 data capture the repositories, documentation, and project activity visible during measurement.
 
-The complete package-by-question measurement table is retained in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/summary.csv}{access-controlled project repository}. During thesis review, access is limited to the researcher and supervisor. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} reports every package's nine impression scores.
+The complete package-by-question measurement table is retained in the \href{https://github.com/FangZiyang/Robotics-Software-for-Motion-Planning-and-Simulation/blob/main/summary.csv}{access-controlled project repository}. During report review, access is limited to the researcher and supervisor. The tables in this chapter summarize that record; Table~\ref{tab:overall-impressions} reports every package's nine impression scores.
 
 \section{Repository and Project Metadata}
 \label{sec:repository-project-metadata}
@@ -47,7 +47,7 @@ OMPL & Rice University & 150 & BSD & 2010 & C++, Python \\
 OpenRAVE & CMU & 146 & LGPL + A2.0 & 2009 & C++, Python \\
 OpenRTM-aist & AIST (Japan) & 30 & LGPL-2.1 & 2005 & C++, Python \\
 OROCOS & KU Leuven & 81 & GPL + LGPL & 2007 & C++, Python \\
-PhysX (OSS) & NVIDIA & 13 & BSD & 2022 & C++, Python \\
+PhysX (SDK) & NVIDIA & 13 & BSD & 2022 & C++, Python \\
 Pinocchio & Inria, LAAS-CNRS & 167 & BSD & 2014 & C++, Python \\
 Project Chrono & U. Wisconsin, Parma & 222 & BSD & 2010 & C++, Python \\
 ROS~2 & Open Robotics & 77 & Apache-2.0 & 2015 & unclear (core C++) \\
@@ -60,7 +60,7 @@ YARP & IIT (Italy) & 125 & BSD & 2006 & C++, Python \\
 
 All 28 packages have publicly accessible source repositories. Twenty-seven follow an open-source development model under standard permissive or copyleft licenses; CoppeliaSim is the exception, with a mixed model that combines a GPL-licensed open-source codebase with commercial and educational licenses for its packaged distribution. The most common licenses are BSD (11 packages), Apache~2.0 (5), and MIT (4). The packages span more than two decades of measured public release history: ODE is the oldest, with a first public release in 2001, while PhysX's open-source SDK is the newest, with a release date in 2022.
 
-C++ is the dominant implementation language, listed as a primary or major language by 25 of 28 packages in the measurement records. Three packages fall outside that count: MORSE (primary languages: C and Python), ODE (primary language listed as ``unclear'' because the public source tree mixes C and C++ files without a single declared primary), and ROS~2 (also ``unclear'' because the ROS~2 organization spans hundreds of repositories with different primary languages, although the core communication libraries themselves are in C++). Python is a primary or secondary language in most packages, reflecting its growing role in robotics research and its use for scripting, bindings, and machine learning integration. All 28 packages support Linux. Twenty-four packages support Windows and 23 support macOS.
+C++ is the dominant implementation language, listed as a primary or major language by 25 of 28 packages in the measurement records. Three packages fall outside that count: MORSE (primary languages: C and Python), ODE (primary language listed as ``unclear'' because the public source tree mixes C and C++ files without a single declared primary), and ROS~2 (also ``unclear'' because the ROS~2 organization spans hundreds of repositories with different primary languages, although the core communication libraries themselves are in C++). Python is a primary or secondary language in most packages, where it is used for scripting, bindings, and machine learning integration. All 28 packages support Linux. Twenty-four packages support Windows and 23 support macOS.
 
 As of the May 2026 measurement date, 24 of the 28 packages (86\%) received an alive value under the Domain~X 18-month repository-activity flag, which records the presence of any commit or release in the preceding 18 months. Four packages received a dead value: OpenRAVE (last commit August 2024), MORSE (last commit March 2022), GraspIt! (last commit July 2020), and Flightmare (last commit May 2023). These four packages were retained because they remain prominent in the domain (Section~\ref{subsec:activity-maintenance-status}); the flag is a measured repository outcome rather than a selection decision or a complete maintenance assessment. AirSim illustrates this distinction: it receives an alive flag even though it is officially discontinued, as explained in Section~\ref{subsec:activity-maintenance-status}. ODE also receives an alive flag (last commit 2026-04-14), but its trailing twelve-month activity is sparse (five commits). The analysis therefore interprets the flag together with commit content and official project statements.
 
@@ -325,7 +325,7 @@ OMPL & 2,047 & 690 & 5,341 & 105,532 & 27.4\% & 93.2\% \\
 OpenRAVE & 801 & 355 & 10,375 & 623,306 & 19.2\% & 42.9\% \\
 OpenRTM-aist & 24 & 14 & 4,360 & 86,965 & 26.3\% & 81.4\% \\
 OROCOS & 879 & 443 & 1,229 & 18,063 & 28.0\% & 78.0\% \\
-PhysX (OSS) & 4,532 & 614 & 40$^\dagger$ & 1,030,524 & 17.3\% & 67.9\% \\
+PhysX (SDK) & 4,532 & 614 & 40$^\dagger$ & 1,030,524 & 17.3\% & 67.9\% \\
 Pinocchio & 3,354 & 537 & 13,081 & 185,472 & 11.9\% & 92.3\% \\
 Project Chrono & 2,836 & 595 & 19,510 & 657,303 & 1.1\% & 96.8\% \\
 ROS~2 & 5,475 & 903 & 309 & --- & --- & 86.2\% \\
@@ -384,7 +384,7 @@ Table~\ref{tab:overall-impressions} reports the complete matrix of 1--10 impress
 17 & Project Chrono & 7 & 8 & 8 & 7 & 7 & 8 & 7 & 7 & 8 & 7.4 \\
 17 & CoppeliaSim & 8 & 8 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 7.4 \\
 19 & YARP & 7 & 8 & 7 & 7 & 7 & 8 & 7 & 7 & 8 & 7.3 \\
-20 & PhysX (OSS) & 4 & 6 & 6 & 6 & 7 & 8 & 8 & 8 & 8 & 6.8 \\
+20 & PhysX (SDK) & 4 & 6 & 6 & 6 & 7 & 8 & 8 & 8 & 8 & 6.8 \\
 21 & Simbody & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7.0 \\
 22 & OpenRTM-aist & 7 & 8 & 7 & 7 & 6 & 7 & 6 & 7 & 7 & 6.9 \\
 23 & SOFA & 6 & 6 & 8 & 7 & 6 & 7 & 7 & 7 & 7 & 6.8 \\
@@ -437,7 +437,7 @@ The exact ordering among the leaders should therefore not be over-interpreted: t
     \label{fig:ahp-sensitivity}
 \end{figure}
 
-The bottom of the table tracks maintenance status, but only loosely. GraspIt!, Flightmare, and MORSE (the dead packages of Section~\ref{sec:repository-project-metadata}) appear in the lower tier for most quality categories. Newton Dynamics, though technically alive at the May 2026 measurement date, joins them, reflecting its largely individual-maintained codebase and thin documentation infrastructure. OpenRAVE is also classified as dead under the 18-month rule, but its quality scores cluster in the middle of the table rather than the bottom; the documentation, test infrastructure, and codebase organization built during years of active development have not visibly degraded. In short, packages that go inactive tend to accumulate outdated documentation, broken installation procedures, and unresolved issues, but the rate at which they do so depends on the engineering capital accumulated before they went quiet.
+The bottom of the table tracks maintenance status, but only loosely. GraspIt!, Flightmare, and MORSE (the dead packages of Section~\ref{sec:repository-project-metadata}) appear in the lower tier for most quality categories. Newton Dynamics, though technically alive at the May 2026 measurement date, joins them; it is largely individually maintained and its documentation infrastructure is thin. OpenRAVE is also classified as dead under the 18-month rule, but its quality scores cluster in the middle of the table rather than the bottom; the documentation, test infrastructure, and codebase organization built during years of active development have not visibly degraded. In short, packages that go inactive tend to accumulate outdated documentation, broken installation procedures, and unresolved issues, but the rate at which they do so depends on the engineering capital accumulated before they went quiet.
 
 Installability is generally strong across the MPS domain, most plausibly because of the widespread adoption of standard package managers (APT, pip, Conda), containerization (Docker), and CMake-based builds in the robotics community.
 
@@ -492,7 +492,7 @@ Bullet/\allowbreak{}PyBullet & 0.03078 & 16 & 14,465 & 2 & $-14$ \\
 Project Chrono  & 0.02953 & 17 & 2,836  & 11 & $-6$  \\
 CoppeliaSim     & 0.02953 & 17 & 146    & 25 & $+8$  \\
 YARP            & 0.02785 & 19 & 590    & 22 & $+3$  \\
-PhysX (OSS)     & 0.02586 & 20 & 4,532  & 6  & $-14$ \\
+PhysX (SDK)     & 0.02586 & 20 & 4,532  & 6  & $-14$ \\
 Simbody         & 0.02257 & 21 & 2,521  & 12 & $-9$  \\
 OpenRTM-aist    & 0.02216 & 22 & 24     & 26 & $+4$  \\
 SOFA            & 0.02138 & 23 & 1,194  & 18 & $-5$  \\

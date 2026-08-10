@@ -1,7 +1,7 @@
 \chapter{Selected Software and Commonality Analysis}
 \label{ch:selected-software-commonality}
 
-This chapter characterizes the final 28 packages (Section~\ref{sec:final-software-set}) for RQ1 and gives the commonality context used later when interpreting the RQ2 measurements. The commonality analysis follows the \citet{Weiss1998} procedure described in Section~\ref{sec:commonality-analysis-procedure}; capabilities are reported only where they could be verified against the project materials.
+This chapter characterizes the final 28 packages (Section~\ref{sec:final-software-set}) for RQ1 and gives the commonality context used later when interpreting the RQ2 measurements. The commonality analysis follows the \citet{Weiss1998} procedure described in Section~\ref{sec:commonality-analysis-procedure}, whose steps~2 and~6 are discharged in Chapter~\ref{ch:background} and the front matter respectively; capabilities are reported only where they could be verified against the project materials.
 
 The selected packages come from a mix of development settings---academic research groups, open-source foundations and companies, corporate research labs, and smaller communities or individual maintainers---detailed under V9 (Section~\ref{sec:variabilities}).
 
@@ -105,7 +105,7 @@ V8--V10 cut across all three sub-families; the arrows above identify the role-de
 \label{fig:feature-model}
 \end{figure}
 
-\textbf{C1: MPS-related software artifact.} Every selected package performs at least one task in an MPS workflow: planning, simulation, dynamics, control, manipulation, or integration. This is the top-level commonality. The packages are not interchangeable, but each belongs to the domain this thesis studies, and the sub-families below (with V1--V4) record the different roles they play.
+\textbf{C1: MPS-related software artifact.} Every selected package performs at least one task in an MPS workflow: planning, simulation, dynamics, control, manipulation, or integration. This is the top-level commonality. The packages are not interchangeable, but each belongs to the domain this report studies, and the sub-families below (with V1--V4) record the different roles they play.
 
 \textbf{C2: Three-dimensional robot or world state.} Every selected package supports three-dimensional robot or environment state. Simulators and physics libraries provide 3D geometry, kinematics, and dynamics directly; planning and manipulation software plans in 3D configuration spaces or workspaces, even when, as in OMPL, the underlying algorithms are dimension-agnostic; middleware carries 3D pose and transform data. How this state is used differs (V3, V4), but support for three dimensions is universal. The nearest candidate with a substantially two-dimensional simulation model, Player/Stage, was not selected, for the activity reasons recorded in Appendix~\ref{appendix:full-candidate-software-list}.
 
