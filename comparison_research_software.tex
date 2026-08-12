@@ -1,9 +1,11 @@
 \chapter{Comparison with Other Research Software Domains}
 \label{ch:comparison-research-software}
 
-This chapter compares motion planning and simulation (MPS) software with Medical Imaging (MI)~\citep{Smith2024MI} and Lattice Boltzmann Method (LBM) software~\citep{Smith2024LBM}. Because the domains differ in purpose, sample composition, and measurement date, the comparison is descriptive. Community development guidelines and cross-community studies of tool adoption~\citep{Wilson2006, NguyenHoan2010, AlNoamany2018, Carver2022} provide additional reference points where a difference may reflect a general change in research software practice rather than an MPS-specific pattern.
+This chapter compares the state of the practice between motion planning and simulation (MPS) software and other research software domains, especially Medical Imaging (MI) software~\citep{Smith2024MI} and Lattice Boltzmann Method (LBM) software~\citep{Smith2024LBM}. The goal is not to claim that one domain is better than another. The domains differ in age, user communities, computational goals, sample composition, and measurement dates. The comparison identifies where MPS software follows patterns already observed in research software and where it appears to differ.
 
-Following the LBM study~\citep{Smith2024LBM}, the chapter addresses RQ3--RQ5 through three dimensions: repository artifacts, tool usage, and development principles, processes, and methodologies.
+Comparing against two specific domains is not sufficient on its own, because a difference between MPS and MI could reflect either a property of MPS or a change in research software practice generally between the two measurement dates. Following the LBM and MI studies, the comparison therefore uses a second reference point: published data on research software in general. Two kinds of published data are used here. The first is a set of nine community development guidelines that state which artifacts a research software project ought to have, used in Section~\ref{sec:comparison-artifacts} to judge MPS against what the community recommends rather than only against what other domains achieved. The second is cross-community survey evidence on tool adoption over time~\citep{Wilson2006, NguyenHoan2010, AlNoamany2018, Carver2022}, used in Section~\ref{sec:comparison-tools} to separate possible differences in MPS practice from the general upward drift in version control and continuous integration.
+
+Following the LBM study~\citep{Smith2024LBM}, the comparison uses three dimensions that map directly to RQ3, RQ4, and RQ5: repository artifacts, tool usage, and development principles, processes, and methodologies.
 
 \section{Comparison of Repository Artifacts}
 \label{sec:comparison-artifacts}
@@ -99,35 +101,6 @@ This separate pass counts an artifact wherever the project publishes it, includi
 
 Two additional gaps matter for later process analysis. Only 14 of 28 MPS packages identify an explicit coding standard, compared with 10\% in MI and 13\% in LBM. Expected user characteristics appear in one MPS package (4\%) and 21\% of the LBM sample; MI did not report a count. MPS otherwise differs from the LBM pattern described by \citet{Smith2024LBM}: roadmaps, coding standards, and uninstall instructions remain weak, but design documentation and requirements-style information are Common.
 
-Table~\ref{tab:cross-domain-artifact-bands} gives the compact frequency-band comparison requested for the ten artifacts shared most directly across the three studies.
-
-\begin{table}[H]
-\centering
-\caption{Repository artifacts grouped by frequency band---Common ($>$67\% of packages), Uncommon (33--67\%), and Rare ($<$33\%)---for motion planning and simulation (MPS), medical imaging (MI)~\citep{Smith2024MI}, and Lattice Boltzmann method (LBM)~\citep{Smith2024LBM} software. Percentages use each study's own package count (MPS 28, MI 29, LBM 24); ``n/r'' means the cited study does not report a count.}
-\label{tab:cross-domain-artifact-bands}
-\small
-\singlespacing
-\begin{tabular}{@{}P{4.8cm}ccc@{}}
-\toprule
-\textbf{Artifact} & \textbf{MPS} & \textbf{MI} & \textbf{LBM} \\
-\midrule
-Version control                 & Common (100\%)  & Common (100\%)  & Uncommon (67\%) \\
-Issue tracking                  & Common (100\%)  & Common (97\%)   & n/r \\
-Installation instructions       & Common (100\%)  & Uncommon (55\%) & Common (100\%) \\
-Tutorials$^{\ddagger}$          & Common (100\%)  & Uncommon (62\%) & Common (79\%) \\
-User manual                     & Common (100\%)  & Common (76\%)   & Uncommon (54\%) \\
-API documentation               & Common (100\%)  & Rare (24\%)     & Rare (0\%) \\
-Release notes                   & Common (96\%)   & Common (76\%)   & Uncommon (38\%) \\
-Contribution / review guidance  & Common (93\%)   & Rare (28\%)     & n/r \\
-Explicit coding standard        & Uncommon (50\%) & Rare (10\%)     & Rare (13\%) \\
-Documented user characteristics & Rare (4\%)      & n/r              & Rare (21\%) \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-{\footnotesize \textit{Notes:} $\ddagger$~The MI figure is that study's \emph{Tutorials} artifact, which Table~\ref{tab:guideline-artifact-comparison} keeps separate from \emph{Getting started}.}
-\end{table}
-
 \section{Comparison of Tool Usage}
 \label{sec:comparison-tools}
 
@@ -165,40 +138,4 @@ The package roles in Chapter~\ref{ch:selected-software-commonality} further limi
 \section{Summary of Cross-Domain Findings}
 \label{sec:cross-domain-summary}
 
-Table~\ref{tab:cross-domain-comparison} retains the exact counts behind the frequency bands and adds the tool and process measures used for RQ4--RQ5.
-
-\begin{table}[htbp]
-\centering
-\caption{Cross-domain comparison of repository artifacts, tools, and process evidence for motion planning and simulation (MPS), medical imaging (MI), and Lattice Boltzmann method (LBM) software. MPS counts are out of 28 packages (May 2026), MI counts out of 29~\citep{Smith2024MI}, and LBM counts out of 24~\citep{Smith2024LBM}.}
-\label{tab:cross-domain-comparison}
-\small
-\singlespacing
-\begin{tabular}{@{}P{5.4cm}ccc@{}}
-\toprule
-\textbf{Artifact / evidence} & \textbf{MPS} & \textbf{MI} & \textbf{LBM} \\
- & \textbf{(n{=}28)} & \textbf{(n{=}29)} & \textbf{(n{=}24)} \\
-\midrule
-\multicolumn{4}{@{}l}{\textit{Repository artifacts (RQ3)}}\\
-Version control            & 28 (100\%) & 29 (100\%) & 16 (67\%) \\
-Issue tracking             & 28 (100\%) & 28 (97\%)  & n/r \\
-Tutorials$^{\ddagger}$ & 28 (100\%) & 18 (62\%)  & 19 (79\%) \\
-User manual                & 28 (100\%) & 22 (76\%)  & 13 (54\%) \\
-Installation instructions  & 28 (100\%) & 16 (55\%)  & 24 (100\%) \\
-API documentation          & 28 (100\%) & 7 (24\%)   & 0 (0\%) \\
-Release notes              & 27 (96\%)  & 22 (76\%)  & 9 (38\%) \\
-Contribution / review guidance & 26 (93\%) & 8 (28\%) & n/r \\
-\addlinespace
-\multicolumn{4}{@{}l}{\textit{Tools and process evidence (RQ4--RQ5)}}\\
-Unit tests available           & 27 (96\%) & 15 (52\%) & 2 (8\%) \\
-Continuous integration         & 26 (93\%) & 5 (17\%)  & 3 (13\%) \\
-Documentation-generation tools & 12 (43\%) & n/r       & 13 (54\%) \\
-Explicit coding standard       & 14 (50\%) & 3 (10\%)  & 3 (13\%) \\
-Documented user characteristics & 1 (4\%)  & n/r       & 5 (21\%) \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-{\footnotesize \textit{Notes:} ``n/r'' marks an artifact that the cited study does not report as a count. The LBM study recorded no package with explicit API documentation~\citep{Smith2024LBM}. $\ddagger$~The MI figure is that study's \emph{Tutorials} artifact; \emph{Getting started} is a separate artifact there and is recorded as Rare in Table~\ref{tab:guideline-artifact-comparison}.}
-\end{table}
-
-MPS occupies the same or a higher frequency band for most practical artifacts, while explicit coding standards and expected user characteristics remain weak across the available comparison points. The study differences above prevent attributing these gaps to domain alone.
+Across the three dimensions, MPS occupies the same or a higher frequency band for most practical artifacts, but measurement date, sample selection, and collection method prevent attributing the difference to the domain alone. Explicit coding standards are a shared weakness across all three measured domains; documented user characteristics are also rare in MPS and LBM, while MI did not report a count. The guideline comparison in Table~\ref{tab:guideline-artifact-comparison} and the tool and process comparisons above provide the evidence for RQ3--RQ5; Chapter~\ref{ch:conclusions} answers them individually.
