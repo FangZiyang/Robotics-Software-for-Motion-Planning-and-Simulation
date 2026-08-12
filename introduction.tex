@@ -10,13 +10,13 @@ Robotics software for motion planning and simulation (MPS) enables researchers a
     \label{fig:motion-planning-example}
 \end{figure}
 
-In practice, this software is central to experimental reproducibility and to the transition from simulation to physical deployment, so qualities such as correctness, reliability, and long-term sustainability have direct consequences for both research and operational outcomes. A simulator that produces incorrect trajectories, or a planner that crashes under realistic inputs, can compromise experimental results.
+In practice, this software is central to experimental reproducibility and to the transition from simulation to physical deployment. Qualities such as correctness, reliability, and long-term sustainability are important for MPS software because they have direct consequences for both research and operational outcomes. A simulator that produces incorrect trajectories, or a planner that crashes under realistic inputs, can compromise experimental results.
 
 Software engineers have developed methods and tools for improving software quality: version control, automated testing, and continuous integration are standard practice in professional contexts. However, a gap exists between these practices and what researchers actually do when developing scientific software. Scientists and engineers working on research software tend to learn software engineering skills informally, picking them up from colleagues or through trial and error rather than through formal training~\citep{Hannay2009}. \citet{Hannay2009} observe that many scientists show indifference to standard software engineering concepts, and \citet{Prabhu2011} report that more than half of the scientists they surveyed did not use a debugger. Because much of the software studied in this report originates in research settings, these concerns apply directly to the MPS domain.
 
 Previous studies of the state of the practice have investigated this gap across several scientific software domains, most recently medical imaging~\citep{Smith2024MI} and Lattice Boltzmann method software~\citep{Smith2024LBM}; Section~\ref{sec:state-of-practice-background} reviews these studies. This report adapts the same methodology~\citep{Smith2021} to MPS software. The aim is to understand how MPS software holds up against established software engineering practices and how it compares with other research software domains. The comparison identifies strengths, gaps, and practices that may be useful in other research-software domains. The report ranks the selected packages according to the defined quality attributes; these rankings describe the current state of the practice in software development, rather than serving as recommendations for any particular software package.
 
-The remainder of this chapter states the research questions (Section~\ref{sec:research-questions}), defines the scope (Section~\ref{sec:introduction-scope}), overviews the methodology (Section~\ref{sec:methodology-overview}), lists the contributions (Section~\ref{sec:contributions}), and outlines the remaining chapters (Section~\ref{sec:organization}).
+This chapter is organized as follows. Section~\ref{sec:research-questions} states the research questions, while Section~\ref{sec:introduction-scope} defines the scope of the study. A high-level overview of the methodology is provided in Section~\ref{sec:methodology-overview}. Section~\ref{sec:contributions} describes the contributions of the report, and Section~\ref{sec:organization} outlines the remaining chapters.
 
 \section{Research Questions}
 \label{sec:research-questions}
@@ -24,7 +24,7 @@ The remainder of this chapter states the research questions (Section~\ref{sec:re
 The following research questions guide this report.
 
 \begin{enumerate}[RQ1.]
-    \item What software packages are candidates for the study of the state of the practice for MPS software?
+    \item What software packages are candidates for the State-of-the-Practice study of MPS software?
     \item What is the ranking of the candidate packages from RQ1 with respect to the software qualities of installability, correctness and verifiability, surface reliability, surface robustness, surface usability, maintainability, reusability, surface understandability, and visibility and transparency?
     \item How do MPS projects compare to other research software domains with respect to the artifacts present in their repositories?
     \item How do MPS projects compare to other research software domains with respect to the use of tools?
@@ -40,14 +40,24 @@ RQ1--RQ5 are answered from public artifacts. RQ6--RQ8 use the interview and surv
 \section{Scope}
 \label{sec:introduction-scope}
 
-This report covers MPS software: robotics packages for motion planning, dynamics, physics, simulation, and supporting middleware. To be included, a package must expose sufficient public evidence, such as a source repository, documentation, issue tracker, releases, or project metadata, to support consistent repository-based measurement. Tools whose core components are proprietary or otherwise closed therefore fall outside the measured set regardless of their use in robotics practice.
+This report covers MPS software: robotics packages for motion planning, dynamics, physics, simulation, and supporting middleware. To be included, a package must expose sufficient public evidence, such as a source repository, documentation, issue tracker, releases, or project metadata, to support consistent repository-based measurement. Tools whose core components are proprietary or otherwise closed therefore fall outside the measured set even if they are widely used in robotics practice.
 
 The selected packages play different roles within shared MPS workflows; Chapter~\ref{ch:selected-software-commonality} explains those roles before the measurement results are interpreted.
 
 \section{Overview of the Methodology}
 \label{sec:methodology-overview}
 
-This report adapts the Domain~X methodology of \citet{Smith2021} to MPS software. It combines public-artifact measurement with developer evidence, and a domain expert reviewed the scope and exclusions.
+This report adapts the State-of-the-Practice methodology~\citep{Smith2021}. The scope and exclusions were reviewed with a domain expert to reduce the risk of misrepresenting the domain. At a high level, the methodology consists of the following steps:
+
+\begin{enumerate}
+    \item Define the MPS software domain and selection criteria.
+    \item Identify candidate packages from academic sources, community-curated lists, and auxiliary LLM-assisted discovery.
+    \item Filter the candidate list using domain relevance, public measurability, and repository-based evidence.
+    \item Measure the selected packages using repository artifacts, documentation, releases, issue trackers, and project metadata.
+    \item Analyze the selected packages as a software family through commonality analysis.
+    \item Compare the MPS findings with prior State-of-the-Practice studies of other (and relatively recent) research software domains.
+    \item Supplement the artifact-based results with developer interviews on their pain points and best practices, together with an aligned survey.
+\end{enumerate}
 
 \section{Contributions}
 \label{sec:contributions}
