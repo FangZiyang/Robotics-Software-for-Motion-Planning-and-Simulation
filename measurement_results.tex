@@ -68,7 +68,7 @@ Table~\ref{tab:summary-metadata} records the measured contributor count for each
 
 PhysX requires a particular caveat. The measured repository (\texttt{NVIDIA-\allowbreak Omniverse/\allowbreak PhysX}) is the public open-source SDK release of NVIDIA's PhysX engine; the broader production engine and its associated engineering process are developed in an internal NVIDIA codebase that is not publicly accessible. All PhysX scores reported in this chapter, including the small public commit count and the per-quality impression scores, reflect only the public SDK surface as it appeared at the measurement date. They should not be read as an assessment of the PhysX engine as a product, or of NVIDIA's internal development practices.
 
-Two further repository-identity caveats apply. The OROCOS measurements are based on the \texttt{orocos\_kinematics\_dynamics} repository, which hosts the Kinematics and Dynamics Library (KDL); the project's other components, such as the Real-Time Toolkit, live in separate repositories and are not represented in the OROCOS code-size, commit, or activity figures. For Newton Dynamics, the 2013 release entry in Table~\ref{tab:summary-metadata} refers to the project's earlier public history, whereas the repository metrics use the maintainer's current development home, created in January 2026 after development moved from the original repository. Its star and fork counts therefore describe a repository that was only a few months old at measurement time, not the community attention the project accumulated over two decades.
+Two further repository-identity caveats apply. The OROCOS repository measurements are based on \texttt{orocos\_kinematics\_dynamics}, which hosts the Kinematics and Dynamics Library (KDL); the project's other components, such as the Real-Time Toolkit (RTT), live in separate repositories and are not represented in the OROCOS code-size, commit, or activity figures. The two documentation-artifact items re-audited here instead follow the selected software's stated framework scope (Chapter~\ref{ch:selected-software-commonality}): OROCOS receives credit for the official framework overview's target-audience section and RTT's project coding-style file. This cross-repository scope does not affect the KDL-based repository metrics. For Newton Dynamics, the 2013 release entry in Table~\ref{tab:summary-metadata} refers to the project's earlier public history, whereas the repository metrics use the maintainer's current development home, created in January 2026 after development moved from the original repository. Its star and fork counts therefore describe a repository that was only a few months old at measurement time, not the community attention the project accumulated over two decades.
 
 \section{Installability}
 \label{sec:installability-results}
@@ -158,7 +158,7 @@ Surface robustness averaged 7.4 (range 5--10). Gazebo scored 10 and Drake 9; Gra
 
 Surface usability covers user-facing documentation, tutorials, and support infrastructure; no user studies or task-completion experiments were conducted.
 
-All 28 packages provide a getting-started tutorial and a user manual. Only one package in the current measurement (MuJoCo) documents expected user characteristics; the LBM study similarly reported this artifact as rare~\citep{Smith2024LBM}, while the MI study does not report it as a count~\citep{Smith2024MI}.
+All 28 packages provide a getting-started tutorial and a user manual. Thirteen packages (46\%) document expected user characteristics under the project-level scope rule in Section~\ref{subsec:measurement-execution}. The LBM study reported this artifact for 21\% of its sample~\citep{Smith2024LBM}, while the MI study does not report it as a count~\citep{Smith2024MI}.
 
 Table~\ref{tab:support-models} summarizes the user support models adopted by the study packages; most use multiple channels. A support route is counted only when the measurement record treats it as current user or developer support, so historical channels, commercial-inquiry contacts, and indirectly affiliated community spaces are excluded from the totals.
 
@@ -239,7 +239,7 @@ Table~\ref{tab:understandability-summary} summarizes the surface understandabili
 \textbf{Indicator} & \textbf{Packages} & \textbf{\%} \\
 \midrule
 Consistent indentation and formatting style & 28 & 100\% \\
-Explicit identification of a coding standard & 14 & 50\% \\
+Explicit identification of a coding standard & 25 & 89\% \\
 Consistent, distinctive, and meaningful identifiers & 28 & 100\% \\
 Hard-coded constants (other than 0 and 1) present$^{\dagger}$ & 28 & 100\% \\
 Comments are clear and describe what is being done & 28 & 100\% \\
@@ -254,7 +254,7 @@ Code is modularized & 28 & 100\% \\
 
 Across the ten-file samples, all 28 packages showed consistent indentation and formatting, meaningful identifiers, clear comments, and modular organization. These observations describe the sampled surface rather than every file in each codebase.
 
-Fourteen of 28 packages (50\%) explicitly identify a coding standard. This is stronger than the MI comparison point, where code style guides were rare~\citep{Smith2024MI}, but it still leaves half of the measured MPS packages without an explicit coding-standard artifact. Packages that do identify a coding standard include Gazebo, Webots, Bullet/PyBullet, MuJoCo, ROS~2, Drake, OMPL, Pinocchio, MoveIt!, Habitat, Project Chrono, MRPT, YARP, and OpenRTM-aist.
+Twenty-five of 28 packages (89\%) explicitly identify a coding standard, either in written project guidance or a project-owned formatter or linter configuration. This is substantially stronger than the MI comparison point, where code style guides were rare~\citep{Smith2024MI}. The three packages for which no qualifying artifact was located are PhysX, Newton~Dynamics, and OpenRTM-\allowbreak aist.
 
 Surface understandability averaged 7.3 (range 5--10). Gazebo scored 10; MoveIt! and OMPL scored 9. GraspIt! scored 5, while Flightmare, MORSE, Newton~Dynamics, and OROCOS scored 6. Table~\ref{tab:overall-impressions} gives the complete per-package scores used for this comparison; the sampled indicators above explain why these values should not be interpreted as whole-codebase assessments.
 
@@ -439,7 +439,7 @@ Maintenance status does not determine the ranking. GraspIt!, Flightmare, and MOR
 
 Package managers (APT, pip, and Conda), Docker images, and CMake builds are common installation routes in the sample. The study did not test whether these tools caused the generally strong installability results.
 
-Documentation is universal but varies in depth. All packages provide tutorials, user manuals, and API documentation, whereas coding standards and documented user characteristics appear in 50\% and 4\% of the sample. The prior medical imaging and LBM studies report similar gaps~\citep{Smith2024MI,Smith2024LBM}, so they are not unique to MPS. Figure~\ref{fig:key-indicators} summarizes the contrast between material for day-to-day use and artifacts that state engineering intent.
+Documentation is universal but varies in depth. All packages provide tutorials, user manuals, and API documentation. Explicit coding standards are also Common at 89\%, whereas documented user characteristics are Uncommon at 46\%. The former is considerably more frequent than in the medical imaging and LBM comparison samples, while the latter is more frequent than the LBM value of 21\%; the MI study does not report a user-characteristics count~\citep{Smith2024MI,Smith2024LBM}. Figure~\ref{fig:key-indicators} summarizes the remaining variation among selected indicators.
 
 \begin{figure}[htbp]
     \centering

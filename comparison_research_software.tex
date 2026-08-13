@@ -67,7 +67,7 @@ Dependency List & & & \checkmark & & \checkmark & & & \checkmark & & C & R & C \
 Authors & & & & & & & \checkmark & \checkmark & \checkmark & C & U & C \\
 Code of Conduct & & & & & & & \checkmark & & & R & R & \\
 Acknowledgements & & & & & & & \checkmark & \checkmark & \checkmark & C & U & R \\
-Code Style Guide & & \checkmark & & & & & \checkmark & \checkmark & \checkmark & U & R & R \\
+Code Style Guide & & \checkmark & & & & & \checkmark & \checkmark & \checkmark & C & R & R \\
 Release Info. & & \checkmark & & & & \checkmark & \checkmark & & & C & C & U \\
 Prod.\ Roadmap & & & & & & \checkmark & \checkmark & \checkmark & & R & R & R \\
 \midrule
@@ -91,7 +91,7 @@ Test Cases & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & 
 \noindent{\footnotesize \textit{Notes:} A blank frequency cell reproduces a blank cell in the source table, meaning the study recorded the artifact as absent. Eleven MPS rows---README, CITATION, CHANGELOG, Uninstall, Authors, Code of Conduct, Acknowledgements, Prod.\ Roadmap, FAQ, Design Doc.\ and Test Plan---are not part of the measurement template used in Chapter~\ref{ch:measurement-results} and were measured separately for this table, as described below. $^{\dagger}$~The MPS template records a single ``getting started tutorial'' item, so the Getting started and Tutorials rows rest on the same measurement rather than on two independent checks.\par}
 \endgroup
 
-Twenty of the 26 recommended artifacts are Common in the MPS sample. Explicit code style guides, uninstall instructions (10 packages), and FAQs (16) are Uncommon; codes of conduct (8), product roadmaps (7), and test plans (8) are Rare. By comparison, MI reported user manuals for 22 of 29 packages~\citep{Smith2024MI}, rather than all 28 as in MPS. LBM found installation guides and tutorials Common but API documentation Rare~\citep{Smith2024LBM}; every measured MPS package provides API documentation.
+Twenty-one of the 26 recommended artifacts are Common in the MPS sample. Uninstall instructions (10 packages) and FAQs (16) are Uncommon; codes of conduct (8), product roadmaps (7), and test plans (8) are Rare. By comparison, MI reported user manuals for 22 of 29 packages~\citep{Smith2024MI}, rather than all 28 as in MPS. LBM found installation guides and tutorials Common but API documentation Rare~\citep{Smith2024LBM}; every measured MPS package provides API documentation.
 
 This pattern is consistent with the integration demands of MPS software. Many measured packages are libraries, middleware, engines, or simulators that users install and connect to larger robotics systems. Such use gives installation and API material an evident practical role, although the comparison does not establish that integration demands caused the higher artifact frequencies.
 
@@ -99,7 +99,7 @@ The inherited Domain~X measurement template omits the eleven rows identified in 
 
 This separate pass counts an artifact wherever the project publishes it, including on a documentation site. It is therefore more permissive than a repository-only inspection. The MI study noted the opposite problem: an artifact recorded as absent may exist outside the repository~\citep{Smith2024MI}. The uninstall and design-documentation comparisons are especially sensitive to this difference, so their apparent MPS advantage is an upper bound rather than a precise cross-domain gap.
 
-Two additional gaps matter for later process analysis. Only 14 of 28 MPS packages identify an explicit coding standard, compared with 10\% in MI and 13\% in LBM. Expected user characteristics appear in one MPS package (4\%) and 21\% of the LBM sample; MI did not report a count. MPS otherwise differs from the LBM pattern described by \citet{Smith2024LBM}: roadmaps, coding standards, and uninstall instructions remain weak, but design documentation and requirements-style information are Common.
+Two additional artifacts matter for later process analysis, but they now show different patterns. Twenty-five of 28 MPS packages (89\%) identify an explicit coding standard, compared with 10\% in MI and 13\% in LBM. Expected user characteristics appear in 13 MPS packages (46\%) and 21\% of the LBM sample; MI did not report a count. MPS therefore differs from the LBM pattern described by \citet{Smith2024LBM}: roadmaps and uninstall instructions remain weak, while coding standards, design documentation, and requirements-style information are Common.
 
 \section{Comparison of Tool Usage}
 \label{sec:comparison-tools}
@@ -127,9 +127,9 @@ Twenty-five of 28 MPS packages show evidence of a defined development process, 2
 
 The MPS accounts do not support a general relationship between team size and process, but their management examples follow the same direction as the LBM pattern rather than reversing it. A group of roughly twenty contributors uses executive and technical committees on a six-month roadmap cycle; a group of about ten reports no formal management process and leaves senior developers to direct themselves (Section~\ref{sec:practices-address-pain-points}). Review is a separate case: the latter project gates every change behind two independent reviewers and reports delay as the cost (Section~\ref{subsec:interview-process-cost}). MI and LBM recommend adopting peer review~\citep{Smith2024MI,Smith2024LBM}, whereas this one MPS project already uses a rigorous form. The interviews did not cover release management, so the release comparison rests on artifacts alone.
 
-The coding-standard and user-characteristics gaps also limit what public artifacts reveal about process. For packages without a published coding standard, the repository does not show which written rule, if any, reviewers apply. With expected user characteristics documented by only one package, the connection between intended audience and the design of tutorials, APIs, examples, and support channels is usually implicit.
+The two artifacts also show the limits of binary repository evidence. Coding rules are visible for 25 packages, but their publication does not show how consistently reviewers apply them. Expected user characteristics are documented for 13 packages; for the other 15, the connection between intended audience and the design of tutorials, APIs, examples, and support channels remains implicit.
 
-The developer evidence illustrates possible consequences without resolving either gap; Section~\ref{sec:interview-cross-domain-comparison} sets out what each instrument contributes to the two.
+The developer evidence illustrates what these binary artifact items omit; Section~\ref{sec:interview-cross-domain-comparison} sets out what each instrument contributes to their interpretation.
 
 The LBM study describes expected users by academic background~\citep{Smith2024LBM}, whereas the MPS interview participants described users through tasks such as robot simulation, training-data generation, and system integration (Chapter~\ref{ch:developer-interviews}). For MPS software, a user-characteristics statement may therefore need to record tasks and integration context as well as disciplinary background. This interpretation rests on the three interviews: the survey asked about users through a fixed list of roles and disciplines, so its answers cannot show how developers would describe their users unprompted.
 
@@ -138,4 +138,4 @@ The package roles in Chapter~\ref{ch:selected-software-commonality} further limi
 \section{Summary of Cross-Domain Findings}
 \label{sec:cross-domain-summary}
 
-Across the three dimensions, MPS occupies the same or a higher frequency band for most practical artifacts, but measurement date, sample selection, and collection method prevent attributing the difference to the domain alone. Explicit coding standards are a shared weakness across all three measured domains; documented user characteristics are also rare in MPS and LBM, while MI did not report a count. The guideline comparison in Table~\ref{tab:guideline-artifact-comparison} and the tool and process comparisons above provide the evidence for RQ3--RQ5; Chapter~\ref{ch:conclusions} answers them individually.
+Across the three dimensions, MPS occupies the same or a higher frequency band for most practical artifacts, but measurement date, sample selection, and collection method prevent attributing the difference to the domain alone. Explicit coding standards are Common in MPS but Rare in both prior samples. Documented user characteristics are Uncommon in MPS and Rare in LBM, while MI did not report a count. The guideline comparison in Table~\ref{tab:guideline-artifact-comparison} and the tool and process comparisons above provide the evidence for RQ3--RQ5; Chapter~\ref{ch:conclusions} answers them individually.
