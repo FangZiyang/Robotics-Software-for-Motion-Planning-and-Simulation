@@ -1,68 +1,245 @@
 \chapter{Recommendations for Future Practice}
 \label{ch:recommendations}
 
-This chapter gives recommendations based on the artifact measurements and commonality analysis. It also draws on the cross-domain comparison and on the interview and survey accounts where they bear on RQ8, and answers RQ9 from the guideline literature in Section~\ref{sec:recommendations-rq9}. The recommendations are scoped to the measured sample and available developer evidence; they do not rank packages or prescribe one process for every project.
+\newcounter{mpsrecommendation}
+\newcommand{\mpsrecommendation}[1]{%
+    \refstepcounter{mpsrecommendation}%
+    \par\medskip
+    \noindent\textbf{Recommendation R\thempsrecommendation}\par\nobreak
+    \noindent\textit{#1}\par
+}
+
+This chapter gives recommendations based on the artifact measurements and
+commonality analysis. It also draws on the cross-domain comparison and on the
+interview and survey accounts where they bear on RQ8 (practices used by MPS
+developers to address pain points and software qualities), and it answers RQ9
+(rare or uneven research-software practices that could address reported pain
+points) in Section~\ref{sec:recommendations-rq9}. Each numbered statement gives
+the recommendation once; the text that follows supplies its evidence and
+scope. The recommendations apply to the measured sample and available
+developer evidence and do not prescribe one process for every project.
+
+Recommendations from the medical imaging and Lattice Boltzmann method studies
+were reviewed for applicable precedents~\citep{Smith2024MI,Smith2024LBM}. Their
+proposals concerning continuous integration, coding rules, generated
+documentation, user characteristics, verification references, and frequently
+asked questions overlap with gaps or developer accounts in this study. The
+recommendations below retain only those actions for which the MPS evidence
+provides an independent rationale.
 
 \section{Recommendations by Software Quality}
 \label{sec:recommendations-by-quality}
 
-The gaps reported in Chapter~\ref{ch:measurement-results} suggest the following improvements. Surface reliability and robustness are combined because both concern expected behaviour under failure or unusual input. Unless an item cites a section of Chapter~\ref{ch:developer-interviews}, it is derived from public-artifact evidence.
+The measured gaps suggest the following improvements. Surface reliability and
+robustness are combined because both concern behaviour under failure or unusual
+input. Unless a rationale cites Chapter~\ref{ch:developer-interviews}, it is
+derived from the public-artifact evidence in
+Chapter~\ref{ch:measurement-results}.
 
-\begin{itemize}
-\item \textbf{Installability.} Compatible operating-system versions are listed by 61\% of packages and required dependency versions by 68\%. Section~\ref{sec:recommendations-maintainers} describes how to record a tested version combination.
-\item \textbf{Correctness and verifiability.} Projects can complement the test infrastructure reported in Section~\ref{sec:correctness-verifiability-results} with reference outputs, benchmark results, or worked examples that let users compare observed behaviour with stated expectations. One interviewed project also reported using manufactured solutions and reference simulators; this is a single-project example rather than evidence of prevalence (Section~\ref{subsec:interview-correctness}).
-\item \textbf{Surface reliability and robustness.} Because the surface checks cover initial use and a small set of inputs, projects should document known limitations, expected failure modes, and recovery steps. This would expose information that a repository inspection cannot infer from a successful check alone.
-\item \textbf{Surface usability.} Thirteen packages document expected user characteristics; no qualifying project-level statement was located for the other 15. Section~\ref{sec:recommendations-maintainers} recommends a short audience and prerequisites statement.
-\item \textbf{Maintainability.} Release notes and contribution or review guidance appear in 27 and 26 repositories, respectively. Projects missing these artifacts can use the prevailing practice in the measured sample as a starting point for external contributions.
-\item \textbf{Reusability.} Every package documents its API, while 12 record a generator such as Doxygen or Sphinx. Where the interface supports generation, publishing generated reference material with each release can reduce drift between the source and its API documentation.
-\item \textbf{Surface understandability.} Twenty-five packages identify a coding standard. The remaining three can follow this prevailing practice by publishing the applicable standard or formatter configuration.
-\item \textbf{Visibility and transparency.} Most packages expose continuous-integration evidence and a defined development process. A short description of whether the automation verifies builds, tests, documentation, or releases would make that evidence easier to interpret.
-\end{itemize}
+\mpsrecommendation{MPS maintainers should record the operating-system releases
+and required dependency versions used to validate each installation procedure,
+together with the validation date.}
 
-The interview and survey accounts inform the correctness, reusability, and user-characteristics recommendations. The remaining items follow from artifact gaps and should not be read as participant consensus; neither instrument covered installability, surface reliability, surface robustness, or visibility and transparency.
+Compatible operating-system versions are listed by 61\% of packages and
+required dependency versions by 68\%, although all 28 packages provide
+installation instructions. A dated, tested combination turns an instruction
+into a claim that a user can check. Where continuous integration already builds
+an executable, its configuration can identify a working combination instead of
+requiring a separately maintained record.
+
+\mpsrecommendation{Projects should publish reference outputs, benchmark results,
+or worked examples that allow users to compare observed behaviour with stated
+expectations.}
+
+These artifacts would complement the test infrastructure reported in
+Section~\ref{sec:correctness-verifiability-results}. One interviewed project
+also reported using manufactured solutions and reference simulators; this is a
+single-project example rather than evidence of prevalence
+(Section~\ref{subsec:interview-correctness}).
+
+\mpsrecommendation{Projects should document known limitations, expected failure
+modes, and recovery steps.}
+
+The surface reliability and robustness checks cover initial use and a small set
+of inputs. Explicit failure information would therefore expose behaviour that a
+successful repository check cannot establish.
+
+\mpsrecommendation{MPS maintainers should state the intended user tasks,
+integration context, prerequisites, and assumed prior knowledge.}
+
+Thirteen packages document expected user characteristics; no qualifying
+project-level statement was located for the other 15. The developer accounts
+also show why a task-based statement matters. Drake's installation overview
+distinguishes new from experienced users, but it does not record the two groups
+named by the participant: roboticists and machine-learning practitioners who
+generate training data (Section~\ref{subsec:interview-usability}). This
+comparison identifies a difference between the documented audience description
+and the participant's task-based description; it does not establish that a
+fuller statement would have changed user adoption.
+
+\mpsrecommendation{The handful of projects missing release notes or contribution
+and review guidance should publish those artifacts.}
+
+Release notes and contribution or review guidance appear in 27 and 26
+repositories, respectively. The remaining projects can follow a practice that
+is already prevalent in the measured sample.
+
+\mpsrecommendation{Where an interface supports automatic documentation,
+projects should publish generated API reference material with each release.}
+
+Every package documents its API, while 12 record a generator such as Doxygen or
+Sphinx. Generating and publishing the reference material from the interface can
+reduce drift between the source and its API documentation.
+
+\mpsrecommendation{Projects that do not identify a coding standard should
+publish the applicable standard.}
+
+Twenty-five packages identify a coding standard. The remaining three can make
+their rule explicit by adopting the prevailing practice in the measured
+sample.
+
+\mpsrecommendation{Projects should describe what their continuous-integration
+automation does, including whether it builds an executable, runs tests,
+generates documentation, or builds a release.}
+
+Most packages expose continuous-integration evidence and a defined development
+process. Naming the automated actions would make that evidence easier to
+interpret.
+
+The interview and survey accounts inform the correctness, reusability, and
+user-characteristics recommendations. The other recommendations in this
+section follow from artifact gaps and should not be read as participant
+consensus.
 
 \section{Recommendations for MPS Software Users}
 \label{sec:recommendations-users}
 
-Users should determine role and task fit before consulting the quality ranking. Chapter~\ref{ch:selected-software-commonality} distinguishes simulators, physics and dynamics software, and planning or middleware packages; Chapter~\ref{ch:measurement-results} evaluates their public engineering evidence.
+\mpsrecommendation{Users should determine whether a package's role and supported
+tasks fit their application before consulting the quality ranking.}
 
-Public artifacts are useful for due diligence. Users can inspect installation instructions, tutorials, API documentation, issue activity, and release notes when estimating the work required to adopt a package. GitHub stars are not a substitute: Section~\ref{sec:quality-vs-community} shows substantial differences between the stars and measured-quality rankings.
+Chapter~\ref{ch:selected-software-commonality} distinguishes simulators,
+physics and dynamics software, and planning or middleware packages, whereas
+Chapter~\ref{ch:measurement-results} evaluates their public engineering
+evidence. Packages in different roles are not direct substitutes even when
+they appear in the same ranking.
 
-\section[Recommendations for MPS Software Maintainers]{Recommendations for MPS Software\\ Maintainers}
+\mpsrecommendation{Users should assess a package's public engineering artifacts
+rather than treating repository popularity as a quality measure.}
+
+Installation instructions, tutorials, API documentation, issue activity, and
+release notes provide evidence about the work required to adopt a package.
+GitHub stars are not a substitute: Section~\ref{sec:quality-vs-community} shows
+substantial differences between the stars and measured-quality rankings.
+
+\section{Additional Recommendations for Maintainers}
 \label{sec:recommendations-maintainers}
 
-The following recommendations expand three artifact findings from Section~\ref{sec:recommendations-by-quality}. They apply when a project already holds the relevant information; the measurements do not establish that one remedy suits every package.
+The following recommendations address maintainer decisions that are not covered
+by the software-quality gaps above.
 
-\textbf{Installation versions.} The gap is not the absence of instructions, which all 28 packages provide, but the absence of the versions those instructions were written against. Recording the operating-system releases and the dependency versions on which the documented route was last run, together with the date it was run, converts an untestable instruction into a claim a user can check. Where continuous integration already builds the package, its configuration names a working combination and can be cited instead of maintained separately.
+\mpsrecommendation{For a bounded technical-debt problem, maintainers should
+define the remediation scope before seeking funding and recruiting for that
+work.}
 
-\textbf{Audience statement.} Because MPS participants described their users by task rather than by discipline (Section~\ref{sec:comparison-practices}), an audience statement here needs both: the tasks the software is intended for, the integration context it expects, and the prior knowledge it assumes the reader already has. The Drake account gives the concrete case: its installation overview distinguishes new from experienced users, but it does not capture the participant's two task-based groups, roboticists and machine-learning practitioners generating training data (Section~\ref{subsec:interview-usability}). A fuller statement naming the intended tasks and assumed background would give tutorial authors and users a common reference, though no evidence here shows that it would have prevented that mismatch.
+One interview case reported that this approach supported a migration; the full
+account appears in Section~\ref{sec:practices-address-pain-points}. Because the evidence comes
+from one project, it supports an option for similarly bounded problems rather
+than a generally effective funding strategy.
 
-\textbf{Coding standard.} All 28 packages format their sampled code consistently, and 25 publish either written coding rules or a project-owned formatter or linter configuration. For the remaining projects, publishing a configuration and naming its base style can make the rule explicit without requiring a separate standard document. The Drake account describes a reviewer responsible for style and architectural fit, supported by a formatter run during review (Section~\ref{sec:interview-cross-domain-comparison}); the artifact identifies the rule, while the account shows one way it can be enforced.
+\mpsrecommendation{Projects that move or split development repositories should
+identify the current development repository and link old locations to it.}
 
-One interview case suggests an option for projects facing a bounded technical-debt problem: define the remediation scope, seek funding for that scope, and recruit for the resulting work (Section~\ref{sec:practices-address-pain-points}). The project reported that this approach supported its migration, but one case is not enough to treat it as a generally effective funding strategy.
+PhysX, OROCOS, and Newton Dynamics show how internal development, multiple
+repositories, or migration can complicate interpretation
+(Section~\ref{sec:repository-project-metadata}). Clear links let users locate
+the relevant history and issue tracker.
 
-Maintainers should also make repository identity clear. PhysX, OROCOS, and Newton Dynamics show how internal development, multiple repositories, or migration complicate interpretation (Section~\ref{sec:repository-project-metadata}). Old locations should point to the current development repository so that users can locate the relevant history and issue tracker.
-
-\section[Candidate Practices from Guideline Literature]{Candidate Practices from\\ Guideline Literature}
+\section[Candidate Practices from Guideline Literature]{Candidate Practices
+from\\ Guideline Literature}
 \label{sec:recommendations-rq9}
 
-RQ9 asks which research software practices that are rare or uneven in the measured MPS sample could address the pain points reported under RQ6. The participant accounts establish the pain points and describe practices already used in individual projects, but they did not evaluate candidate practices for adoption. The nine guidelines catalogued in Table~\ref{tab:guideline-artifact-comparison} supply three candidates below. Each is recommended in that literature, is rare or uneven in the MPS sample, and bears on a pain point reported by a participant. They are proposals, not practices validated with MPS developers.
+RQ9 asks which research-software practices that are rare or uneven in the
+measured MPS sample could address the pain points reported under RQ6. The
+participant accounts establish the pain points and describe practices already
+used in individual projects, but they did not evaluate the three practices
+below for adoption. Each recommendation is therefore a candidate transfer from
+the nine guidelines catalogued in
+Table~\ref{tab:guideline-artifact-comparison}, not a practice validated with MPS
+developers.
 
-\begin{itemize}
-\item \textbf{A written test plan} is recommended by two of the nine guidelines and is Rare in the MPS sample. Verification of the assembled system was named as a pain point in both instruments, and the practice reported against it is to test components in isolation and then trust them (Section~\ref{subsec:interview-verification}). A test plan is where the coverage a project intends at the integration level, as opposed to the component level, would be stated and checked.
-\item \textbf{A product roadmap} is recommended by three guidelines and is Rare in the MPS sample. One interview account described several hundred open issues and no straightforward basis for choosing among them, and four survey respondents reported work outrunning the attention available to it (Section~\ref{subsec:interview-capacity}). A roadmap is a published basis for deciding what a project will not do, which is the decision those accounts describe as difficult.
-\item \textbf{A frequently-asked-questions document} is recommended by three guidelines and is Uncommon in the MPS sample. Eight of the ten survey respondents reported an area in which users had misunderstood the software, most often parameter tuning, and the four concrete cases were answered by email, by no action, or not at all (Section~\ref{subsec:interview-usability}). A FAQ is the artifact that would convert those repeated individual answers into a durable one.
-\end{itemize}
+\mpsrecommendation{MPS projects facing difficulty in verifying integrated systems
+should maintain a written test plan that states the intended integration-level
+coverage.}
 
-RQ9 is therefore answered as three candidate transfers rather than as a validated finding. Published coding standards are not included as a transfer because the re-audited artifact is already Common in the MPS sample.
+A written test plan is recommended by two of the nine guidelines and is Rare in
+the MPS sample. Verification of the assembled system was named as a pain point
+in both instruments, while the reported practice was to test components in
+isolation and then trust them (Section~\ref{subsec:interview-verification}). A
+test plan would state what the project intends to check after those components
+are assembled.
 
-\section[Recommendations for Future State-of-the-Practice Studies]{Recommendations for Future\\ State-of-the-Practice Studies}
+\mpsrecommendation{Projects with more candidate work than available maintainer
+attention should publish a product roadmap that makes priorities and non-goals
+explicit.}
+
+A product roadmap is recommended by three guidelines and is Rare in the MPS
+sample. One interview account described several hundred open issues and no
+straightforward basis for choosing among them, and four survey respondents
+reported work outrunning the attention available to it
+(Section~\ref{subsec:interview-capacity}). A roadmap would provide a published
+basis for the selection decision that these accounts describe as difficult.
+
+\mpsrecommendation{Projects that repeatedly answer the same user
+misunderstandings should maintain a frequently-asked-questions document.}
+
+A frequently-asked-questions document is recommended by three guidelines and is
+Uncommon in the MPS sample. Eight of the ten survey respondents reported an area
+in which users had misunderstood the software, most often parameter tuning, and
+the four concrete cases were answered by email, by no action, or not at all
+(Section~\ref{subsec:interview-usability}). A FAQ would turn repeated individual
+answers into a durable project artifact.
+
+These three candidate transfers answer RQ9 without claiming that MPS developers
+have validated them. Published coding standards are not included as a transfer
+because the re-audited artifact is already Common in the MPS sample.
+
+\section[Recommendations for Future State-of-the-Practice Studies]{Recommendations
+for Future\\ State-of-the-Practice Studies}
 \label{sec:recommendations-sop}
 
-Future studies of heterogeneous software domains should record each package's role through commonality analysis instead of treating domain membership as product equivalence.
+\mpsrecommendation{Studies of heterogeneous software domains should record each
+package's role through commonality analysis.}
 
-Public-artifact and developer-reported evidence should remain separate. Repositories expose documentation, releases, testing evidence, and issue activity; internal decisions, informal review, funding constraints, and pain points require qualitative records. Claims should identify which evidence source supports them.
+Recording role avoids treating domain membership as product equivalence when
+packages participate in the same workflow but serve different functions.
 
-The measurement template should also align with the community-guideline artifact list. Eleven of the 26 rows in Table~\ref{tab:guideline-artifact-comparison} required a separate pass with a more permissive publication-location rule. Adding those questions would place all rows on the same measurement footing. The three interviews also suggest adding a reproducibility question, since each participant described a mechanism that the current template does not capture (Section~\ref{subsec:interview-reproducibility}).
+\mpsrecommendation{Future studies should keep public-artifact and
+developer-reported evidence separate and identify which source supports each
+claim.}
 
-Finally, future studies should record the observations behind each impression score at measurement time. The scores summarize more than the binary checklist answers (Section~\ref{subsec:measurement-template}); a short per-package rationale would make those judgements easier to audit.
+Repositories expose documentation, releases, testing evidence, and issue
+activity. Internal decisions, informal review, funding constraints, and pain
+points instead require qualitative records.
+
+\mpsrecommendation{The measurement template should include the artifacts in the
+community-guideline comparison.}
+
+Eleven of the 26 rows in Table~\ref{tab:guideline-artifact-comparison} required a
+separate pass with a more permissive publication-location rule. Adding those
+questions would place all rows on the same measurement footing.
+
+\mpsrecommendation{Future developer instruments should ask how projects support
+reproducibility.}
+
+Each of the three interview participants described a reproducibility mechanism
+that the current template does not capture
+(Section~\ref{subsec:interview-reproducibility}). A dedicated question would
+collect that evidence consistently instead of relying on it to arise elsewhere
+in an interview.
+
+\mpsrecommendation{Future studies should record the observations behind each
+impression score at measurement time.}
+
+The scores summarize more than the binary checklist answers
+(Section~\ref{subsec:measurement-template}). A short per-package rationale would
+make those judgements easier to audit.
