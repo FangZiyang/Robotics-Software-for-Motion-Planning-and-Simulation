@@ -19,13 +19,26 @@ the recommendation once; the text that follows supplies its evidence and
 scope. The recommendations apply to the measured sample and available
 developer evidence and do not prescribe one process for every project.
 
-Recommendations from the medical imaging and Lattice Boltzmann method studies
-were reviewed for applicable precedents~\citep{Smith2024MI,Smith2024LBM}. Their
-proposals concerning continuous integration, coding rules, generated
-documentation, user characteristics, verification references, and frequently
-asked questions overlap with gaps or developer accounts in this study. The
-recommendations below retain only those actions for which the MPS evidence
-provides an independent rationale.
+The recommendations of the medical imaging and Lattice Boltzmann method studies
+were examined for practices that transfer to this
+domain~\citep{Smith2024MI,Smith2024LBM}. Four of them do: linters and static
+analysis, rigorous peer review, design for change, and the open-source advice on
+growing a contributor base. Each addresses a difficulty that this study records
+independently, and each is stated as a numbered recommendation in
+Section~\ref{sec:recommendations-maintainers} together with the MPS observation
+that supports it.
+
+The others were set aside for stated reasons. The move to web applications and
+the enrichment of imaging test datasets are specific to the medical imaging
+domain. Publishing software papers is proposed there against a funding pain
+point that MPS participants did not report
+(Section~\ref{sec:interview-cross-domain-comparison}). Continuous integration is
+already visible in 26 of the 28 packages measured here. The generative
+domain-specific modelling proposal assumes an infrastructure investment that no
+account collected here would support. The oracle-problem and reproducibility
+proposals are partly carried by the recommendation on reference outputs in
+Section~\ref{sec:recommendations-by-quality} and by the reproducibility question
+proposed in Section~\ref{sec:recommendations-sop}.
 
 \section{Recommendations by Software Quality}
 \label{sec:recommendations-by-quality}
@@ -44,7 +57,7 @@ Compatible operating-system versions are listed by 61\% of packages and
 required dependency versions by 68\%, although all 28 packages provide
 installation instructions. A dated, tested combination turns an instruction
 into a claim that a user can check. Where continuous integration already builds
-an executable, its configuration can identify a working combination instead of
+the package, its configuration can identify a working combination instead of
 requiring a separately maintained record.
 
 \mpsrecommendation{Projects should publish reference outputs, benchmark results,
@@ -69,13 +82,15 @@ integration context, prerequisites, and assumed prior knowledge.}
 
 Thirteen packages document expected user characteristics; no qualifying
 project-level statement was located for the other 15. The developer accounts
-also show why a task-based statement matters. Drake's installation overview
+also show why a task-based statement matters: MPS participants described their
+users by task rather than by discipline
+(Section~\ref{sec:comparison-practices}). Drake's installation overview
 distinguishes new from experienced users, but it does not record the two groups
 named by the participant: roboticists and machine-learning practitioners who
 generate training data (Section~\ref{subsec:interview-usability}). This
 comparison identifies a difference between the documented audience description
 and the participant's task-based description; it does not establish that a
-fuller statement would have changed user adoption.
+fuller statement would have attracted more users.
 
 \mpsrecommendation{The handful of projects missing release notes or contribution
 and review guidance should publish those artifacts.}
@@ -95,8 +110,11 @@ reduce drift between the source and its API documentation.
 publish the applicable standard.}
 
 Twenty-five packages identify a coding standard. The remaining three can make
-their rule explicit by adopting the prevailing practice in the measured
-sample.
+their rule explicit by adopting the prevailing practice in the measured sample.
+Publication is not the same as enforcement: the one participant who discussed a
+written standard described it as derived from a published style guide and
+applied by a formatter during review
+(Section~\ref{sec:interview-cross-domain-comparison}).
 
 \mpsrecommendation{Projects should describe what their continuous-integration
 automation does, including whether it builds an executable, runs tests,
@@ -106,10 +124,11 @@ Most packages expose continuous-integration evidence and a defined development
 process. Naming the automated actions would make that evidence easier to
 interpret.
 
-The interview and survey accounts inform the correctness, reusability, and
-user-characteristics recommendations. The other recommendations in this
-section follow from artifact gaps and should not be read as participant
-consensus.
+The interview and survey accounts inform the correctness, user-characteristics,
+and coding-standard recommendations. The other recommendations in this section
+follow from artifact gaps and should not be read as participant consensus:
+neither instrument covered installability, surface reliability, surface
+robustness, or visibility and transparency.
 
 \section{Recommendations for MPS Software Users}
 \label{sec:recommendations-users}
@@ -134,8 +153,13 @@ substantial differences between the stars and measured-quality rankings.
 \section{Additional Recommendations for Maintainers}
 \label{sec:recommendations-maintainers}
 
-The following recommendations address maintainer decisions that are not covered
-by the software-quality gaps above.
+The following recommendations address maintainer decisions that the
+software-quality gaps above do not cover. The first two follow from the
+developer evidence collected in this study. The last four are taken from the
+recommendations of the medical imaging and Lattice Boltzmann method
+studies~\citep{Smith2024MI,Smith2024LBM}; each is stated with the MPS
+observation that supports it, so that it rests on evidence collected here and
+not on precedent alone.
 
 \mpsrecommendation{For a bounded technical-debt problem, maintainers should
 define the remediation scope before seeking funding and recruiting for that
@@ -154,15 +178,81 @@ repositories, or migration can complicate interpretation
 (Section~\ref{sec:repository-project-metadata}). Clear links let users locate
 the relevant history and issue tracker.
 
-\section[Candidate Practices from Guideline Literature]{Candidate Practices
-from\\ Guideline Literature}
+\mpsrecommendation{Projects should run a linter or static-analysis tool as part
+of continuous integration rather than relying on a published coding standard
+alone.}
+
+Both prior studies recommend linters as a low-cost check on code
+quality~\citep{Smith2024MI,Smith2024LBM}. The MPS evidence shows the gap this
+addresses. An explicit coding standard is visible for 25 of the 28 packages, but
+only four of the eleven survey respondents named static analysis among the
+correctness methods their project uses, against nine for continuous integration
+and eight for code review (Section~\ref{subsec:interview-correctness}). A
+published rule that nothing checks is weaker evidence of code quality than the
+artifact count suggests. Two survey respondents also reported review load from
+LLM-generated contributions that arrive in volume or at low quality
+(Section~\ref{subsec:interview-process-cost}), which is work an automated check
+can absorb before a reviewer sees it.
+
+\mpsrecommendation{Projects should make code review a defined check by giving
+reviewers a checklist or specific review tasks recorded as issues, rather than
+leaving the scope of a review to the reviewer.}
+
+Both prior studies recommend adopting rigorous peer review, and the Lattice
+Boltzmann study reports that formal inspection removes a substantially higher
+proportion of defects than testing
+alone~\citep{Smith2024MI,Smith2024LBM}. The MPS position differs from theirs in
+one respect: contribution or review guidance is already published by 26 of the
+28 packages, and one interviewed project gates every change behind two
+independent reviewers (Section~\ref{subsec:interview-process-cost}). What
+neither the artifacts nor the survey records is what a reviewer is asked to
+check. The interview accounts distinguish the presence of tests from their
+enforcement at review, and one participant described a reviewer responsible for
+style and architectural fit
+(Section~\ref{sec:interview-cross-domain-comparison}). Naming the check is what
+makes that responsibility transferable to a second reviewer.
+
+\mpsrecommendation{Projects should record which changes their design anticipates
+and which it does not, and keep the anticipated ones behind an interface.}
+
+The medical imaging study recommends designing for change, and the Lattice
+Boltzmann study proposes listing likely and unlikely changes as part of a
+project's documentation~\citep{Smith2024MI,Smith2024LBM}. Design commitment is a
+pain point category in this study as well. Interview accounts described an
+architecture no longer open to revision at scale, technical debt in an API and
+module structure, and an architecture encoding a view of the domain that its
+users do not share (Section~\ref{subsec:interview-design-commitment}). All three
+participants described some form of modularity, but none reported a written
+record of which changes the design expects to absorb
+(Section~\ref{subsec:interview-maintainability}). Recording the distinction is
+what allows a boundary to be reviewed before it has to be moved.
+
+\mpsrecommendation{Projects short of maintainer attention should recruit
+contributors deliberately: label issues suitable for newcomers, invite
+contributions other than code, and approach current users as prospective
+developers.}
+
+The Lattice Boltzmann study collects open-source community advice on growing a
+contributor base, and observes that following artifact best practice alone did
+not enlarge the teams it measured~\citep{Smith2024LBM}. That observation applies
+here. Capacity is the largest survey category, named by four of the ten who
+answered, and one interview reported a user base smaller than the team wants,
+attributed to limited promotional capacity relative to industrially marketed
+alternatives (Section~\ref{subsec:interview-capacity}). No participant in either
+instrument described a practice addressing either difficulty
+(Section~\ref{sec:practices-address-pain-points}). This recommendation therefore
+rests on the prior study rather than on reported MPS practice, and it is the
+only recommendation in this report that does so.
+
+\section{Candidate Practices from Guidelines}
 \label{sec:recommendations-rq9}
 
 RQ9 asks which research-software practices that are rare or uneven in the
 measured MPS sample could address the pain points reported under RQ6. The
 participant accounts establish the pain points and describe practices already
-used in individual projects, but they did not evaluate the three practices
-below for adoption. Each recommendation is therefore a candidate transfer from
+used in individual projects, but no participant was asked whether their project
+would take up the three practices below. Each recommendation is therefore a
+candidate transfer from
 the nine guidelines catalogued in
 Table~\ref{tab:guideline-artifact-comparison}, not a practice validated with MPS
 developers.
@@ -203,9 +293,13 @@ These three candidate transfers answer RQ9 without claiming that MPS developers
 have validated them. Published coding standards are not included as a transfer
 because the re-audited artifact is already Common in the MPS sample.
 
-\section[Recommendations for Future State-of-the-Practice Studies]{Recommendations
-for Future\\ State-of-the-Practice Studies}
+\section{Recommendations for Future Studies}
 \label{sec:recommendations-sop}
+
+The recommendations in this section address the conduct of future
+State-of-the-Practice studies rather than the practice of MPS projects. They
+follow from difficulties encountered while applying the Domain~X methodology
+here.
 
 \mpsrecommendation{Studies of heterogeneous software domains should record each
 package's role through commonality analysis.}
