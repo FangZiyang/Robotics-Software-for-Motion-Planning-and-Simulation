@@ -5,8 +5,12 @@
 \newcommand{\mpsrecommendation}[1]{%
     \refstepcounter{mpsrecommendation}%
     \par\medskip
-    \noindent\textbf{Recommendation R\thempsrecommendation}\par\nobreak
-    \noindent\textit{#1}\par
+    \begingroup
+    \singlespacing
+    \leftskip=1.8em \rightskip=1.8em
+    \noindent\textbf{Recommendation R\thempsrecommendation.}\enspace\textit{#1}\par
+    \endgroup
+    \medskip
 }
 
 This chapter gives recommendations based on the artifact measurements and
@@ -206,11 +210,16 @@ one respect: contribution or review guidance is already published by 26 of the
 28 packages, and one interviewed project gates every change behind two
 independent reviewers (Section~\ref{subsec:interview-process-cost}). What
 neither the artifacts nor the survey records is what a reviewer is asked to
-check. The interview accounts distinguish the presence of tests from their
-enforcement at review, and one participant described a reviewer responsible for
-style and architectural fit
-(Section~\ref{sec:interview-cross-domain-comparison}). Naming the check is what
-makes that responsibility transferable to a second reviewer.
+check, or how much of a change a review actually reaches. The interview accounts
+distinguish the presence of tests from their enforcement at review, and one
+participant described a reviewer responsible for style and architectural fit
+(Section~\ref{sec:interview-cross-domain-comparison}). A contributor to another
+project reported that only part of the contribution was reviewed, because the
+project lacked the capacity to review all of it
+(Section~\ref{subsec:interview-capacity}). A repository can therefore publish a
+review workflow that an individual change passes through only in part. Naming
+the check is what makes the scope of a review visible and transferable to a
+second reviewer.
 
 \mpsrecommendation{Projects should record which changes their design anticipates
 and which it does not, and keep the anticipated ones behind an interface.}
@@ -251,7 +260,11 @@ only recommendation in this report that does so.
 RQ9 asks which research-software practices that are rare or uneven in the
 measured MPS sample could address the pain points reported under RQ6. The
 participant accounts establish the pain points and describe practices already
-used in individual projects, but no participant was asked whether their project
+used in individual projects. One participant, asked what would reduce defects in
+the component contributed, named code review, unit tests, and end-to-end tests
+(Section~\ref{subsec:interview-correctness}); these were absent from that
+contribution but are Common in the measured sample, so they do not meet the
+rarity condition RQ9 sets. No participant was asked whether their project
 would take up the three practices below. Each recommendation is therefore a
 candidate transfer from
 the nine guidelines catalogued in
