@@ -1,7 +1,7 @@
 \chapter{Developer Pain Points: Interview and Survey Findings}
 \label{ch:developer-interviews}
 
-Data from public artifacts can be used to answer RQ1--RQ5, whereas RQ6--RQ8 require evidence from developers. This chapter describes the evidence base, reported pain points and practices, observations related to the measured qualities, and the participants' use of LLM-based tools. The final section compares the findings with the medical imaging and Lattice Boltzmann method studies. Section~\ref{sec:interview-component} describes the developer data-collection protocol, recruitment, ethics status, and instruments; Chapter~\ref{ch:recommendations} combines the reported pain points with the guideline literature to answer RQ9.
+Data from public artifacts can be used to answer RQ1--RQ5, whereas RQ6--RQ8 require evidence from developers. This chapter describes the evidence base, reported pain points and practices, observations related to the measured qualities, and the participants' use of LLM-based tools. Section~\ref{sec:interview-component} describes the developer data-collection protocol, recruitment, ethics status, and instruments; Chapter~\ref{ch:recommendations} combines the reported pain points with the guideline literature to answer RQ9.
 
 \section{Evidence Base}
 \label{sec:interview-evidence-base}
@@ -58,22 +58,33 @@ No package named  & Engineer, developer, researcher, maintainer & 6--10 years & 
 \endgroup
 \end{table}
 
-The repository measurements give a second estimate of the same quantity, on a different basis. For the seven measured packages named in Table~\ref{tab:survey-participants}, Table~\ref{tab:summary-metadata} records between 116 and 311 contributors, an order of magnitude above the group sizes reported here: the survey figure is the respondent's estimate of who is currently working on the software, whereas the repository figure counts everyone who has ever committed to it. Section~\ref{subsec:interview-capacity} compares the two counts for the interviewed projects as well.
+Reported group sizes estimate current active teams; repository contributor
+histories use a different basis. Section~\ref{subsec:interview-capacity}
+compares the two measures.
 
 Together the two instruments reach twelve of the 28 measured packages. OMPL is the only package covered by both, and the two accounts describe different periods: the interview covers 2009--2013, while the survey respondent reports one to two years of involvement as a current maintainer. Where both are used, the text states which period it refers to.
 
-Recruitment delivered roughly 240 first-wave invitations and issued a further 223 in the second wave (Section~\ref{sec:interview-component}), so sixteen participants is a response rate near 3\%, far below the 15\%--30\% range that prior applications of the methodology report. The small, self-selected sample and uneven package coverage limit representativeness: these cases show practices that occurred, but they cannot estimate how common those practices are or support generalization to the domain. Section~\ref{sec:threat-external-validity} treats this limitation, and Section~\ref{sec:threat-interviews} treats the differences between the two instruments.
+The sixteen participants correspond to a response rate near 3\%.
+Section~\ref{sec:threat-external-validity} treats the resulting coverage limit,
+and Section~\ref{sec:threat-interviews} treats the differences between the two
+instruments.
 
 Four reporting conventions follow. In accordance with the approved consent terms, findings are not attributed to named developers. Package names are retained only when they distinguish periods, connect an account to artifact evidence, or provide necessary technical context; otherwise, accounts are combined by theme. Counts are given out of the number of participants who answered the question, not as percentages. Finally, the survey's closed-form questions ask which measures support a goal, not which artifacts exist, so a respondent leaving an option unselected is not evidence that the practice is absent from that project.
 
 \section{Overview of Developer Pain Points}
 \label{sec:developer-pain-points-overview}
 
-Question~6 of the interview guide (Appendix~\ref{appendix:interview-materials}) asks about pain points in requirements definition, design, implementation, and verification. Three of the four interview participants named a pain point; ten of the twelve survey respondents answered the question, and eight of those named one. The fourth answered that no obstacle had been faced and that the question was too general to answer, and so contributes no entry to the categories below. In neither instrument did the four offered stages organize the answers.
-
-None of the interview participants used the stages to explain the cause of a difficulty. One selected implementation but attributed the problem to the size of the development group. Another named adoption after asking whether the answer had to fit one of the four stages. The third said that difficulties span all four stages and identified verification only after a follow-up question. The fourth selected none of them, on the grounds that every development effort meets challenges and that the question as posed was too broad to answer.
-
-The survey repeated the pattern in writing, where no interviewer could reframe the question. Three respondents nominated a stage. Only one of the three explained the choice, selecting implementation and then attributing the difficulty to the absence of a full-time developer and to maintainers' competing job deadlines, which is capacity rather than implementation; a second gave the single character ``A'' with no accompanying text and a third the sentence ``Clearly the requirements definition'', each recording a stage but no pain point. Two respondents answered with activities that the four stages do not separate, ``Code review'' and ``The verification, the integration''. One gave ``code complexity, architecture implications not clear'' as the whole answer, locating the difficulty in the code rather than in an activity. Two set the stages aside and described how work is distributed: one reported the project as too centralized for its lead's available bandwidth, and the other that development is led by individuals and, because the group is small, is now largely undiscussed. The remaining two name difficulties the four stages do not anticipate, and both attribute part of the problem to LLM-generated contributions: one reports too few maintainers for review and high-level architecture work alongside low-quality AI contributions, and the other pairs the difficulty of estimating time from idea to production with a rising volume of pull requests to review, because AI makes code easier to write and harder to review. Table~\ref{tab:interview-pain-points} therefore sets the four stages aside and uses categories derived from the responses.
+Question~6 of the interview guide
+(Appendix~\ref{appendix:interview-materials}) offered requirements definition,
+design, implementation, and verification as possible stages. Three of the four
+interview participants named a pain point; ten survey respondents answered and
+eight named one. Some responses selected a stage without explaining a
+difficulty, while others identified constraints that cut across the four
+stages. Table~\ref{tab:interview-pain-points} therefore uses categories derived
+from the responses; the subsections that follow provide the supporting
+accounts. The fourth interview participant considered the question too broad
+and named no obstacle. Two survey answers named only a stage---``A'' and
+``Clearly the requirements definition''---and were not entered as pain points.
 
 \begin{table}[!htbp]
 \centering
@@ -125,7 +136,11 @@ Seven of the ten interview entries come from the longest interview, which descri
 
 The SOFA participant attributed the implementation pain point to staffing. The group has roughly twenty contributors and nine core developers, and the participant would like to double the latter number. Drake reported a different imbalance. About seven people work on simulation and another three or four on the robotics toolkit, producing what the participant estimated to be roughly a million lines of code over ten years, yet the software has fewer users than the team wants. The participant attributed this to limited promotional capacity relative to simulators backed by corporate marketing organizations and emphasized that the comparison concerned visibility alone.
 
-These team sizes count people actively working on the software, not every account that has committed to the repositories. Table~\ref{tab:summary-metadata} records 381 contributors for Drake and 370 for SOFA. The Drake size estimate is also approximate; Table~\ref{tab:repository-metrics} records 705,686 code lines in the measured repository. The survey group sizes in Table~\ref{tab:survey-participants} carry the same caveat, and most of them are small: six of the twelve responses report a development group of two to five people and two report six to ten, for packages whose repositories record contributor histories an order of magnitude larger. The two largest groups reported, both of 26 to 50 developers, come from the response that names no package and from one of the two describing software outside the measured set.
+These team sizes count people actively working on the software, not every account that has committed to the repositories. Table~\ref{tab:summary-metadata} records 381 contributors for Drake and 370 for SOFA. The Drake size estimate is also approximate; Table~\ref{tab:repository-metrics} records 705,686 code lines in the measured repository. The survey group sizes in Table~\ref{tab:survey-participants} carry the same caveat, and most of them are small: six of the twelve responses report a development group of two to five people and two report six to ten. The two largest groups reported, both of 26 to 50 developers, come from the response that names no package and from one of the two describing software outside the measured set.
+
+For the seven measured packages named in the survey, the corresponding
+repository histories contain between 116 and 311 contributors. This range uses
+lifetime contribution, not the respondents' estimates of current group size.
 
 The MRPT interview adds the same constraint seen from the other side. The participant contributed through a mentored program and reported that the project reviewed part of the contribution but not all of it, because it did not have the capacity to review it completely. The participant named no pain point when asked and raised this only in answer to a later question about code review, so it is not counted in Table~\ref{tab:interview-pain-points}. Every other account of limited review capacity in either instrument comes from maintainers who could not review enough; this one comes from the contributor whose code went unreviewed. Whether the constraint still holds is not established, since the account describes 2017 and the participant did not follow the project afterwards.
 
@@ -159,8 +174,6 @@ The survey supplies one written answer in the same terms. It gave ``The verifica
 \section{Practices Used to Address Pain Points}
 \label{sec:practices-address-pain-points}
 
-This section distinguishes practices already in use from proposals.
-
 One project addressed a capacity constraint by defining a bounded technical problem, securing funding for that scope, and recruiting for it so that applicants knew the work before applying. The participant rejected substituting tools for staff: when asked whether LLM-based tools reduce the need for developers, the answer remained that the project needs ``good people''.
 
 The adoption account identified the problem as promotional but proposed no remedy. No participant proposed relaxing the two-reviewer requirement. Assistant-generated code still passes both reviews, although the process itself is under reconsideration (Section~\ref{sec:interview-llm-tools}).
@@ -191,7 +204,12 @@ The analysis covers only qualities the two instruments reach. Installability, su
 \subsection{Correctness and Verifiability}
 \label{subsec:interview-correctness}
 
-The measurements record unit tests for 27 of 28 packages and automated testing for 26 of 28 (Section~\ref{sec:correctness-verifiability-results}). The interviews add information about how tests are enforced. Drake aims for per-line coverage, although its coverage tool does not run on every change. A full suite runs on every push across two Linux versions and macOS, with debug builds both enabled and disabled and compilation warnings treated as failures (Section~\ref{subsec:interview-process-cost}).
+Section~\ref{sec:correctness-verifiability-results} reports the visible test
+artifacts; the interviews add information about their enforcement. Drake aims
+for per-line coverage, although its coverage tool does not run on every change.
+A full suite runs on every push across two Linux versions and macOS, with debug
+builds both enabled and disabled and compilation warnings treated as failures
+(Section~\ref{subsec:interview-process-cost}).
 
 One interview reported unit, feature, regression, and performance tests. The project has also recently worked on verification against manufactured solutions and comparison of simulation output with reference simulators. Neither practice appears in the measurement template or the survey's closed-form options, and neither is visible in the artifacts used to produce the correctness scores.
 
@@ -234,7 +252,15 @@ The survey alone asks how projects learn what users need. All eight descriptions
 \subsection{Reusability}
 \label{subsec:interview-reusability}
 
-All 28 packages provide API documentation, but only twelve record a documentation generator (Section~\ref{sec:reusability-results}); four of the six packages discussed in the interviews are among those twelve. For OMPL, the participant treated generated reference documentation as a prerequisite for reuse because a library that exposes only planning interfaces must be understood before it can be integrated. The participant credited the documentation with attracting unsolicited contributions from developers previously unknown to the project, and credited Python bindings with making the library easier to use. Section~\ref{sec:interview-llm-tools} reports the Drake participant's account of assistant use.
+Section~\ref{sec:reusability-results} reports the API-documentation baseline.
+Four of the six interviewed packages use a documentation generator. The OMPL
+participant treated generated reference documentation as a prerequisite for
+reuse because a library that exposes only planning interfaces must be
+understood before it can be integrated. The participant credited the
+documentation with attracting unsolicited contributions from developers
+previously unknown to the project, and credited Python bindings with making the
+library easier to use. Section~\ref{sec:interview-llm-tools} reports the Drake
+participant's account of assistant use.
 
 The survey respondents place code or API documentation in their development process more often than anything else, at eleven of twelve, ahead of release or migration information and tutorials or user support at seven each, then contribution or developer onboarding, testing or verification, and architecture or design at five each, and requirements or planning at three. The figure for testing or verification is worth setting against the correctness answers: every respondent who reached the question reported unit testing, so testing is more widely practised than written about.
 
