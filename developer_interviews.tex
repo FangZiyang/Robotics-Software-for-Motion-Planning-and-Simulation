@@ -64,10 +64,12 @@ compares the two measures.
 
 Together the two instruments reach twelve of the 28 measured packages. OMPL is the only package covered by both, and the two accounts describe different periods: the interview covers 2009--2013, while the survey respondent reports one to two years of involvement as a current maintainer. Where both are used, the text states which period it refers to.
 
-The sixteen participants correspond to a response rate near 3\%.
-Section~\ref{sec:threat-external-validity} treats the resulting coverage limit,
-and Section~\ref{sec:threat-interviews} treats the differences between the two
-instruments.
+Against the two recruitment waves described in
+Section~\ref{sec:interview-component}, sixteen participants is a response rate
+near 3\%, far below the 15\%--30\% range that prior applications of the
+methodology report. Section~\ref{sec:threat-external-validity} treats the
+resulting coverage limit, and Section~\ref{sec:threat-interviews} treats the
+differences between the two instruments.
 
 Four reporting conventions follow. In accordance with the approved consent terms, findings are not attributed to named developers. Package names are retained only when they distinguish periods, connect an account to artifact evidence, or provide necessary technical context; otherwise, accounts are combined by theme. Counts are given out of the number of participants who answered the question, not as percentages. Finally, the survey's closed-form questions ask which measures support a goal, not which artifacts exist, so a respondent leaving an option unselected is not evidence that the practice is absent from that project.
 
@@ -136,11 +138,7 @@ Seven of the ten interview entries come from the longest interview, which descri
 
 The SOFA participant attributed the implementation pain point to staffing. The group has roughly twenty contributors and nine core developers, and the participant would like to double the latter number. Drake reported a different imbalance. About seven people work on simulation and another three or four on the robotics toolkit, producing what the participant estimated to be roughly a million lines of code over ten years, yet the software has fewer users than the team wants. The participant attributed this to limited promotional capacity relative to simulators backed by corporate marketing organizations and emphasized that the comparison concerned visibility alone.
 
-These team sizes count people actively working on the software, not every account that has committed to the repositories. Table~\ref{tab:summary-metadata} records 381 contributors for Drake and 370 for SOFA. The Drake size estimate is also approximate; Table~\ref{tab:repository-metrics} records 705,686 code lines in the measured repository. The survey group sizes in Table~\ref{tab:survey-participants} carry the same caveat, and most of them are small: six of the twelve responses report a development group of two to five people and two report six to ten. The two largest groups reported, both of 26 to 50 developers, come from the response that names no package and from one of the two describing software outside the measured set.
-
-For the seven measured packages named in the survey, the corresponding
-repository histories contain between 116 and 311 contributors. This range uses
-lifetime contribution, not the respondents' estimates of current group size.
+These team sizes count people actively working on the software, not every account that has committed to the repositories. Table~\ref{tab:summary-metadata} records 381 contributors for Drake and 370 for SOFA. The Drake size estimate is also approximate; Table~\ref{tab:repository-metrics} records 705,686 code lines in the measured repository. The survey group sizes in Table~\ref{tab:survey-participants} carry the same caveat, and most of them are small: six of the twelve responses report a development group of two to five people and two report six to ten. The two largest groups reported, both of 26 to 50 developers, come from the response that names no package and from one of the two describing software outside the measured set. For the seven measured packages named in Table~\ref{tab:survey-participants}, Table~\ref{tab:summary-metadata} records between 116 and 311 contributors, an order of magnitude above the reported group sizes, because the repository figure counts everyone who has ever committed rather than the team currently at work.
 
 The MRPT interview adds the same constraint seen from the other side. The participant contributed through a mentored program and reported that the project reviewed part of the contribution but not all of it, because it did not have the capacity to review it completely. The participant named no pain point when asked and raised this only in answer to a later question about code review, so it is not counted in Table~\ref{tab:interview-pain-points}. Every other account of limited review capacity in either instrument comes from maintainers who could not review enough; this one comes from the contributor whose code went unreviewed. Whether the constraint still holds is not established, since the account describes 2017 and the participant did not follow the project afterwards.
 

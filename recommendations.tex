@@ -2,13 +2,14 @@
 \label{ch:recommendations}
 
 \newcounter{mpsrecommendation}
+\renewcommand{\thempsrecommendation}{R\arabic{mpsrecommendation}}
 \newcommand{\mpsrecommendation}[1]{%
     \refstepcounter{mpsrecommendation}%
     \par\medskip
     \begingroup
     \singlespacing
     \leftskip=1.8em \rightskip=1.8em
-    \noindent\textbf{Recommendation R\thempsrecommendation.}\enspace\textit{#1}\par
+    \noindent\textbf{Recommendation \thempsrecommendation.}\enspace\textit{#1}\par
     \endgroup
     \medskip
 }
@@ -45,7 +46,7 @@ requiring a separately maintained record.
 
 \mpsrecommendation{Projects should publish reference outputs, benchmark results,
 or worked examples that allow users to compare observed behaviour with stated
-expectations.}
+expectations.}\label{rec:reference-outputs}
 
 These artifacts would complement the test infrastructure reported in
 Section~\ref{sec:correctness-verifiability-results}. One interviewed project
@@ -148,7 +149,10 @@ the MPS participants; and continuous integration is already visible in 26 of
 the 28 packages. The generative domain-specific modelling proposal would
 require infrastructure investment unsupported by the collected accounts, while
 the oracle-problem and reproducibility proposals are represented by
-Recommendations~R2 and~R23.
+Recommendation~\ref{rec:reference-outputs} in
+Section~\ref{sec:recommendations-by-quality} and
+Recommendation~\ref{rec:study-reproducibility} in
+Section~\ref{sec:recommendations-sop}.
 
 \mpsrecommendation{For a bounded technical-debt problem, maintainers should
 define the remediation scope before seeking funding and recruiting for that
@@ -180,8 +184,9 @@ and eight for code review (Section~\ref{subsec:interview-correctness}). A
 published rule that nothing checks is weaker evidence of code quality than the
 artifact count suggests. Two survey respondents also reported review load from
 LLM-generated contributions that arrive in volume or at low quality
-(Section~\ref{subsec:interview-process-cost}), which is work an automated check
-can absorb before a reviewer sees it.
+(Table~\ref{tab:interview-pain-points},
+Section~\ref{sec:interview-llm-tools}), which is work an automated check can
+absorb before a reviewer sees it.
 
 \mpsrecommendation{Projects should make code review a defined check by giving
 reviewers a checklist or specific review tasks recorded as issues, rather than
@@ -235,9 +240,10 @@ practice.
 This section answers RQ9 by screening practices from the nine guidelines in
 Table~\ref{tab:guideline-artifact-comparison} against the measured artifact
 frequencies and RQ6 pain points. Practices already Common in the MPS sample do
-not meet the question's rarity condition. The three proposals below remain
-candidate transfers because participants were not asked whether their projects
-would adopt them.
+not meet the question's rarity condition; published coding standards are
+excluded on that basis, because the re-audited artifact is Common in the
+measured sample. The three proposals below remain candidate transfers because
+participants were not asked whether their projects would adopt them.
 
 \mpsrecommendation{MPS projects facing difficulty in verifying integrated systems
 should maintain a written test plan that states the intended integration-level
@@ -301,7 +307,7 @@ separate pass with a more permissive publication-location rule. Adding those
 questions would place all rows on the same measurement footing.
 
 \mpsrecommendation{Future developer instruments should ask how projects support
-reproducibility.}
+reproducibility.}\label{rec:study-reproducibility}
 
 The developer accounts describe reproducibility mechanisms that the current
 template does not capture (Section~\ref{subsec:interview-reproducibility}). A
