@@ -93,7 +93,7 @@ Test Cases & \checkmark & \checkmark & \checkmark & & \checkmark & \checkmark & 
 
 Twenty-one of the 26 recommended artifacts are Common in the MPS sample. Uninstall instructions (10 packages) and FAQs (16) are Uncommon; codes of conduct (8), product roadmaps (7), and test plans (8) are Rare. By comparison, MI reported user manuals for 22 of 29 packages~\citep{Smith2024MI}, rather than all 28 as in MPS. LBM found installation guides and tutorials Common but API documentation Rare~\citep{Smith2024LBM}; every measured MPS package provides API documentation.
 
-This pattern is consistent with the integration demands of MPS software. Many measured packages are libraries, middleware, engines, or simulators that users install and connect to larger robotics systems. Such use gives installation and API material an evident practical role, although the comparison does not establish that integration demands caused the higher artifact frequencies.
+This pattern is consistent with the integration demands of MPS software. Many measured packages are libraries, middleware, engines, or simulators that users install and connect to larger robotics systems. Such use gives installation and API material an evident practical role. The comparison cannot show, however, that integration demands are what produced the higher artifact frequencies.
 
 The inherited Domain~X measurement template omits the eleven rows identified in the note under Table~\ref{tab:guideline-artifact-comparison}. A separate pass inspected each project's repository and official documentation site using the definitions in Appendix~\ref{appendix:measurement-template}. Six were Common: README (27 of 28), citation instructions (20), changelog (23), authors or contributors (21), acknowledgements (20), and design or architecture documentation (25). The other five appear among the Uncommon and Rare entries above.
 
@@ -127,7 +127,7 @@ Twenty-five of 28 MPS packages show evidence of a defined development process, 2
 
 The MPS accounts do not support a general relationship between team size and process, but their management examples follow the same direction as the LBM pattern rather than reversing it. A group of roughly twenty contributors uses executive and technical committees on a six-month roadmap cycle; a group of about ten reports no formal management process and leaves senior developers to direct themselves (Section~\ref{sec:practices-address-pain-points}). Review is a separate case: the latter project gates every change behind two independent reviewers and reports delay as the cost (Section~\ref{subsec:interview-process-cost}). MI and LBM recommend adopting peer review~\citep{Smith2024MI,Smith2024LBM}, whereas this one MPS project already uses a rigorous form. The interviews did not cover release management, so the release comparison rests on artifacts alone.
 
-The two artifacts also show the limits of binary repository evidence. Coding rules are visible for 25 packages, but their publication does not show how consistently reviewers apply them. Expected user characteristics are documented for 13 packages; for the other 15, the connection between intended audience and the design of tutorials, APIs, examples, and support channels remains implicit.
+The two artifacts also show the limits of binary repository evidence. Publishing coding rules does not establish how consistently reviewers apply them, and for the 15 packages with no documented audience, the connection between intended audience and the design of tutorials, APIs, examples, and support channels remains implicit.
 
 The developer evidence illustrates what these binary artifact items omit; Section~\ref{sec:interview-cross-domain-comparison} sets out what each instrument contributes to their interpretation.
 
@@ -143,5 +143,5 @@ for most practical artifacts, but measurement date, sample selection, and
 collection method prevent attributing the differences to the domain alone. The
 sharpest divergence is in explicit coding standards, Common in MPS but Rare in
 both prior samples; documented user characteristics are Uncommon in MPS and
-Rare in LBM, while MI did not report a count. The comparisons above provide the
+Rare in LBM. The comparisons above provide the
 evidence for RQ3--RQ5; Chapter~\ref{ch:conclusions} answers them individually.
