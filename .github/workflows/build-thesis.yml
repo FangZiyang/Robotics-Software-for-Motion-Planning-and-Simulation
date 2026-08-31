@@ -65,6 +65,71 @@ jobs:
             exit 1
           fi
 
+      - name: Check public-release hygiene
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).decode("utf-8").split("\0")
+          tracked = [name for name in tracked if name]
+
+          forbidden_prefixes = (
+              ".agents/",
+              ".claude/",
+              ".codegraph/",
+              "feedback/",
+              "interview_materials/",
+              "output/",
+              "translation/",
+              "working_notes/",
+              "zh/",
+          )
+          forbidden_files = {
+              "main.pdf",
+              "REVISION_NOTES.md",
+              "discussion.tex",
+              "examples/Domain X.md",
+              "examples/background.md",
+              "examples/examples.txt",
+              "examples/web-list-raw-material.md",
+          }
+          text_suffixes = {
+              ".bib", ".csv", ".md", ".ps1", ".py", ".sty",
+              ".tex", ".txt", ".yaml", ".yml",
+          }
+          cjk = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+          failures = []
+
+          for name in tracked:
+              if name in forbidden_files or name.startswith(forbidden_prefixes):
+                  failures.append(f"forbidden tracked path: {name}")
+              if cjk.search(name):
+                  failures.append(f"CJK characters in tracked path: {name}")
+
+              path = pathlib.Path(name)
+              if path.suffix.lower() not in text_suffixes:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="replace")
+              for line_number, line in enumerate(text.splitlines(), start=1):
+                  if cjk.search(line):
+                      failures.append(
+                          f"CJK characters in tracked text: {name}:{line_number}"
+                      )
+
+          if failures:
+              print("Public-release hygiene check failed:")
+              for failure in failures:
+                  print(f"  - {failure}")
+              sys.exit(1)
+
+          print("No private paths or CJK text found in tracked public sources.")
+          PY
+
       - name: Check named PDF build configuration
         run: |
           if ! grep -q 'Robotics-Software-State-of-Practice.pdf' BUILD.md; then

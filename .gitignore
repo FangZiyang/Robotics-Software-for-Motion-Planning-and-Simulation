@@ -26,6 +26,12 @@
 # The supported build script uses -jobname and writes the named PDF above.
 main.pdf
 
+# Public-release exclusions: institutional reference copies and retired drafts
+Prep_Guide_Masters_and_Doctoral_Theses_August-2021.pdf
+Thesis_SamplePDF_DoubleSpaced.pdf
+Thesis_SamplePDF_SingleSpaced.pdf
+discussion.tex
+
 # Editor and OS noise
 .DS_Store
 Thumbs.db
@@ -55,6 +61,10 @@ examples/PDF/
 # Local reference imports and converted example material
 examples/CN - */
 examples/CN - *.pdf
+examples/Domain X.md
+examples/background.md
+examples/examples.txt
+examples/web-list-raw-material.md
 examples/Methodology for Assessing the State of the Practice for Domain X.txt
 examples/Research Software Sharing, Publication, & Distribution Checklists.pdf
 examples/State of the Practice for *.pdf
@@ -68,6 +78,11 @@ examples/writing-reference-guide.md
 
 # Local review, feedback, and scratch artifacts
 working_notes/
+output/
+translation/
+simbody-wiki/
+.codex_tmp/
+.codex_meeting_*/
 REPORT_REVIEW.md
 FIGURE_CORRECTNESS_REVIEW.md
 figure-verification-report.md
@@ -77,8 +92,19 @@ feedback/
 advisor-review-chapters-1-6.md
 comprehensive_thesis_audit.md
 review-chapters-1-6.md
+REVISION_NOTES.md
 revision-summary-zh.md
 diff_batch*.txt
+
+# Chinese-language local review reports (never part of the public release)
+/*审计报告-*.md
+/*终审报告-*.md
+/*复审报告-*.md
+/*修复报告-*.md
+/*修改总清单-*.md
+/*修改清单-*.md
+/*修改指南-*.md
+/*核对报告-*.md
 
 # Common typo/local agent scratch directories
 agnet/
@@ -89,10 +115,11 @@ agent/
 tmp/
 
 # Internal Chinese translation (not for submission)
-zh/*.md
-zh/*.py
-zh/*.pdf
+zh/
 
-# Interview recruitment materials — real developer contact PII (names/emails),
-# email drafts, logs, scripts. Kept LOCAL ONLY, never tracked/published.
-interview_materials/recruitment_outreach/
+# Interview and ethics working materials may contain participant or contact PII.
+# The thesis reports only approved, anonymized aggregate findings.
+interview_materials/
+
+# Office working files often retain comments, revision history, or author metadata.
+*.docx
