@@ -23,7 +23,7 @@ The selected domain is \emph{MPS (motion planning and simulation)}. Motion plann
 
 The domain boundary follows the MPS scope defined in Chapter~\ref{ch:background}, Section~\ref{sec:robotics-software-background}, rather than a simulator-only scope.
 
-Earlier project discussions considered a narrower domain focused on inverse kinematics software. After consultation with the supervisor and domain expert, the scope was broadened to the MPS domain, which provides a richer set of candidate packages and better reflects the interconnected nature of robotics software ecosystems.
+Earlier project discussions considered a narrower domain focused on inverse kinematics software. After consultation with the supervisor and co-supervisor, the scope was broadened to the MPS domain, which provides a richer set of candidate packages and better reflects the interconnected nature of robotics software ecosystems.
 
 \section{Interaction with the Domain Expert}
 \label{sec:domain-expert-interaction}
@@ -32,7 +32,7 @@ The Domain~X methodology emphasizes that a domain expert is an essential member 
 
 The expert need not be a software developer, only a knowledgeable user of domain software, and the methodology is designed to minimize the demand on their time~\citep{Smith2024MI}.
 
-For this report, the domain expert is Dr.~Matthew Giamou of the Department of Computing and Software at McMaster University, whose research includes robotics, motion planning, and state estimation. His review of the candidate list and the filtering outcome is reported in Section~\ref{sec:final-software-set}, after the preliminary list has been assembled.
+For this report, Dr.~Matthew Giamou serves as both co-supervisor and domain expert. He is a member of the Department of Computing and Software at McMaster University, and his research includes robotics, motion planning, and state estimation. His review of the candidate list and the filtering outcome is reported in Section~\ref{sec:final-software-set}, after the preliminary list has been assembled.
 
 \section{Candidate Software Discovery}
 \label{sec:candidate-software-discovery}
@@ -111,7 +111,7 @@ Filtering decisions use the same measurement-time snapshot as the measurements t
 
 After ranking by mention count and applying the filtering criteria described above, the selected set consists of 28 software packages. Appendix~\ref{appendix:full-candidate-software-list} records the disposition of the leading candidates, and Appendix~\ref{appendix:excluded-software-packages} details the excluded packages. Figure~\ref{fig:candidate-selection} summarizes the full selection pipeline, from the three discovery sources through the mention-count ranking and the filtering criteria to the final set. Table~\ref{tab:final-software-set} lists the packages alphabetically with their primary roles in the robotics software ecosystem.
 
-The domain expert, Dr.~Matthew Giamou, reviewed the candidate list and filtering outcome. He considered the scope reasonable and noted that ROS~2, MoveIt!, and OMPL fit the domain when their roles are distinguished from full simulators. Appendix~\ref{appendix:excluded-software-packages} records his review of the open-source exclusions.
+In his roles as co-supervisor and domain expert, Dr.~Matthew Giamou reviewed the candidate list and filtering outcome. He considered the scope reasonable and noted that ROS~2, MoveIt!, and OMPL fit the domain when their roles are distinguished from full simulators. Appendix~\ref{appendix:excluded-software-packages} records his review of the open-source exclusions.
 
 \begin{figure}[htbp]
 \centering
